@@ -1,6 +1,8 @@
 # Migration to vsa-template 0.2.0-preview.25
 
-Status: **stopped at a blocker**. The vendor step works. The package `com.umpire.unity` does not compile, because preview.25 removed the pack app types and moved the module and settings hooks from `AppHost` to `AppBuilder`. A fix needs design decisions about the public shell API of vsa-unity.
+Status: **stopped at blocker B5** (see "Blocker B5"). The user decided B1 to B4 (see "Decisions"). The code changes for B1 to B4 are not started, because B5 changes the samples that they touch.
+
+The first stop: the vendor step works. The package `com.umpire.unity` does not compile, because preview.25 removed the pack app types and moved the module and settings hooks from `AppHost` to `AppBuilder`. A fix needs design decisions about the public shell API of vsa-unity.
 
 | Item | Value |
 |---|---|
@@ -93,6 +95,56 @@ The `IConfiguration` tests and the `CHECK argument` lines must change to `HostAr
 Cause: the archive has no `Microsoft.Extensions.Logging.dll` now, so `services.AddLogging(... AddProvider(new UnityLogProvider()))` cannot compile. The template doc says: give an `ILoggerFactory` in `UnityHost.Configure`.
 
 Option: add a small `UnityLoggerFactory : ILoggerFactory` that uses `UnityLogProvider`. The direction is clear, but it is a new public type. It is not in this branch, because B1 to B3 come first.
+
+## Decisions
+
+| Blocker | Decision |
+|---|---|
+| B1 | Option 1. `Shell<TKernel> where TKernel : Kernel, new()` and `VsaShell : Shell<VsaKernel>`. `VsaShell<TArchitecture>` goes. The kernel selects the architecture (`VsaKernel` → `VsaArchitecture`). A game shell names no architecture and no host. `DiceArchitecture` stays in `Definition/` for its own rules |
+| B2 | Public `StartApp()` and `StopApp()`. The public `Run()` and `Stop()` go. A private `Run()` makes a new host and a new `AppBuilder` chain for each start, so `StartApp()` after `StopApp()` is a full reset. A serialized bool "Auto-start app" (default true): the Unity message `Start()` calls `StartApp()` when it is true. `Awake` keeps the owner claim, `DontDestroyOnLoad` and the static claim, but does not start the app. `SessionBus` and the tests change to `StartApp()` and `StopApp()` |
+| B3 | The shell is the entry and owns the builder chain. `protected virtual AppBuilder<ShellApp> Compose(AppBuilder<ShellApp> app) => app;` for custom links. The package adds its links as extension methods on `AppBuilder<TApp>` (`WithUnitySettings(assets)`, `WithUnityServices()`). The default modules are `ScannedModules`. `DiceHost`, `SampleHost` and `TestSuiteHost` go, or their module list moves to a `Compose` override. `UnityHost : AppHost` keeps only platform work: `Configure`, `Start` and `Dispose` for the app scope and the view injection, `Arguments`. `IConfiguration` reads change to `HostArguments` |
+| B4 | Add `UnityLoggerFactory : ILoggerFactory`, given in `WithUnityServices()` or in `UnityHost.Configure` |
+
+Open question for the user, from the parent: should `UnityHost` derive from `LocalHost`? That needs a protected scope hook in vsa-template, so it is not in this migration.
+
+Findings for the B2 timing change (the app starts in `Start`, after each `Awake`):
+
+- No runtime code and no sample reads `Shell.Services` in `Awake` or `OnEnable`.
+- The tests that add a shell with `AddComponent` and assert at once must call `StartApp()`, or wait one frame.
+- `ViewInjector` binds the loaded scenes when the app starts. The shell has execution order -10000, so its `Start` runs before the `Start` of the views. A view that reads its target in `OnEnable` does not get it. No view does that now.
+
+Findings for the app scope (B3):
+
+- `PresenterScope` is gone. `LocalHost.Start` shows the new shape: make a scope, set `ScopeContext.Context` to `SynchronizationContext.Current`, then call `JoinRouter()` on the scope. `UnityHost.Start` must do the same before the view injection.
+
+## Blocker B5: the definition code has no place in Unity
+
+Errors (first compile):
+
+```text
+Runtime\UnityHost.cs(7,14): error CS0234: The type or namespace name 'Architecture' does not exist in the namespace 'Umpire'
+Runtime\VsaShellOfTArchitecture.cs(8,31): error CS0246: The type or namespace name 'VsaArchitecture' could not be found
+```
+
+Cause: in preview.24, `Umpire.dll` held the definition API (`Umpire.Architecture`, `VsaArchitecture`, `Layer`, `RuleBook`). In preview.25 these types are in `definition/netstandard2.0/Umpire.Definition.dll` and `Umpire.Vsa.Definition.dll`, "check-time code, not for the runtime". The template builds each `Definition/` project as its own DLL, and the engine reads it from `umpire-definitions/`. Unity has no such build step.
+
+Definition code in this project:
+
+| File | Assembly now | Content |
+|---|---|---|
+| `Assets/DiceGame/Definition/DiceArchitecture.cs` | `Assembly-CSharp` (no asmdef), so also the player | Rules of the dice game |
+| `Assets/TestSuite/App/Packs/TestSuite/Definition/TestSuiteArchitecture.cs` | `VSA.TestSuite` | A new layer `CliCommand` and its rules |
+| `Assets/TestSuite/App/Packs/TestSuite/Definition/CliCommand.cs` | `VSA.TestSuite` | `record CliCommand : Layer` |
+
+The B1 decision keeps `DiceArchitecture` in `Definition/`. But it does not say how Unity compiles it, and the TestSuite needs its custom layer.
+
+Options:
+
+1. An Editor-only asmdef in each `Definition/` folder, and the two definition DLLs vendored as Editor-only plugins. The player gets no check-time code. Not known: the engine analyzer in the Unity compiler must find a definition that the runtime assembly does not reference. If it does not, only the `VsaArchitecture` rules run in Unity, and the custom rules of Dice and TestSuite do nothing until the engine runs for Unity.
+2. Vendor the two definition DLLs as runtime plugins, and keep the definition code in the runtime assemblies. This is the preview.24 shape. The player then holds check-time code, against the template rule.
+3. Take the definition code out of the Unity compile (for example to a folder with a `~` suffix) until vsa-unity runs the engine. The custom rules of Dice and TestSuite stop.
+
+For options 1 and 2, `update-umpire.ps1` must also copy `definition/netstandard2.0/`.
 
 ## Not checked
 

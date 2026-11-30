@@ -103,7 +103,7 @@ Enter Play Mode Options with domain reload off are supported: each entry starts 
 | `Umpire.Unity.VContainer` | The VContainer bridge (`VsaLifetimeScope`, `RegisterVsa`) |
 | `VsaShell<TArchitecture>`, `Shell<TPack>` | Removed: the kernel selects the architecture |
 
-The files are in `Runtime/Disabled~/` and `Tests/Disabled~/`. `MIGRATION-preview.25.md` in the repository root lists each part and the sample that used it.
+The files are in `Runtime/Disabled~/` and `Tests/Disabled~/`. Each part has one issue: views #87, factories #88, settings #89, VContainer #90, logger #91. `docs/migrations/preview.25.md` in the repository lists each part and the sample that used it.
 
 ## Analyzers
 

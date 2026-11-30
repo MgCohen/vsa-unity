@@ -1,13 +1,13 @@
 # vsa-unity layout plan
 
-Status: proposal, waits for review. Page: https://claude.ai/artifact/FmdwzJVX43yktdPA769dT4
+Status: approved with one change: vsa-consumer-unity holds only a copy of the dice sample. Issues: #87 (A) to #93 (G). Page: https://claude.ai/artifact/FmdwzJVX43yktdPA769dT4
 
 ## Two repos, two consumers
 
 | Repo | Consumer of | Holds | Proves |
 |---|---|---|---|
 | vsa-unity | Raw Umpire: the archive, through `update-umpire.ps1` | The package, its tests, the Raw, Basic and Dice samples, the player check, the dev tools | Levels 1, 2, 3 (and 4 later) before each tag |
-| vsa-consumer-unity | The UPM package only: the git URL at the tag | One Unity project: the Hello sample (PR #16), later a copy of the dice sample | The install from the tag works. Nothing else in the project can help it pass |
+| vsa-consumer-unity | The UPM package only: the git URL at the tag | One Unity project with only a copy of the dice sample (after #93) | The install from the tag works. Nothing else in the project can help it pass |
 
 The Raw sample uses the DLLs that `update-umpire.ps1` vendors into `Runtime/Plugins/`, through an asmdef with no `Umpire.Unity` reference. Unity refuses a second copy of the DLLs (two precompiled assemblies with the same name), and a second copy is not necessary.
 
@@ -123,10 +123,12 @@ Arrows are asmdef references. Raw never references `Umpire.Unity`. The package r
 | Item | Value |
 |---|---|
 | Role | The consumer of the UPM package. One Unity project. It installs only `com.umpire.unity` from the git tag |
-| Holds | The Hello sample (PR #16: `Hello` module, `HelloShell : VsaShell`, `Hello.unity`). Later a copy of the dice sample |
-| Never holds | Raw Umpire DLLs, a second project, package source, dev tools. Nothing can help the install check pass |
-| Proves | The tag installs from the git URL and compiles, and the sample runs (release step 5) |
-| In this work | No change. PR #16 already fits this role |
+| Holds | Only a copy of the dice sample, after #93. Until then, the Hello sample of PR #16 |
+| Never holds | Raw Umpire DLLs, a second project, package source, dev tools, other samples. Nothing can help the install check pass |
+| Proves | The tag installs from the git URL and compiles, and the dice copy behaves the same as the dice sample in vsa-unity (release step 5) |
+| In this work | No change |
+
+If the consumer dice behaves differently from the vsa-unity dice, the dice sample is no longer a reliable test. Then stop the release and find the cause.
 
 ## The dice sample
 

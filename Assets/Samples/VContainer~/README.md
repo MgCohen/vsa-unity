@@ -1,5 +1,7 @@
 # VContainer sample
 
+Off: Unity does not compile a folder whose name ends with `~`. It comes back with the VContainer bridge, issue #90.
+
 One scene uses VContainer and the VSA app together, in the two directions of `Umpire.Unity.VContainer`. Open `VContainerSample.unity` and enter Play Mode, then click **Greet**.
 
 ## One greeting through the two containers

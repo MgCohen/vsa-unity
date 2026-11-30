@@ -1,0 +1,10 @@
+{
+  "name": "Raw.Tests",
+  "rootNamespace": "Raw.Tests",
+  "references": ["Raw", "Sample", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "includePlatforms": ["Editor"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "Umpire.dll", "Umpire.Vsa.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

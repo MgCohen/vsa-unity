@@ -18,10 +18,12 @@ namespace Umpire.Unity {
         }
 
         // The Umpire logs go to the Unity console. Without an ILoggerFactory, Umpire uses the null logger.
-        // The factory method needs no reflection, so the IL2CPP linker cannot strip the constructor.
+        // Register an instance, as the null logger of Umpire is: a lazy singleton takes the container lock, and on
+        // IL2CPP that lock can throw SynchronizationLockException (vsa-template#458). The factory holds no
+        // resources, so the container need not dispose it.
         protected override void Configure(IServiceCollection services, AppTypes types) {
             base.Configure(services, types);
-            services.AddSingleton<ILoggerFactory>(_ => new UnityLoggerFactory());
+            services.AddSingleton<ILoggerFactory>(new UnityLoggerFactory());
         }
     }
 }

@@ -1,0 +1,5 @@
+{
+  "name": "Basic",
+  "rootNamespace": "Basic",
+  "references": ["Sample", "Umpire.Unity"]
+}

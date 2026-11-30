@@ -38,7 +38,7 @@ namespace SampleApp {
 
         IEnumerator Run() {
             Line("backend", Application.isEditor ? "editor" : "player");
-            Line("shell", Shell.Owner.GetType().FullName, "SampleApp.SampleShell");
+            Line("shell", Shell.Owner.GetType().FullName, "Basic.BasicShell");
             Line("running", Shell.AppIsRunning ? "yes" : "no", "yes");
             CheckArguments();
             var types = Shell.Services.GetRequiredService<AppTypes>();

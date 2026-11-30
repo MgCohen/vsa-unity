@@ -40,7 +40,7 @@ public static class Il2cppCheck {
 
     static void MakeSceneWithShellAndCheck() {
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-        var shell = new GameObject("Shell").AddComponent<SampleApp.SampleShell>();
+        var shell = new GameObject("Shell").AddComponent<Basic.BasicShell>();
         shell.Arguments = new[] { "--Probe:Order=inspector" };
         new GameObject("Check").AddComponent<SampleApp.Check>();
         EditorSceneManager.SaveScene(scene, Scene);

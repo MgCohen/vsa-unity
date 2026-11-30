@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging;
 using Debug = UnityEngine.Debug;
 
 namespace Umpire.Unity {
-    // Writes the logs of the app to the Unity console. The Unity host adds it.
+    // Writes the logs of the app to the Unity console. UnityLoggerFactory uses it.
     public sealed class UnityLogProvider : ILoggerProvider {
         public ILogger CreateLogger(string categoryName) => new UnityLogger(categoryName);
 

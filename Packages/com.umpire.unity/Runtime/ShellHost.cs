@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Umpire.Kernels;
 using UnityEngine;
 
@@ -13,6 +15,15 @@ namespace Umpire.Unity {
             Args = Application.isEditor
                 ? arguments
                 : arguments.Concat(Environment.GetCommandLineArgs().Skip(1)).ToArray();
+        }
+
+        // The Umpire logs go to the Unity console. Without an ILoggerFactory, Umpire uses the null logger.
+        // Register an instance, as the null logger of Umpire is: a lazy singleton takes the container lock, and on
+        // IL2CPP that lock can throw SynchronizationLockException (vsa-template#458). The factory holds no
+        // resources, so the container need not dispose it.
+        protected override void Configure(IServiceCollection services, AppTypes types) {
+            base.Configure(services, types);
+            services.AddSingleton<ILoggerFactory>(new UnityLoggerFactory());
         }
     }
 }

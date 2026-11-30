@@ -10,12 +10,12 @@
 /*.csproj
 TestResults*.xml
 
-# il2cpp-check.ps1
-/Il2cppCheck/
+# player-check.ps1
+/PlayerCheck/
 
-# Il2cppCheck.cs writes the scene of the check
-/Assets/Check.unity
-/Assets/Check.unity.meta
+# PlayerCheckBuild.cs writes the scene of the player check
+/Assets/Checks/PlayerCheck/PlayerCheck.unity
+/Assets/Checks/PlayerCheck/PlayerCheck.unity.meta
 
 # Test suite client
 /Assets/StatusChecker/Client~/bin/

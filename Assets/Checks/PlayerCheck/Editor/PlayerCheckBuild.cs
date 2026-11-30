@@ -6,14 +6,17 @@ using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-public static class Il2cppCheck {
-    const string Scene = "Assets/Check.unity";
+// Builds the player of the player check. player-check.ps1 calls Build with -executeMethod PlayerCheckBuild.Build.
+// The scene of the check is Basic.unity with the check object: a copy that git ignores.
+public static class PlayerCheckBuild {
+    const string BasicScene = "Assets/Samples/Basic/Basic.unity";
+    const string Scene = "Assets/Checks/PlayerCheck/PlayerCheck.unity";
 
     public static void Build() {
-        var output = Argument("-checkOutput") ?? Path.GetFullPath("Il2cppCheck/Player");
+        var output = Argument("-checkOutput") ?? Path.GetFullPath("PlayerCheck/Player");
         var useBackend = Enum.Parse<ScriptingImplementation>(Argument("-checkBackend") ?? "IL2CPP");
         var useStripping = Enum.Parse<ManagedStrippingLevel>(Argument("-checkStripping") ?? "Minimal");
-        MakeSceneWithShellAndCheck();
+        MakeSceneFromBasicSample();
         var target = NamedBuildTarget.Standalone;
         var backend = PlayerSettings.GetScriptingBackend(target);
         var stripping = PlayerSettings.GetManagedStrippingLevel(target);
@@ -23,7 +26,7 @@ public static class Il2cppCheck {
             PlayerSettings.SetManagedStrippingLevel(target, useStripping);
             report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                 scenes = new[] { Scene },
-                locationPathName = Path.Combine(output, "VsaCheck.exe"),
+                locationPathName = Path.Combine(output, "PlayerCheck.exe"),
                 target = BuildTarget.StandaloneWindows64,
                 options = BuildOptions.None,
             });
@@ -38,12 +41,12 @@ public static class Il2cppCheck {
         EditorApplication.Exit(summary.result == BuildResult.Succeeded ? 0 : 1);
     }
 
-    static void MakeSceneWithShellAndCheck() {
-        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-        var shell = new GameObject("Shell").AddComponent<Basic.BasicShell>();
+    static void MakeSceneFromBasicSample() {
+        var scene = EditorSceneManager.OpenScene(BasicScene, OpenSceneMode.Single);
+        var shell = UnityEngine.Object.FindFirstObjectByType<Basic.BasicShell>();
         shell.Arguments = new[] { "--Probe:Order=inspector" };
-        new GameObject("Check").AddComponent<SampleApp.Check>();
-        EditorSceneManager.SaveScene(scene, Scene);
+        new GameObject("PlayerCheck").AddComponent<Checks.PlayerCheck>();
+        EditorSceneManager.SaveScene(scene, Scene, true);
     }
 
     static string Argument(string name) {

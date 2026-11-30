@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
+using CheckProbe;
 using Sample;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
@@ -11,9 +12,10 @@ using Umpire.Unity;
 using Umpire.Vsa.Composition;
 using UnityEngine;
 
-namespace SampleApp {
-    // The check of the basic shell in a player. It writes one CHECK line for each item.
-    public sealed class Check : MonoBehaviour {
+namespace Checks {
+    // The player check: a smoke test of the Basic sample in a built player (IL2CPP or Mono).
+    // It writes one CHECK line for each item. player-check.ps1 reads the lines. See README.md.
+    public sealed class PlayerCheck : MonoBehaviour {
         const float WaitSeconds = 10;
 
         int failures;
@@ -42,7 +44,7 @@ namespace SampleApp {
             Line("running", Shell.AppIsRunning ? "yes" : "no", "yes");
             CheckArguments();
             var types = Shell.Services.GetRequiredService<AppTypes>();
-            Line("modules", string.Join(",", types.Modules.Select(m => m.Name)), "Sample");
+            Line("modules", string.Join(",", types.Modules.Select(m => m.Name).OrderBy(n => n)), "CheckProbe,Sample");
             var moves = types.Registered()
                 .Where(t => t.IsGenericType && t.GetGenericTypeDefinition().Name.StartsWith("MoveHandler"))
                 .Select(t => t.GetGenericArguments()[0].Name)

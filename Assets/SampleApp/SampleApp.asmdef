@@ -1,5 +1,0 @@
-{
-  "name": "SampleApp",
-  "rootNamespace": "SampleApp",
-  "references": ["Basic", "Sample", "Umpire.Unity"]
-}

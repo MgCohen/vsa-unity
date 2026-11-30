@@ -2,126 +2,138 @@
 
 Status: proposal, waits for review. Page: https://claude.ai/artifact/FmdwzJVX43yktdPA769dT4
 
-Each kind of thing has one place:
+Two repos. vsa-unity holds the package, its tests, the player check and the dev tools. vsa-consumer-unity installs the package from the git tag and holds the three samples: raw VSA, basic UPM and dice.
 
-| Part | Target folder | Proves |
+## The DLL conflict
+
+Result: there is no conflict if the raw sample uses the DLLs of the package. Unity refuses a second copy of `Umpire.dll` in the same project (two precompiled assemblies with the same name). PR #16 of vsa-consumer-unity already uses the DLLs of the package: `Hello.asmdef` lists `Umpire.dll`, `Umpire.Vsa.dll` and the DI abstractions as precompiled references, and it compiles.
+
+| Option | How | Proves | Cost |
+|---|---|---|---|
+| 1. DLLs of the package (recommended) | `Raw.asmdef`: `overrideReferences`, precompiled `Umpire.dll`, `Umpire.Vsa.dll`, DI. No `Umpire.Unity` | The Umpire API (`AppBuilder`, `LocalHost`, `App<VsaKernel>`) runs in Unity with no package code | None. Same project, same Library |
+| 2. A second Unity project | `RawProject/` with the template archive in `Assets/Plugins/` | Also: the archive imports by itself, with its own import settings | A second Library, a second vendor script, a second Editor start for each check |
+| 3. A branch without the package | The raw sample on its own branch | As option 2 | The branches drift. Not a standing check |
+
+What "raw" proves with option 1:
+
+- It proves that the Umpire DLLs, as the package ships them, compile and run in Unity with only the Umpire API.
+- It splits a failure in two. If Raw fails, the cause is Umpire or its DLLs. If Raw passes and Basic fails, the cause is the package code.
+- It does not prove that the template archive imports with no package. vsa-template `docs/unity.md` names the package as the Unity path, so that is not a supported way.
+- It does not prove the Umpire rules on raw code. The analyzer is in the `Umpire.Unity` asmdef folder, so it runs only on assemblies that reference `Umpire.Unity` (known: #2). The first compile confirms this.
+
+## Summary
+
+| Part | Repo and folder | Level |
 |---|---|---|
-| UPM package | `Packages/com.umpire.unity/` | Level 2: the package works |
-| Raw sample | `Assets/Samples/Raw/` | Level 1: Umpire imports and runs, with no package code |
-| Basic sample | `Assets/Samples/Basic/` | Level 3: a `VsaShell` with one module runs and logs |
-| Dice sample | `Assets/Samples/DiceGame~/` (off) | Level 4: the standard sample, after its issues |
-| Player check | `Assets/Checks/PlayerCheck/` | Level 3 in an IL2CPP player |
-| Tools | `Assets/Tools/` | Not Umpire work. Each tool stays separate |
+| UPM package | vsa-unity `Packages/com.umpire.unity/` | 2: the package works |
+| Player check | vsa-unity `Assets/Checks/PlayerCheck/` | 3 in an IL2CPP player, before each tag |
+| Dev tools | vsa-unity `Assets/Tools/` | Not Umpire work |
+| Raw sample | consumer `Assets/Samples/Raw/` | 1: Umpire runs with no package code |
+| Basic sample | consumer `Assets/Samples/Basic/` (was `HelloApp/`) | 3: a `VsaShell` with one module |
+| Dice sample | consumer `Assets/Samples/DiceGame~/` (off) | 4: the standard sample, after issues A and B |
 
-Rule: a folder with a `~` suffix is off. Unity does not compile it. Each `~` folder has one open issue that says what it needs.
+Rule in both repos: a folder with a `~` suffix is off. Unity does not compile it. Each one has one open issue.
 
-## Target folders
+## Where things go
+
+### Dice sample: consumer only
+
+The two copies are identical now: 79 files, the same blobs.
+
+| Place | For | Against |
+|---|---|---|
+| Consumer only (recommended) | One copy. It tests the real install path. It is what a user sees | A package change reaches it only through a tag, or through a local `file:` path on a dev branch |
+| vsa-unity only | A fast loop for package work | The consumer check loses its game |
+| Both | Both loops | The two copies drift. Each fix is done twice |
+
+vsa-unity removes its copy with `git rm`. The history stays. For package work on views and factories, the package tests cover the parts. The consumer can point to the local package on a dev branch.
+
+### Player check (`Check.cs`): vsa-unity
+
+- What: a player smoke test. A MonoBehaviour writes one `CHECK name=value` line for each item. `player-check.ps1` builds the player, runs it and reads the lines.
+- Why not NUnit: it must run in a built IL2CPP player with stripping, as a consumer ships it. The normal test run is in the Editor (Mono, no stripping).
+- Why vsa-unity: release step 3 runs it before the tag. It needs only a shell and a module, so its fixture moves into the check folder: `CheckShell` (was `SampleShell`) and the `Sample` module, with the struct type-argument handlers.
+- The consumer `Check.cs` of PR #16 (Editor Play Mode lines) becomes a normal PlayMode test of the Basic sample.
+
+### VContainer sample: vsa-unity, off
+
+It tests an optional bridge of the package. It moves to `Assets/Samples/VContainer~/`. Issue D decides if it goes to the consumer.
+
+## vsa-unity folders
 
 ```text
 vsa-unity/
-  Packages/com.umpire.unity/        package: what consumers install
-    Runtime/                        Shell, ShellHost, VsaShell, Plugins/ (Umpire DLLs), Analyzers/
-    Runtime/Disabled~/              off: views, factories, settings, VContainer, logger (issues A to E)
-    Editor/
-    Tests/Editor, Tests/Runtime     level 2
-    Tests/Disabled~/                tests of the off parts
+  Packages/com.umpire.unity/          what consumers install. Only change: delete VsaShellOfTArchitecture.cs
+    Runtime/                          Shell, ShellHost, VsaShell, Plugins/ (Umpire DLLs), Analyzers/
+    Runtime/Disabled~/                off: views, factories, settings, VContainer, logger (issues A to E)
+    Tests/                            level 2: EditMode and PlayMode tests
   Assets/
-    Samples/
-      SampleModule/                 Sample.asmdef: one plain VSA module (ping). Umpire DLLs only. Raw and Basic run it
-      Raw/                          level 1: RawEntry.cs (AppBuilder over LocalHost, App<VsaKernel>), Raw.unity, Tests/ (EditMode). No Umpire.Unity
-      Basic/                        level 3: BasicShell : VsaShell, logs the pong in OnStart. Basic.unity, Tests/ (PlayMode)
-      DiceGame~/                    level 4, off until issue G
-      VContainer~/                  off until issue D
-    Checks/
-      PlayerCheck/                  PlayerCheck.cs (CHECK lines), README.md
-        Probe/                      CheckProbe module: struct type-argument handlers
-        Editor/PlayerCheckBuild.cs  builds the player from Basic.unity
-        Disabled~/FactoryCheck.cs   off until issue B
+    Checks/PlayerCheck/               PlayerCheck.cs (was Check.cs), CheckShell.cs (was SampleShell.cs), README.md
+      Module/                         Sample module (was Assets/Sample/)
+      Editor/PlayerCheckBuild.cs      was Assets/Editor/Il2cppCheck.cs
+      Disabled~/FactoryCheck.cs       issue B
+    Samples/VContainer~/              off, issue D
     Tools/
-      StatusChecker/                status checker, vsa-unity CLI (Client~ is .NET)
-      StatusLab/                    lab; Runner~/ holds the .NET runner and results
-      TestSuite/, TestSuiteLab/     test suite (off: VSA_TESTSUITE_ENABLED)
-  docs/                             GENERICS.md, migrations/preview.25.md
-  README.md, AGENTS.md
-  run-tests.ps1                     EditMode + PlayMode: levels 1, 2, 3
-  player-check.ps1                  was il2cpp-check.ps1
-  update-umpire.ps1
+      StatusChecker/                  status checker, vsa-unity CLI
+      StatusLab/                      lab; Runner~/ = root Tools/StatusLab
+      TestSuite/, TestSuiteLab/       test suite (off: VSA_TESTSUITE_ENABLED)
+  docs/                               GENERICS.md, migrations/preview.25.md
+  run-tests.ps1                       package tests (level 2)
+  player-check.ps1                    was il2cpp-check.ps1 (level 3 in a player)
+  update-umpire.ps1                   vendors the Umpire DLLs
 ```
 
-## Current to target
+| Now | Target |
+|---|---|
+| `Assets/Sample/` | `Assets/Checks/PlayerCheck/Module/` |
+| `Assets/SampleApp/SampleShell.cs`, `Check.cs` | `Assets/Checks/PlayerCheck/CheckShell.cs`, `PlayerCheck.cs` |
+| `Assets/Editor/Il2cppCheck.cs` | `Assets/Checks/PlayerCheck/Editor/PlayerCheckBuild.cs` |
+| `Assets/Disabled~/DiceGame/`, `Assets/Disabled~/Tests/DiceGame/` | Delete (the consumer has the same files) |
+| `Assets/Disabled~/VContainerSample/` | `Assets/Samples/VContainer~/` |
+| `Assets/Disabled~/SampleApp/FactoryCheck.cs` | `Assets/Checks/PlayerCheck/Disabled~/` |
+| `Assets/StatusChecker/`, `StatusLab/`, `TestSuite/`, `TestSuiteLab/` | `Assets/Tools/<same name>/` |
+| `Tools/StatusLab/` | `Assets/Tools/StatusLab/Runner~/` |
+| `GENERICS.md`, `MIGRATION-preview.25.md` | `docs/` |
+| `il2cpp-check.ps1` | `player-check.ps1` |
 
-| Now | Target | Reason |
-|---|---|---|
-| `Assets/Sample/` | `Assets/Samples/SampleModule/` | The module of the samples. The struct probe types go to the check |
-| `Assets/SampleApp/SampleShell.cs` | `Assets/Samples/Basic/BasicShell.cs` | The basic sample. It logs a pong, so it shows a result |
-| `Assets/SampleApp/Check.cs` | `Assets/Checks/PlayerCheck/PlayerCheck.cs` | A check, not sample code |
-| `Assets/Editor/Il2cppCheck.cs` | `Assets/Checks/PlayerCheck/Editor/PlayerCheckBuild.cs` | Next to the check that it builds |
-| `Assets/Check.unity` (made, ignored) | `Assets/Checks/PlayerCheck/PlayerCheck.unity` (made, ignored) | Made from `Basic.unity` and the check object |
-| (none) | `Assets/Samples/Raw/` | New: level 1 |
-| `Assets/Disabled~/DiceGame/`, `Assets/Disabled~/Tests/DiceGame/` | `Assets/Samples/DiceGame~/` | All samples in one place. Still off |
-| `Assets/Disabled~/VContainerSample/` | `Assets/Samples/VContainer~/` | All samples in one place. Still off |
-| `Assets/Disabled~/SampleApp/FactoryCheck.cs` | `Assets/Checks/PlayerCheck/Disabled~/` | Part of the player check |
-| `Assets/StatusChecker/`, `StatusLab/`, `TestSuite/`, `TestSuiteLab/` | `Assets/Tools/<same name>/` | Tools in one place, apart from Umpire work |
-| `Tools/StatusLab/` (root) | `Assets/Tools/StatusLab/Runner~/` | One folder for each tool. Fix 2 path references |
-| `GENERICS.md`, `MIGRATION-preview.25.md` | `docs/` | The root keeps README, AGENTS and scripts |
-| `il2cpp-check.ps1` | `player-check.ps1` | One term: player check. It also runs Mono |
-| `Runtime/Disabled~/VsaShellOfTArchitecture.cs` | Delete | Removed by decision B1. No issue |
+## Consumer folders
 
-## Dependencies
+This work starts from `main` after PR #16 merges. PR #16 itself does not change.
+
+```text
+vsa-consumer-unity/
+  Packages/manifest.json     com.umpire.unity at the tag; add testables [com.umpire.unity] so the package tests run on the installed package
+  Assets/Samples/
+    Hello/                   Hello module (from PR #16). Package DLLs only. Raw and Basic run it
+    Raw/                     level 1: RawEntry.cs (AppBuilder over LocalHost, App<VsaKernel>, FixedModules), logs the reply. Raw.unity, Tests/ (EditMode)
+    Basic/                   level 3: was HelloApp/. BasicShell : VsaShell logs the reply. Basic.unity, Tests/ (PlayMode, replaces Check.cs)
+    DiceGame~/               level 4: off until issue G. Its tests in Tests/
+  run-tests.ps1              new: EditMode and PlayMode tests (levels 1, 2, 3)
+```
+
+## Levels
+
+| Level | Proves | Check | Repo |
+|---|---|---|---|
+| 1 Umpire imports | The Umpire API runs in Unity with no package code | Raw EditMode test: run, send, read the reply | consumer |
+| 2 Package works | `Shell`, `ShellHost`, `VsaShell`, analyzer labels | Package tests: in vsa-unity (dev), and in the consumer through `testables` (installed) | both |
+| 3 Basic works | A `VsaShell` with one module starts, handles a request, logs, stops | Basic PlayMode test (consumer). Player check in IL2CPP (vsa-unity) | both |
+| 4 Dice works | Views, factories, scenes | Dice PlayMode tests, play the game | consumer, after issue G |
 
 ```mermaid
 flowchart LR
-  pkg[Umpire.Unity] --> dll[Umpire DLLs]
-  ptest[Package tests] --> pkg
-  mod[Sample module] --> dll
-  basic[Basic] --> pkg
-  basic --> mod
-  btest[Basic tests] --> basic
-  raw[Raw] --> mod
-  raw -.no package.-> dll
-  rtest[Raw tests] --> raw
-  check[PlayerCheck + CheckProbe] --> basic
-  tools[Tools] -.-> pkg
+  U[vsa-unity: package tests, player check] -->|merge, tag| T[Tag v-version]
+  T -->|manifest| C[vsa-consumer-unity: raw, basic, dice]
 ```
 
-Arrows are asmdef references. Raw never references `Umpire.Unity`. The package references no sample.
-
-## Checks and levels
-
-| Level | Proves | Check | Run by |
-|---|---|---|---|
-| 1 Umpire imports | The Umpire DLLs and the analyzer compile in Unity. An app runs over `LocalHost` with no package code | Batch compile. Raw EditMode test: run the app, send a ping, read the pong | `run-tests.ps1` |
-| 2 Package works | `Shell`, `ShellHost`, `VsaShell`, analyzer labels | Package EditMode (39) and PlayMode (10) tests | `run-tests.ps1` |
-| 3 Basic works | A `VsaShell` with one module starts, handles a request, logs, stops | Basic PlayMode test. Player check (IL2CPP and Mono player) | `run-tests.ps1`, `player-check.ps1` |
-| 4 Dice works | Views, factories, scenes: the full game | DiceGame PlayMode tests, play in vsa-consumer-unity | After issue G |
-
-### The player check (was `Check.cs`)
-
-- What: a player smoke test of the Basic sample. A MonoBehaviour writes one `CHECK name=value` line for each item. `player-check.ps1` builds the player, runs it and reads the lines.
-- Why not NUnit: the check must run in a built IL2CPP player with stripping, as a consumer ships it. The normal test run is in the Editor (Mono, no stripping).
-- Lines: `shell`, `running`, `argument`, `argument-order`, `unity-argument`, `modules`, `typeArguments`, `request`, `struct-argument` (known FAIL, vsa-template#458), `stopped`.
-- Change: the struct probe types move out of the sample module into `Probe/` (`CheckProbe`). The line `modules` then expects `CheckProbe,Sample`.
-
-## The dice sample
-
-It moves to `Assets/Samples/DiceGame~/` now, still off. It comes back to `Assets/Samples/DiceGame/` and becomes the standard test sample after these steps:
-
-1. Views: the `UnityHost` app scope and `ViewInjector` (issue A).
-2. Factories and `Bound<T>` for the roll list (issue B).
-3. `DiceShell : VsaShell`. `DiceHost` goes: `ScannedModules` finds the modules, or a `Compose` override gives them.
-4. Asmdefs for the dice code (it is in `Assembly-CSharp` now).
-5. `Definition/` stays off (`Definition~/`) until issue F.
-6. The dice scenes go back in the build settings. `DiceGame.PlayTests` go back in `run-tests.ps1`.
-7. Play it in vsa-consumer-unity from the git URL.
-
-## Issue texts (not opened yet)
+## Issue texts (open in vsa-unity after approval)
 
 ### A. Views: UnityHost app scope and view injection
 
 - What it was: `UnityHost` made the app scope and bound the views of loaded scenes to presenters (`ViewInjector`, `View<T>`, `PresenterComponent<T>`).
 - Why it is off: the basic shell uses the plain `LocalHost`. preview.25 removed `PresenterScope`.
 - What it needs: a scope hook. Either `UnityHost : LocalHost` with a protected scope hook in vsa-template, or `UnityHost : AppHost` that makes the scope as `LocalHost.Start` does (scope, `ScopeContext.Context`, `JoinRouter()`). Then the view injection runs after the scope.
-- Done when: `ViewTests` pass. It blocks the dice sample.
+- Done when: `ViewTests` pass. It blocks issue G.
 - Related: #71, vsa-template#232.
 
 ### B. Factories and `Bound<T>`
@@ -129,7 +141,7 @@ It moves to `Assets/Samples/DiceGame~/` now, still off. It comes back to `Assets
 - What it was: `Umpire.Factories` (`IFactory`, `Binder`, `IBindable`) and the Unity prefab factories (`Bound<T>`, `IPrefabFactory`, `AddPrefabFactory`).
 - Why it is off: the Unity links come after the basic pass.
 - What it needs: a registration path in the builder chain (a module or `WithUnityServices()`). Bound views need issue A.
-- Done when: `FactoryTests`, `TemplateFactoryTests` and `PrefabFactoryTests` pass, and the player check has the `FactoryCheck` lines again. It blocks the dice sample.
+- Done when: `FactoryTests`, `TemplateFactoryTests` and `PrefabFactoryTests` pass, and the player check has the `FactoryCheck` lines again. It blocks issue G.
 
 ### C. Settings assets
 
@@ -140,10 +152,10 @@ It moves to `Assets/Samples/DiceGame~/` now, still off. It comes back to `Assets
 
 ### D. VContainer bridge
 
-- What it was: `Umpire.Unity.VContainer` (`VsaLifetimeScope`, `VsaScope`), `HostImports` and the internals for the bridge (`AssemblyInfo.cs`), and the VContainer sample.
+- What it was: `Umpire.Unity.VContainer` (`VsaLifetimeScope`, `VsaScope`), `HostImports`, the internals for the bridge (`AssemblyInfo.cs`) and the VContainer sample.
 - Why it is off: it reads the host scope of `UnityHost`, which is off.
-- What it needs: issue A (the app scope), then `HostImports` over the new host.
-- Done when: `VContainerBridgeTests` pass and `Assets/Samples/VContainer~` is on.
+- What it needs: issue A, then `HostImports` over the new host. A decision: does the sample go to the consumer?
+- Done when: `VContainerBridgeTests` pass and the sample is on.
 - Related: #52.
 
 ### E. Unity logger
@@ -157,33 +169,42 @@ It moves to `Assets/Samples/DiceGame~/` now, still off. It comes back to `Assets
 
 - What it was: architecture definitions with custom rules: `DiceArchitecture`, `TestSuiteArchitecture`, `CliCommand`.
 - Why it is off: preview.25 moved the definition API to check-time DLLs. Unity has no build step for them.
-- What it needs: a choice of the three B5 options (Editor-only asmdef with the definition DLLs as Editor plugins, runtime plugins, or off until the engine runs for Unity). `update-umpire.ps1` then copies `definition/`.
+- What it needs: a choice of the three B5 options. `update-umpire.ps1` then copies `definition/`.
 - Related: #8, #62, #71.
 
-### G. The dice sample is the standard sample
+### G. Dice is the standard sample (consumer)
 
-- What: bring `DiceGame` back and make it the sample that each release tests.
 - Needs: issues A and B. Issue F is optional.
-- Steps: see "The dice sample".
-- Done when: the dice PlayMode tests pass in `run-tests.ps1`, and the game plays in vsa-consumer-unity.
+- Steps:
+  1. `DiceShell : VsaShell`. `DiceHost` goes.
+  2. Add asmdefs for the dice code (it is in `Assembly-CSharp` now).
+  3. `Definition/` stays off until issue F.
+  4. Put the scenes back in the build settings, and turn on the dice PlayMode tests.
+  5. Release step 5 plays it.
+- Done when: the dice PlayMode tests pass in the consumer, and the game plays.
 
-## Move steps
+## Steps
+
+vsa-unity, branch `layout/package-checks`:
 
 1. Open issues A to G. The PR closes #50.
-2. Make the branch `layout/samples-checks` from `main`.
-3. Docs: `git mv` to `docs/`. Commit.
-4. Samples: `git mv` the module to `Samples/SampleModule/` and the shell to `Samples/Basic/BasicShell.cs`. Add `Basic.asmdef`, `Basic.unity`, the log and one PlayMode test. Commit.
-5. Raw sample: add `RawEntry`, `Raw.asmdef` (no `Umpire.Unity`), `Raw.unity` and one EditMode test. Commit.
-6. Player check: `git mv` the check and the build script. Move the struct probe types to `Probe/`. Rename the script. Update `.gitignore`. Commit.
-7. Off parts: `git mv` DiceGame, the VContainer sample and `FactoryCheck`. Delete `VsaShellOfTArchitecture.cs`. Commit.
-8. Tools: `git mv` to `Assets/Tools/`. Fix the csproj path, the `ReplayTests` path, the scene paths in the build settings and the READMEs. Commit.
-9. README: the layout table, the levels table and the commands. Commit.
-10. Run the batch compile, `run-tests.ps1`, `player-check.ps1` (only the `struct-argument` FAIL), `player-check.ps1 -Backend Mono2x` (all ok) and `dotnet test` of the status checker.
-11. Ask the user before the PR.
+2. `git mv` the docs to `docs/`.
+3. Player check: `git mv` the module, the shell, the check and the build script to `Assets/Checks/PlayerCheck/`. Rename the script. Add the README. Update `.gitignore`.
+4. Off parts: delete DiceGame and its tests. Move the VContainer sample and `FactoryCheck`. Delete `VsaShellOfTArchitecture.cs`.
+5. Tools: `git mv` to `Assets/Tools/`. Fix the csproj path, the `ReplayTests` path and the scene paths in the build settings.
+6. README: the layout, the levels and the release steps with the consumer.
+7. Run the batch compile, `run-tests.ps1`, `player-check.ps1` (only the `struct-argument` FAIL, #458), `player-check.ps1 -Backend Mono2x` and `dotnet test` of the status checker.
+8. Ask the user before the PR.
 
-If the tools must stay where they are, step 8 goes, and the README only groups them.
+vsa-consumer-unity, after PR #16 merges:
+
+1. `git mv` `Hello/` and `HelloApp/` to `Assets/Samples/Hello/` and `Assets/Samples/Basic/`. `git mv` `Assets/Disabled~/DiceGame/` to `Assets/Samples/DiceGame~/`.
+2. Add the Raw sample and its EditMode test. Replace `Check.cs` with a Basic PlayMode test.
+3. Add `testables` and `run-tests.ps1`.
+4. Run the tests. Ask the user before the PR.
+
+If the tools must stay in place, step 5 of vsa-unity goes.
 
 ## Open questions
 
 - Unity Test Framework can run PlayMode tests in a standalone player (`-testPlatform StandaloneWindows64`). It is not tried here with IL2CPP and stripping. If it works, the player check can become that run. Not in this plan.
-- Later: ship Basic and DiceGame as UPM samples (`Samples~` and the `samples` list in `package.json`). Not in this plan, because the project tests them in `Assets/`.

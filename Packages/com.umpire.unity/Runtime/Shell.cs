@@ -129,7 +129,7 @@ namespace Umpire.Unity {
         }
 
         void Run() {
-            starting = new ShellHost(arguments);
+            starting = new UnityHost(arguments);
             try {
                 RunApp(starting);
             } catch {

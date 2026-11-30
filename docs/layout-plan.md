@@ -35,7 +35,7 @@ Rule: a folder with a `~` suffix is off. Unity does not compile it. Each `~` fol
 ```text
 vsa-unity/
   Packages/com.umpire.unity/        package: what consumers install
-    Runtime/                        Shell, ShellHost, VsaShell, Plugins/ (Umpire DLLs), Analyzers/
+    Runtime/                        Shell, UnityHost, VsaShell, Plugins/ (Umpire DLLs), Analyzers/
     Runtime/Disabled~/              off: views, factories, settings, VContainer, logger (issues A to E)
     Editor/
     Tests/Editor, Tests/Runtime     level 2
@@ -106,7 +106,7 @@ Arrows are asmdef references. Raw never references `Umpire.Unity`. The package r
 | Level | Proves | Check | Run by |
 |---|---|---|---|
 | 1 Umpire imports | The Umpire DLLs and the analyzer compile in Unity. An app runs over `LocalHost` with no package code | Batch compile. Raw EditMode test: run the app, send a ping, read the pong | `run-tests.ps1` |
-| 2 Package works | `Shell`, `ShellHost`, `VsaShell`, analyzer labels | Package EditMode (39) and PlayMode (10) tests | `run-tests.ps1` |
+| 2 Package works | `Shell`, `UnityHost`, `VsaShell`, analyzer labels | Package EditMode (39) and PlayMode (10) tests | `run-tests.ps1` |
 | 3 Basic works | A `VsaShell` with one module starts, handles a request, logs, stops | Basic PlayMode test. Player check (IL2CPP and Mono player) | `run-tests.ps1`, `player-check.ps1` |
 | 4 Dice works | Views, factories, scenes: the full game | DiceGame PlayMode tests | After issue G |
 | Install | The package installs from the tag and runs | The Hello sample, later the dice copy, in vsa-consumer-unity | Release step 5 |

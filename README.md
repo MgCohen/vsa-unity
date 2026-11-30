@@ -20,14 +20,15 @@ For offline or patched use, copy `Packages/com.umpire.unity/` into the `Packages
 | Path | Contains |
 |---|---|
 | `Packages/com.umpire.unity/` | The package: runtime, editor scripts, tests |
-| `Assets/TestSuite/` | The test suite: drives a running game from the `unity` CLI. It is a project folder for now, not a package. See its [README](Assets/TestSuite/README.md). |
-| `Assets/TestSuiteLab/` | The lab scenes and lab scripts of the test suite |
+| `Assets/TestSuite/` | The test suite: drives a running game from the `unity` CLI. It is a project folder for now, not a package. See its [README](Assets/TestSuite/README.md). Off for now: its asmdefs need the define `VSA_TESTSUITE_ENABLED` |
+| `Assets/TestSuiteLab/` | The lab scenes and lab scripts of the test suite. Off for now, as the test suite |
 | `Assets/StatusChecker/` | The status checker and the CLI `vsa-unity`. See its [README](Assets/StatusChecker/README.md). |
 | `Assets/Sample/` | A small module in one asmdef |
-| `Assets/SampleApp/` | `SampleShell`, `SampleHost` and the `Check` view of the IL2CPP check |
-| `Assets/VContainerSample/` | A VContainer scene that uses the two directions of `Umpire.Unity.VContainer` |
+| `Assets/SampleApp/` | `SampleShell` and the `Check` component of the IL2CPP check |
+| `Assets/Disabled~/` | The samples that need the disabled Unity links: DiceGame, its tests, the VContainer sample. Unity does not compile this folder |
 | `Assets/Editor/Il2cppCheck.cs` | Builds the IL2CPP player of the check |
-| `update-umpire.ps1` | Copies the Umpire DLLs and analyzers of a template release into the package |
+| `update-umpire.ps1` | Copies the Umpire DLLs and the engine analyzer of a template release into the package |
+| `MIGRATION-preview.25.md` | The migration to Umpire preview.25: the changes, the decisions, the disabled parts and the known failure |
 
 ## Commands
 
@@ -62,17 +63,19 @@ The workflow `.github/workflows/latest-tag.yml` moves the tag `latest` to each c
 
 ## The IL2CPP check
 
-`il2cpp-check.ps1` builds a Windows IL2CPP player with managed stripping Minimal, and runs it. The player starts the app through `SampleShell` (a `Shell<Vsa<SampleHost>>`) and writes `CHECK` lines to its log.
+`il2cpp-check.ps1` builds a Windows IL2CPP player with managed stripping Minimal, and runs it. The player starts the app through `SampleShell` (a `VsaShell`, so `Shell<VsaKernel>`) and writes `CHECK` lines to its log.
 
 | Line | Shows |
 |---|---|
-| `shell`, `presenter-dispatch` | `SampleShell` owns the app, and `UnityHost` adds the dispatch |
-| `argument`, `unity-argument` | `--Probe:Value=42` is in `IConfiguration`, and `-batchmode` is not |
+| `shell`, `running` | `SampleShell` owns the app, and auto-start started it |
+| `argument`, `unity-argument` | `--Probe:Value=42` is in `HostArguments`, and `-batchmode` is not |
 | `argument-order` | A process argument wins over the same key in `Shell.Arguments` |
-| `modules`, `typeArguments` | `SampleHost` gives the one-asmdef module |
-| `request`, `presenter-event` | A request from a thread pool thread; the event runs on the main thread |
-| `struct-argument` | Handlers closed over struct type arguments |
+| `modules`, `typeArguments` | `ScannedModules` finds the one-asmdef module |
+| `request` | A request through `Shell.Host.SendAsync` from a thread pool thread |
+| `struct-argument` | Handlers closed over struct type arguments, through `IBus` of a new scope. Known failure on IL2CPP: MgCohen/vsa-template#458 |
 | `stopped` | The quit destroys the shell, and `OnStop` runs |
+
+Until vsa-template#458 is fixed, the IL2CPP check exits 1 with one `FAIL` line. `./il2cpp-check.ps1 -Backend Mono2x` passes all lines.
 
 The check runs on a dev machine only. It needs the Windows IL2CPP module of Unity 6000.6.6f1.
 

@@ -6,5 +6,6 @@
     "UnityEngine.UI",
     "VSA.TestSuite"
   ],
-  "autoReferenced": false
+  "autoReferenced": false,
+  "defineConstraints": ["VSA_TESTSUITE_ENABLED"]
 }

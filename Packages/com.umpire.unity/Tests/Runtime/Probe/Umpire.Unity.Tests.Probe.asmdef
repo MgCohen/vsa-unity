@@ -1,0 +1,13 @@
+{
+  "name": "Umpire.Unity.Tests.Probe",
+  "rootNamespace": "Umpire.Unity.Tests.Probe",
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Umpire.dll",
+    "Umpire.Vsa.dll",
+    "Microsoft.Extensions.DependencyInjection.Abstractions.dll"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": true,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

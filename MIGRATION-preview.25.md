@@ -1,6 +1,6 @@
 # Migration to vsa-template 0.2.0-preview.25
 
-Status: **basic pass done, stopped at blocker B6** (see "Blocker B6"). The basic shell compiles and passes all Unity tests. The IL2CPP player fails one check line: a scoped service resolve throws in `Microsoft.Extensions.DependencyInjection`. The Mono player passes all lines.
+Status: **basic pass done**. The basic shell compiles and passes all Unity tests. The IL2CPP player fails one check line, `struct-argument`: a scoped service resolve throws in `Microsoft.Extensions.DependencyInjection` (B6). This is a known failure, tracked in [vsa-template#458](https://github.com/MgCohen/vsa-template/issues/458). The user decided to examine its root cause in a separate session. The Mono player passes all lines.
 
 | Item | Value |
 |---|---|
@@ -64,7 +64,9 @@ Each part is in a folder with a `~` suffix (Unity does not compile it), or its a
 
 Not changed yet: `README.md` and `Packages/com.umpire.unity/README.md` still describe the preview.24 shells and `UnityHost`.
 
-## Blocker B6: a scoped resolve throws in the IL2CPP player
+## Known failure B6: a scoped resolve throws in the IL2CPP player
+
+Tracked in [vsa-template#458](https://github.com/MgCohen/vsa-template/issues/458). The root cause is for a separate session. Until it is fixed, `il2cpp-check.ps1` exits 1 with one `FAIL` line (`struct-argument`).
 
 Error (player log, `il2cpp-check.ps1`, stripping Minimal):
 

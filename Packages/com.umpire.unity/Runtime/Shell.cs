@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Umpire.Kernels;
 using UnityEngine;
 
@@ -6,7 +7,8 @@ namespace Umpire.Unity {
     // The shell of an Umpire app over a kernel. It is the entry of the app, as Program.cs is for a .NET app: it owns
     // the builder chain. The kernel selects the architecture (VsaKernel gives VsaArchitecture).
     //   public sealed class GameShell : VsaShell { protected override void OnStart() { } }
-    // Compose adds links to the chain, for example WithModules or WithServices.
+    // Compose adds links to the chain, for example WithModules or WithServices. The default chain has
+    // WithUnitySettings: the settings assets of the shell, then the UnitySettings classes. Compose can replace it.
     public abstract class Shell<TKernel> : Shell, IAppEntry<TKernel> where TKernel : Kernel, new() {
         protected virtual AppBuilder<ShellApp> Compose(AppBuilder<ShellApp> app) => app;
 
@@ -17,7 +19,9 @@ namespace Umpire.Unity {
         }
 
         private protected sealed override void RunApp(LocalHost host) =>
-            Compose(AppBuilder<ShellApp>.WithHost(host).WithApp(() => new ShellApp(this))).Run();
+            Compose(AppBuilder<ShellApp>.WithHost(host)
+                .WithApp(() => new ShellApp(this))
+                .WithUnitySettings(SettingsAssets, GetType().Assembly)).Run();
 
         // The app class of the shell. Each hook goes to the shell.
         protected sealed class ShellApp : App<TKernel>, IShellApp {
@@ -52,6 +56,9 @@ namespace Umpire.Unity {
         [SerializeField, Tooltip("The arguments of the host, for example --Key=Value.")]
         string[] arguments = Array.Empty<string>();
 
+        [SerializeField, Tooltip("The module settings assets. The first asset for a module wins.")]
+        List<ModuleSettingsAsset> settingsAssets = new List<ModuleSettingsAsset>();
+
         IShellApp app;
         LocalHost host;
         LocalHost starting;
@@ -74,6 +81,9 @@ namespace Umpire.Unity {
             get => arguments;
             set => arguments = value ?? Array.Empty<string>();
         }
+
+        // The module settings assets. The next StartApp reads them: a change has no effect on a running app.
+        public List<ModuleSettingsAsset> SettingsAssets => settingsAssets;
 
         // The host of the app that runs now, else null. Send a request with host.SendAsync(request).
         public LocalHost Host => IsRunning ? host : null;

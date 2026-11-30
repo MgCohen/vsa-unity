@@ -6,7 +6,7 @@ A smoke test of the Basic sample in a built Windows player. It is level 3 of the
 |---|---|
 | Run | `./player-check.ps1` from the repository root. `-Backend Mono2x` builds a Mono player |
 | Player | Windows, IL2CPP, managed stripping Minimal |
-| Scene | A copy of `Assets/Samples/Basic/Basic.unity` with the `PlayerCheck` object. `PlayerCheckBuild` makes it. Git ignores it |
+| Scene | A copy of `Assets/Samples/Basic/Basic.unity` with the `PlayerCheck` object and the settings asset `CheckProbeSettings.asset`. `PlayerCheckBuild` makes them. Git ignores them |
 | Output | `PlayerCheck/` in the repository root: `build.log`, `player.log`, the player. Git ignores it |
 | Pass | The build succeeds, the player writes `CHECK done ok` and no `FAIL` line, and the app stops |
 
@@ -22,6 +22,8 @@ The check must run in a built IL2CPP player with stripping, because a consumer s
 | `argument`, `unity-argument` | `--Probe:Value=42` is in `HostArguments`, and `-batchmode` is not |
 | `argument-order` | A process argument wins over the same key in `Shell.Arguments` |
 | `modules`, `typeArguments` | The scan finds `CheckProbe` and `Sample`, and closes `MoveHandler<T>` over `Deck` and `Hand` |
+| `setting-asset` | The settings asset in `Shell.SettingsAssets` gives the `CheckProbe` settings (`WithUnitySettings`) |
+| `setting-config` | `UmpireConfigSettings` binds a TOML table to the settings class by reflection, under stripping (vsa-template#388) |
 | `request` | A request through `Shell.Host.SendAsync` from a thread pool thread |
 | `struct-argument` | The handlers closed over struct type arguments, through `IBus` of a new scope. Known failure on IL2CPP: MgCohen/vsa-template#458 |
 | `stopped` | The quit stops the app: the script finds the line `Basic: the app stopped` |
@@ -33,5 +35,6 @@ Until vsa-template#458 is fixed, the IL2CPP check exits 1 with one `FAIL` line. 
 | Path | Contains |
 |---|---|
 | `PlayerCheck.cs` | The check component |
-| `Probe/` | The `CheckProbe` module: open handlers over struct type arguments. It is not in the sample, because only the check needs it |
+| `CheckProbeSettingsAsset.cs` | The settings asset class of the `CheckProbe` module |
+| `Probe/` | The `CheckProbe` module: open handlers over struct type arguments, and settings. It is not in the sample, because only the check needs it |
 | `Editor/PlayerCheckBuild.cs` | Makes the scene and builds the player |

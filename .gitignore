@@ -13,9 +13,11 @@ TestResults*.xml
 # player-check.ps1
 /PlayerCheck/
 
-# PlayerCheckBuild.cs writes the scene of the player check
+# PlayerCheckBuild.cs writes the scene and the settings asset of the player check
 /Assets/Checks/PlayerCheck/PlayerCheck.unity
 /Assets/Checks/PlayerCheck/PlayerCheck.unity.meta
+/Assets/Checks/PlayerCheck/CheckProbeSettings.asset
+/Assets/Checks/PlayerCheck/CheckProbeSettings.asset.meta
 
 # Test suite client
 /Assets/Tools/StatusChecker/Client~/bin/

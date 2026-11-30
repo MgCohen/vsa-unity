@@ -14,6 +14,9 @@ namespace Umpire.Unity.Tests.Probe {
 
     public sealed record PongResponse(string Text) : IResponse;
 
+    // A request with no handler. At each app start, Umpire logs a warning about it: the log test reads that line.
+    public sealed record UnhandledRequest : IRequest<PongResponse>;
+
     sealed class PingHandler : RequestHandler<PingRequest, PongResponse> {
         public override Task<Result<PongResponse>> HandleAsync(IEnvelope<PingRequest> envelope) =>
             Task.FromResult<Result<PongResponse>>(new PongResponse("pong " + envelope.Message.Text));

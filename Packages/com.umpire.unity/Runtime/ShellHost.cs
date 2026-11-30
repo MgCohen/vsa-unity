@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Umpire.Kernels;
 using UnityEngine;
 
@@ -13,6 +15,13 @@ namespace Umpire.Unity {
             Args = Application.isEditor
                 ? arguments
                 : arguments.Concat(Environment.GetCommandLineArgs().Skip(1)).ToArray();
+        }
+
+        // The Umpire logs go to the Unity console. Without an ILoggerFactory, Umpire uses the null logger.
+        // The factory method needs no reflection, so the IL2CPP linker cannot strip the constructor.
+        protected override void Configure(IServiceCollection services, AppTypes types) {
+            base.Configure(services, types);
+            services.AddSingleton<ILoggerFactory>(_ => new UnityLoggerFactory());
         }
     }
 }

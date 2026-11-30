@@ -23,7 +23,7 @@ Each rule has its default values and its default severity on its class, so the p
 |---|---|
 | `Runtime/Plugins/` | `Umpire.dll` (core), `Umpire.Vsa.dll` (VSA kernel) and their `netstandard2.0` third-party DLLs (7 DLLs) |
 | `Runtime/Analyzers/` | `Umpire.Engine.Analyzer.dll` (Roslyn 4.10) and each DLL that it loads (12 DLLs) |
-| `Runtime/` | `Shell<TKernel>`, `Shell`, `VsaShell`, `ShellHost` |
+| `Runtime/` | `Shell<TKernel>`, `Shell`, `VsaShell`, `ShellHost`, `UnityLoggerFactory`, `UnityLogProvider` |
 | `Runtime/Disabled~/` | The Unity links of earlier versions. Unity does not compile a folder whose name ends with `~` |
 | `Tests/` | EditMode and PlayMode tests. `Tests/Disabled~/` has the tests of the disabled parts |
 
@@ -47,11 +47,11 @@ The shell names only the kernel: `VsaShell` is `Shell<VsaKernel>`, and the kerne
 Shell.Awake                 claims the owner slot, DontDestroyOnLoad (no app start)
 Shell.Start                 if "Auto-start app" is on: StartApp()
 StartApp
-├─ new ShellHost(Arguments)                    a LocalHost with the arguments
+├─ new ShellHost(Arguments)                    a LocalHost with the arguments and the Unity logger
 └─ AppBuilder<ShellApp>.WithHost(host)
    ├─ .WithApp(() => new ShellApp(this))       the hooks go to the shell
    ├─ Compose(...)                             virtual: custom links
-   └─ .Run()                                   ScannedModules, default settings, null logger
+   └─ .Run()                                   ScannedModules, default settings
       └─ OnStart                               Shell.Services is set
 StopApp                     app.Stop(): OnStop, then the host disposes the services
 Shell.OnDestroy             Play Mode exit, player quit: StopApp()
@@ -76,6 +76,7 @@ Shell.OnDestroy             Play Mode exit, player quit: StopApp()
 - `HostArguments` holds `--Key=Value` and `--Key value` of the arguments. The host ignores other arguments, for example `-batchmode`. Get it with `Shell.Services.GetRequiredService<HostArguments>()`.
 - `ScannedModules` finds the modules in each loaded assembly that references `Umpire.dll`, apart from assemblies that reference NUnit. The Editor loads each assembly of the project, so two apps in one project see the modules of both. To give a fixed list, override `Compose`: `app.WithModules(new FixedModules(new ScoreModule()))`.
 - The module name is the last part of the namespace of the module class.
+- The Umpire logs go to the Unity console. `ShellHost` registers `UnityLoggerFactory` as the `ILoggerFactory` of the app. The category is in brackets, for example `[Umpire.Messages] ...`.
 - The settings come from `.umpireconfig` in `AppContext.BaseDirectory`. A Unity app has no such file, so each module gets `new TSettings()`.
 
 ### Limitation: no recompile during Play Mode
@@ -96,14 +97,14 @@ Enter Play Mode Options with domain reload off are supported: each entry starts 
 
 | Part | Earlier use |
 |---|---|
-| `UnityHost`, `UnityLogProvider` | The Unity log, the main-thread presenter scope, the view injection |
+| `UnityHost` | The main-thread presenter scope, the view injection |
 | `AssetSettings`, `UnitySettings`, `ModuleSettingsAsset` | Module settings from assets and code |
 | `View<T>`, `PresenterComponent<T>`, `ViewInjector` | uGUI views and the scene injection |
 | `Umpire.Factories`, `Bound<T>`, prefab factories | Factories and the bind step |
 | `Umpire.Unity.VContainer` | The VContainer bridge (`VsaLifetimeScope`, `RegisterVsa`) |
 | `VsaShell<TArchitecture>`, `Shell<TPack>` | Removed: the kernel selects the architecture |
 
-The files are in `Runtime/Disabled~/` and `Tests/Disabled~/`. Each part has one issue: views #87, factories #88, settings #89, VContainer #90, logger #91. `docs/migrations/preview.25.md` in the repository lists each part and the sample that used it.
+The files are in `Runtime/Disabled~/` and `Tests/Disabled~/`. Each part has one issue: views #87, factories #88, settings #89, VContainer #90. `docs/migrations/preview.25.md` in the repository lists each part and the sample that used it.
 
 ## Analyzers
 

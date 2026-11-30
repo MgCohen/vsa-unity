@@ -75,14 +75,25 @@ namespace SampleApp {
         }
 
         // Handlers closed over struct type arguments, through the bus of a scope.
+        // An exception gives a FAIL line, so the player still quits.
         IEnumerator SendStructArguments() {
-            using var scope = Shell.Services.CreateScope();
-            var bus = scope.ServiceProvider.GetRequiredService<IBus>();
-            var hand = bus.Publish(new Move<Hand>(7), CancellationToken.None);
-            var deck = bus.Publish(new Move<Deck>(3), CancellationToken.None);
+            const string expected = "moved card 7 to Hand; moved card 3 to Deck";
+            IServiceScope scope = null;
+            Task<Result<string>> hand = null;
+            Task<Result<string>> deck = null;
+            try {
+                scope = Shell.Services.CreateScope();
+                var bus = scope.ServiceProvider.GetRequiredService<IBus>();
+                hand = bus.Publish(new Move<Hand>(7), CancellationToken.None);
+                deck = bus.Publish(new Move<Deck>(3), CancellationToken.None);
+            } catch (Exception e) {
+                scope?.Dispose();
+                Line("struct-argument", e.GetType().Name + ": " + e.Message, expected);
+                yield break;
+            }
             yield return WaitAtMostTenSeconds(() => hand.IsCompleted && deck.IsCompleted);
-            var moved = TextOf(hand, text => text) + "; " + TextOf(deck, text => text);
-            Line("struct-argument", moved, "moved card 7 to Hand; moved card 3 to Deck");
+            scope.Dispose();
+            Line("struct-argument", TextOf(hand, text => text) + "; " + TextOf(deck, text => text), expected);
         }
 
         void Line(string name, string value, string expected = null) {

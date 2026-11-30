@@ -1,16 +1,102 @@
 # Migration to vsa-template 0.2.0-preview.25
 
-Status: **stopped at blocker B5** (see "Blocker B5"). The user decided B1 to B4 (see "Decisions"). The code changes for B1 to B4 are not started, because B5 changes the samples that they touch.
-
-The first stop: the vendor step works. The package `com.umpire.unity` does not compile, because preview.25 removed the pack app types and moved the module and settings hooks from `AppHost` to `AppBuilder`. A fix needs design decisions about the public shell API of vsa-unity.
+Status: **basic pass done, stopped at blocker B6** (see "Blocker B6"). The basic shell compiles and passes all Unity tests. The IL2CPP player fails one check line: a scoped service resolve throws in `Microsoft.Extensions.DependencyInjection`. The Mono player passes all lines.
 
 | Item | Value |
 |---|---|
 | From | 0.2.0-preview.24 |
 | To | 0.2.0-preview.25 (vsa-template `9eb4297a`, 294 commits after preview.24) |
 | Branch | `migrate/preview.25` |
-| Batch compile | Exit 1, 43 errors (`Umpire.Unity` and the sample assemblies) |
-| `run-tests.ps1`, `il2cpp-check.ps1` | Not run: the project does not compile |
+| Batch compile | Exit 0. The engine analyzer runs in the Unity compiler (it reports `UMP` warnings) |
+| `run-tests.ps1` | EditMode 39 of 39 passed, PlayMode 10 of 10 passed |
+| `il2cpp-check.ps1` | Build succeeded. 10 lines ok, `struct-argument` FAIL (B6) |
+| `il2cpp-check.ps1 -Backend Mono2x` | All lines ok, `CHECK done ok` |
+
+## The basic pass
+
+The user asked for a basic shell first, close to the .NET consumers. The Unity links come back later.
+
+```text
+Awake    claims the owner slot, DontDestroyOnLoad (no app start)
+Start    if "Auto-start app": StartApp()
+StartApp new ShellHost(arguments)                 a LocalHost with Args
+         AppBuilder<ShellApp>.WithHost(host)
+           .WithApp(() => new ShellApp(this))
+           Compose(...)                           virtual: custom links
+           .Run()                                 ScannedModules, default settings, null logger
+         ShellApp.OnStart: Attach, then the OnStart hook of the shell
+StopApp  app.Stop(): the OnStop hook, then the host disposes the services
+```
+
+| Part | File |
+|---|---|
+| `Shell<TKernel> : Shell, IAppEntry<TKernel>`, nested `ShellApp : App<TKernel>`, `Compose` | `Runtime/Shell.cs` |
+| `Shell`: `StartApp()`, `StopApp()`, `AutoStartApp`, `Arguments`, `Host`, static `Owner`, `Services`, `AppIsRunning` | `Runtime/Shell.cs` |
+| `ShellHost : LocalHost`. It sets `Args`, because `LocalHost` has no constructor with arguments. A player adds its process arguments | `Runtime/ShellHost.cs` |
+| `VsaShell : Shell<VsaKernel>` | `Runtime/VsaShell.cs` |
+| PlayMode tests: auto-start in `Start`, no auto-start, `Shell.Services` (`HostArguments`, `AppTypes`), a request through `Host.SendAsync`, `StopApp`, `StartApp` after `StopApp`, destroy, second shell, lifetime | `Tests/Runtime/ShellTests.cs` |
+| The probe module is in its own assembly with no NUnit reference, because `ScannedModules` skips each assembly that references NUnit | `Tests/Runtime/Probe/` |
+| EditMode tests: an app over `LocalHost`, a shell added in Edit Mode, the 12 analyzer DLLs (label, platforms, `-analyzer` in the rsp file) | `Tests/Editor/EditorTests.cs` |
+| The sample module uses `IBus.Publish` and `IIntegrationEventHandler<T>`. The IL2CPP check has no presenter lines and no factory lines now | `Assets/Sample/`, `Assets/SampleApp/` |
+
+## Disabled for the basic pass
+
+Each part is in a folder with a `~` suffix (Unity does not compile it), or its asmdef needs a define that no build sets. `git mv` kept the history.
+
+| Part | Now in | Why it is off |
+|---|---|---|
+| `UnityHost` (Unity log, settings sources, scene targets, view injection, app scope) | `Packages/com.umpire.unity/Runtime/Disabled~/UnityHost.cs` | The basic shell uses `LocalHost` |
+| `UnityLogProvider` | `Runtime/Disabled~/` | No logger link: the null logger |
+| `AssetSettings`, `UnitySettings`, `ModuleSettingsAsset` | `Runtime/Disabled~/` | No settings link |
+| `HostImports`, `AssemblyInfo.cs` (internals for the bridge) | `Runtime/Disabled~/` | VContainer bridge is off |
+| `ViewInjector`, `View`, `PresenterComponent` | `Runtime/Disabled~/` | No view injection |
+| `VsaShellOfTArchitecture` | `Runtime/Disabled~/` | Removed by B1 |
+| `Umpire.Factories` (`Factories/`), `UnityFactories/` (`Bound<T>`, prefab factories) | `Runtime/Disabled~/` | Unity links |
+| `Umpire.Unity.VContainer` (`VContainer/`) | `Runtime/Disabled~/` | VContainer bridge |
+| Factory tests (EditMode and PlayMode), VContainer bridge tests, `ViewTests` | `Packages/com.umpire.unity/Tests/Disabled~/` | Their parts are off |
+| DiceGame sample, with `DiceHost` and `Definition/` (`DiceArchitecture`, `Factories`, `UnityViews`) | `Assets/Disabled~/DiceGame/` | Views, factories, fixed modules, B5 |
+| DiceGame PlayMode tests | `Assets/Disabled~/Tests/DiceGame/` | DiceGame is off |
+| VContainer sample (`GreeterHost`, `SampleRootScope`, scene, tests) | `Assets/Disabled~/VContainerSample/` | VContainer bridge |
+| `FactoryCheck` of the IL2CPP check | `Assets/Disabled~/SampleApp/` | Factories are off |
+| `SampleHost` | Deleted (B3: no host with modules) | `ScannedModules` finds `Sample` |
+| TestSuite (`VSA.TestSuite`, `VSA.TestSuite.Editor`) and TestSuiteLab, with `TestSuiteHost`, the `TestSuite<THost>` pack and `TestSuiteArchitecture`, `CliCommand` (B5 option 3) | In place. Each asmdef needs the define `VSA_TESTSUITE_ENABLED` | Settings, fixed modules, custom definition. The folders stay in place, because the parallel test suite PRs change them |
+| The Dice scenes in the build settings | Removed from `ProjectSettings/EditorBuildSettings.asset` | DiceGame is off |
+
+Not changed yet: `README.md` and `Packages/com.umpire.unity/README.md` still describe the preview.24 shells and `UnityHost`.
+
+## Blocker B6: a scoped resolve throws in the IL2CPP player
+
+Error (player log, `il2cpp-check.ps1`, stripping Minimal):
+
+```text
+CHECK struct-argument=SynchronizationLockException: Object is not locked. FAIL
+  at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache (...)
+  at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache (...)
+  at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.GetService (System.Type serviceType)
+  at SampleApp.Check+<SendStructArguments>d__8.MoveNext ()
+```
+
+The failing call: `Shell.Services.CreateScope()`, then `GetRequiredService<IBus>()` on the main thread.
+
+Findings:
+
+| Fact | Result |
+|---|---|
+| The same check on the Mono player | Passes |
+| A request through `LocalHost.SendAsync` from a thread pool thread (also a scoped resolve, in the host scope) | Passes on IL2CPP |
+| Root singletons (`HostArguments`, `AppTypes`) | Pass on IL2CPP |
+| The vendored `Microsoft.Extensions.DependencyInjection.dll` | 8.0.1 in both releases. preview.24 had the `netstandard2.1` build (96 040 bytes). preview.25 has the `netstandard2.0` build (91 432 bytes) |
+| The preview.24 check with the same scope call (`ICommandSender` from a scope) | Passed on IL2CPP |
+
+The cause is not proven. The likely cause: the lock path (`Monitor.Enter(sync, ref lockTaken)`, then `Monitor.Exit`) of the `netstandard2.0` build of DI 8.0 does not work on IL2CPP. The `netstandard2.1` build has other code there.
+
+Options:
+
+1. vsa-unity vendors the `netstandard2.1` asset of `Microsoft.Extensions.DependencyInjection` 8.0.1 from nuget.org, in place of the archive copy. This changes the rule "vendor only the archive", and `update-umpire.ps1` needs a second source.
+2. vsa-template adds the `netstandard2.1` DI asset to the archive, or a host list of assets (a vsa-template change, so it is out of scope here).
+3. Examine the IL2CPP cause more: a minimal player with only DI 8.0 `netstandard2.0` and one scoped resolve, then a Unity bug report if it fails there too.
+
+The check now catches the exception, so the player writes `FAIL` and quits. Before this fix, the player did not quit, and the script stopped it after 2 minutes.
 
 ## Changes in preview.25
 
@@ -105,6 +191,8 @@ Option: add a small `UnityLoggerFactory : ILoggerFactory` that uses `UnityLogPro
 | B3 | Confirmed by the user ("B3 i agree with your approach"). The shell is the entry and owns the builder chain. `protected virtual AppBuilder<ShellApp> Compose(AppBuilder<ShellApp> app) => app;` for custom links. The package adds its links as extension methods on `AppBuilder<TApp>` (`WithUnitySettings(assets)`, `WithUnityServices()`). The default modules are `ScannedModules`. `DiceHost`, `SampleHost` and `TestSuiteHost` go, or their module list moves to a `Compose` override. `UnityHost : AppHost` keeps only platform work: `Configure`, `Start` and `Dispose` for the app scope and the view injection, `Arguments`. `IConfiguration` reads change to `HostArguments` |
 | B4 | Add `UnityLoggerFactory : ILoggerFactory`, given in `WithUnityServices()` or in `UnityHost.Configure` |
 
+A later direction of the user put the B3 links and B4 after the basic pass: first a basic shell over the plain `LocalHost`, then the Unity links again (see "The basic pass" and "Disabled for the basic pass").
+
 Open question for the user, from the parent: should `UnityHost` derive from `LocalHost`? That needs a protected scope hook in vsa-template, so it is not in this migration.
 
 Findings for the B2 timing change (the app starts in `Start`, after each `Awake`):
@@ -146,12 +234,15 @@ Options:
 
 For options 1 and 2, `update-umpire.ps1` must also copy `definition/netstandard2.0/`.
 
-## Not checked
+## Checks after the basic pass
 
-The compile stopped in `Umpire.Unity`, so these items are not known yet:
-
-- The engine analyzer loads in the Unity compiler (no `CS8032` or `UMP010003` in the log, but no assembly that uses it compiled).
-- The new `System.Memory`, `System.Buffers`, `System.Numerics.Vectors` and `System.Threading.Tasks.Extensions` DLLs do not conflict with the `netstandard2.1` profile of Unity.
-- The rule IDs in `Umpire.Unity.globalconfig` and `Umpire.Unity.Editor.globalconfig` are still valid.
-- The `engine/net8.0` rule engine: vsa-unity has no step that runs it. The template notes that `--stage Build` is removed (`UMP030401`).
-- IL2CPP: struct type arguments with `MakeGenericType` (vsa-template #382), and the `UmpireConfig` reflection binding under stripping (#388).
+| Item | Result |
+|---|---|
+| The engine analyzer loads in the Unity compiler | Yes. It reports `UMP010101`, `UMP010105` and `UMP010106` warnings, and no `CS8032` or `UMP010003` |
+| `Umpire.dll` in `Runtime/Plugins/` and in `Runtime/Analyzers/` | No "Multiple precompiled assemblies" error |
+| The new `System.Memory`, `System.Buffers`, `System.Numerics.Vectors`, `System.Threading.Tasks.Extensions` DLLs | No compile conflict. The Mono and IL2CPP players build |
+| The rule IDs in the package `.globalconfig` files | The package assemblies get no `UMP` warning, so the IDs still match |
+| `UMP` warnings in `Assets/StatusLab/` and `Assets/SampleApp/` | Warnings only. Not compared with preview.24 |
+| IL2CPP: open handlers closed over struct type arguments (vsa-template #382) | `typeArguments=Deck,Hand` passes. The send of these commands is blocked by B6 |
+| The `engine/net8.0` rule engine | Not checked: vsa-unity has no step that runs it |
+| `UmpireConfig` reflection binding under stripping (vsa-template #388) | Not checked: the basic pass has no settings |

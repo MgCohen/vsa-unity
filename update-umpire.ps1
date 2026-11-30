@@ -93,7 +93,7 @@ try {
 
     # The runtime DLLs go to Runtime/Plugins. A DLL that is not in the archive goes, with its .meta file.
     # A DLL that stays keeps its .meta file, so its GUID stays the same.
-    $dlls = @(Get-ChildItem (Join-Path $files "runtime/netstandard2.1") -Filter *.dll | Where-Object { $unityDlls -notcontains $_.Name })
+    $dlls = @(Get-ChildItem (Join-Path $files "runtime/netstandard2.0") -Filter *.dll | Where-Object { $unityDlls -notcontains $_.Name })
     New-Item -ItemType Directory -Force $plugins | Out-Null
     foreach ($old in Get-ChildItem $plugins -Filter *.dll) {
         if (($dlls | ForEach-Object Name) -notcontains $old.Name) {
@@ -111,16 +111,24 @@ try {
         }
     }
 
-    # The analyzers go to the folder of the Umpire.Unity asmdef. They run on Umpire.Unity and on each assembly that
-    # references it. The label RoslynAnalyzer in the .meta file makes Unity use the DLL as an analyzer, not as a library.
-    $analyzers = @(Get-ChildItem (Join-Path $files "analyzers/dotnet/cs") -Filter *.dll)
+    # The analyzer entry of the engine and each DLL that it loads go to Runtime/Analyzers, under the Umpire.Unity asmdef.
+    # They run on Umpire.Unity and on each assembly that references it. Roslyn loads a dependency of an analyzer only
+    # if that file is also an analyzer item, so each DLL of the folder gets the label RoslynAnalyzer.
+    # The label makes Unity use the DLL as an analyzer, not as a library.
+    $analyzerFolder = Join-Path $runtime "Analyzers"
+    New-Item -ItemType Directory -Force $analyzerFolder | Out-Null
+    # The analyzers of preview.24 and earlier were in the Runtime folder itself.
     foreach ($old in Get-ChildItem $runtime -Filter *.Analyzers.dll) {
+        Remove-Item $old.FullName, ($old.FullName + ".meta") -ErrorAction SilentlyContinue
+    }
+    $analyzers = @(Get-ChildItem (Join-Path $files "analyzers/dotnet/cs") -Filter *.dll)
+    foreach ($old in Get-ChildItem $analyzerFolder -Filter *.dll) {
         if (($analyzers | ForEach-Object Name) -notcontains $old.Name) {
             Remove-Item $old.FullName, ($old.FullName + ".meta") -ErrorAction SilentlyContinue
         }
     }
     foreach ($dll in $analyzers) {
-        $target = Join-Path $runtime $dll.Name
+        $target = Join-Path $analyzerFolder $dll.Name
         [IO.File]::WriteAllBytes($target, [IO.File]::ReadAllBytes($dll.FullName))
         if (-not (Test-Path ($target + ".meta"))) {
             [IO.File]::WriteAllText($target + ".meta", $AnalyzerMeta.Replace("{guid}", [guid]::NewGuid().ToString("N")))

@@ -6,7 +6,7 @@
   "precompiledReferences": [
     "nunit.framework.dll",
     "Umpire.dll",
-    "Microsoft.Extensions.Configuration.Abstractions.dll",
+    "Umpire.Vsa.dll",
     "Microsoft.Extensions.DependencyInjection.Abstractions.dll"
   ],
   "autoReferenced": false,

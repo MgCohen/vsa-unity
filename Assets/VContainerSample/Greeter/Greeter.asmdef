@@ -4,6 +4,7 @@
   "overrideReferences": true,
   "precompiledReferences": [
     "Umpire.dll",
+    "Umpire.Vsa.dll",
     "Microsoft.Extensions.DependencyInjection.Abstractions.dll"
   ],
   "autoReferenced": false,

@@ -10,7 +10,7 @@ This version is a basic pass on preview.25. The Unity links of earlier versions 
 Add the package to `Packages/manifest.json`:
 
 ```json
-"com.umpire.unity": "https://github.com/MgCohen/vsa-unity.git?path=/Packages/com.umpire.unity#v0.1.0-preview.27"
+"com.umpire.unity": "https://github.com/MgCohen/vsa-unity.git?path=/Packages/com.umpire.unity#v0.1.0-preview.28"
 ```
 
 Each release has a tag `v<version>`, the version in `package.json`. To use a later release, change the tag in the URL.
@@ -152,12 +152,12 @@ Unity does not run the Umpire rule engine (#8). The archive of preview.25 has th
 
 The package supports managed stripping Minimal only. The package has no `link.xml`, and Umpire has no linker markers.
 
-| Player of the sample check | Stripping | Result |
+| Player of the player check | Stripping | Result |
 |---|---|---|
 | Mono | Minimal | Pass |
 | IL2CPP | Minimal | One known failure: a scoped resolve throws `SynchronizationLockException` in `Microsoft.Extensions.DependencyInjection` (MgCohen/vsa-template#458). The other lines pass |
 
-- `./il2cpp-check.ps1 -Backend Mono2x` is a fast linker check: the Unity linker also runs for Mono.
+- `./player-check.ps1 -Backend Mono2x` in the repository is a fast linker check: the Unity linker also runs for Mono.
 
 ## Open questions
 

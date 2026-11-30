@@ -1,28 +1,21 @@
-using System;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using Umpire.Kernels;
-using Umpire.Vsa;
+using Umpire.Vsa.Composition;
 using UnityEditor;
 
 namespace Umpire.Unity.Editor.Tests {
-    // An app over the Unity host with no modules. The module scan does not read a test assembly.
-    public sealed class EmptyHost : UnityHost {
-        public EmptyHost() : base(Array.Empty<Module>()) {
-        }
+    public sealed class EmptyApp : App<VsaKernel> {
     }
 
-    public sealed class EmptyApp : App<Vsa<EmptyHost>> {
-    }
-
-    public sealed class UnityHostTests {
+    public sealed class AppBuilderTests {
+        // The template chain in Edit Mode. ScannedModules does not read a test assembly, so the app gives no modules.
         [Test]
-        public void An_app_over_the_Unity_host_starts_and_stops_in_Edit_Mode() {
-            var app = new EmptyApp();
-
-            app.Start(Array.Empty<string>());
+        public void An_app_over_LocalHost_starts_and_stops_in_Edit_Mode() {
+            var app = AppBuilder<EmptyApp>.WithHost(new LocalHost()).WithModules(new FixedModules()).Run();
             Assert.That(app.State, Is.EqualTo(AppState.Running));
+
             app.Stop();
 
             Assert.That(app.State, Is.EqualTo(AppState.Stopped));
@@ -46,10 +39,16 @@ namespace Umpire.Unity.Editor.Tests {
     }
 
     public sealed class AnalyzerTests {
-        static readonly string[] Analyzers = {
-            "Packages/com.umpire.unity/Runtime/Umpire.Kernels.Analyzers.dll",
-            "Packages/com.umpire.unity/Runtime/Umpire.Vsa.Analyzers.dll",
-        };
+        const string Folder = "Packages/com.umpire.unity/Runtime/Analyzers";
+        const string Entry = Folder + "/Umpire.Engine.Analyzer.dll";
+
+        // The engine analyzer and each DLL that it loads. Roslyn loads a dependency only if it is an analyzer item.
+        static string[] Analyzers() =>
+            Directory.GetFiles(Folder, "*.dll").Select(path => path.Replace('\\', '/')).OrderBy(path => path).ToArray();
+
+        [Test]
+        public void The_analyzer_folder_has_the_engine_analyzer() =>
+            Assert.That(Analyzers(), Does.Contain(Entry));
 
         [TestCaseSource(nameof(Analyzers))]
         public void The_analyzer_DLL_has_the_RoslynAnalyzer_label(string analyzer) =>
@@ -69,7 +68,8 @@ namespace Umpire.Unity.Editor.Tests {
             var name = Path.GetFileName(analyzer).Replace(".", "\\.");
 
             Assert.That(rsp, Is.Not.Empty);
-            Assert.That(File.ReadAllText(rsp[0]), Does.Match("-analyzer:\"[^\"]*com\\.umpire\\.unity[^\"]*/Runtime/" + name + "\""));
+            Assert.That(File.ReadAllText(rsp[0]),
+                Does.Match("-analyzer:\"[^\"]*com\\.umpire\\.unity[^\"]*/Runtime/Analyzers/" + name + "\""));
         }
     }
 }

@@ -7,6 +7,7 @@ using Umpire.Vsa.Contracts.Commands;
 using Umpire.Vsa.Contracts.Events;
 using Umpire.Vsa.Contracts.Requests;
 using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Handlers.Events;
 using Umpire.Vsa.Handlers.Requests;
 using Umpire.Vsa.Presenters;
 
@@ -22,12 +23,12 @@ namespace Sample {
     public sealed record Ponged(string Text) : IntegrationEvent;
 
     sealed class PingHandler : RequestHandler<PingRequest, PongResponse> {
-        readonly IIntegrationEventPublisher events;
+        readonly IBus bus;
 
-        public PingHandler(IIntegrationEventPublisher events) => this.events = events;
+        public PingHandler(IBus bus) => this.bus = bus;
 
         public override async Task<Result<PongResponse>> HandleAsync(IEnvelope<PingRequest> envelope) {
-            await events.PublishAsync(new Ponged(envelope.Message.Text), envelope.Cancellation);
+            await bus.Publish(new Ponged(envelope.Message.Text), envelope.Cancellation);
             return new PongResponse("pong " + envelope.Message.Text);
         }
     }
@@ -58,14 +59,14 @@ namespace Sample {
             Task.FromResult<Result<string>>("moved card " + envelope.Message.Card + " to " + default(TZone).Name);
     }
 
-    public sealed class PingPresenter : Presenter, IPresenterHandler<Ponged> {
-        public PingPresenter(IRequestSender requests) : base(requests) {
+    public sealed class PingPresenter : Presenter, IIntegrationEventHandler<Ponged> {
+        public PingPresenter(IBus bus) : base(bus) {
         }
 
         public string Last { get; private set; } = "";
         public int EventThread { get; private set; } = -1;
 
-        public Task<Result<PongResponse>> PingAsync(string text) => Requests.SendAsync(new PingRequest(text));
+        public Task<Result<PongResponse>> PingAsync(string text) => Bus.Publish(new PingRequest(text));
 
         public Task<Result<Unit>> HandleAsync(IEnvelope<Ponged> envelope) {
             Last = envelope.Message.Text;

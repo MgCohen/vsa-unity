@@ -1,118 +1,103 @@
 using System.Collections;
-using System.Threading.Tasks;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
-using Umpire.Vsa.Contracts.Requests;
-using Umpire.Vsa.Presenters;
+using Umpire.Kernels;
+using Umpire.Unity.Tests.Probe;
+using Umpire.Vsa.Composition;
 using UnityEngine;
 using UnityEngine.TestTools;
 
 namespace Umpire.Unity.Tests {
+    // The basic shell: the template chain over LocalHost, with ScannedModules and no Unity links.
     public sealed class ShellTests {
         [TearDown]
-        public void StopTheApp() => Shells.DestroyAll();
+        public void DestroyTheShells() => Shells.DestroyAll();
 
-        [Test]
-        public void Awake_starts_the_app_and_returns() {
-            var shell = Shells.Start();
+        [UnityTest]
+        public IEnumerator Auto_start_starts_the_app_in_Start() {
+            var starts = ProbeShell.Starts;
+            var shell = Shells.Add();
+
+            Assert.That(shell.IsRunning, Is.False, "Awake does not start the app.");
+            yield return null;
 
             Assert.That(shell.IsRunning, Is.True);
             Assert.That(Shell.AppIsRunning, Is.True);
             Assert.That(Shell.Owner, Is.SameAs(shell));
-            Assert.That(Shell.Services, Is.Not.Null);
-        }
-
-        [Test]
-        public void The_shell_arguments_reach_the_configuration() {
-            Shells.Start("-batchmode", "--Probe:Value=42");
-
-            var configuration = Shell.Services.GetRequiredService<IConfiguration>();
-            Assert.That(configuration["Probe:Value"], Is.EqualTo("42"));
-            Assert.That(configuration["batchmode"], Is.Null);
-        }
-
-        [Test]
-        public void The_host_gives_the_UnitySettings_of_the_module_assembly() {
-            Shells.Start();
-
-            Assert.That(ProbeModule.Bound.Text, Is.EqualTo("code"));
-        }
-
-        [Test]
-        public void The_app_hooks_go_to_the_shell() {
-            var starts = ProbeShell.Starts;
-            var stops = ProbeShell.Stops;
-            var shell = Shells.Start();
-
-            shell.Stop();
-
             Assert.That(ProbeShell.Starts, Is.EqualTo(starts + 1));
-            Assert.That(ProbeShell.Stops, Is.EqualTo(stops + 1));
-        }
-
-        [Test]
-        public void VsaShell_of_an_architecture_uses_the_Unity_host_and_the_hooks() {
-            var starts = HookShell.Starts;
-            var go = new GameObject("Shell");
-            go.AddComponent<HookShell>();
-
-            Assert.That(HookShell.Starts, Is.EqualTo(starts + 1));
-            Assert.That(Shell.Services, Is.Not.Null);
         }
 
         [UnityTest]
-        public IEnumerator A_request_runs_in_the_app() {
-            Shells.Start();
-            using var scope = Shell.Services.CreateScope();
+        public IEnumerator Without_auto_start_the_app_waits_for_StartApp() {
+            var shell = Shells.Add(autoStart: false);
+            yield return null;
 
-            var send = scope.ServiceProvider.GetRequiredService<IRequestSender>().SendAsync(new PingRequest("hi"));
+            Assert.That(shell.IsRunning, Is.False);
+            Assert.That(Shell.Services, Is.Null);
+
+            shell.StartApp();
+
+            Assert.That(shell.IsRunning, Is.True);
+        }
+
+        [Test]
+        public void Shell_Services_gives_the_services_of_the_app() {
+            Shells.Start("-batchmode", "--Probe:Value=42");
+
+            var arguments = Shell.Services.GetRequiredService<HostArguments>();
+
+            Assert.That(arguments["Probe:Value"], Is.EqualTo("42"));
+            Assert.That(arguments["batchmode"], Is.Null);
+            Assert.That(Shell.Services.GetRequiredService<AppTypes>().Modules, Has.Some.InstanceOf<ProbeModule>());
+        }
+
+        [UnityTest]
+        public IEnumerator A_request_through_the_host_runs_in_the_app() {
+            var shell = Shells.Start();
+
+            var send = shell.Host.SendAsync(new PingRequest("hi"));
             yield return new WaitUntil(() => send.IsCompleted);
 
+            Assert.That(send.Result.IsSuccess, Is.True, send.Result.Error?.Message);
             Assert.That(send.Result.Value.Text, Is.EqualTo("pong hi"));
         }
 
         [Test]
-        public void The_app_has_the_lifetime_of_the_Unity_app() {
+        public void StopApp_stops_the_app() {
+            var stops = ProbeShell.Stops;
             var shell = Shells.Start();
 
-            Assert.That(shell.gameObject.scene.name, Is.EqualTo("DontDestroyOnLoad"));
-        }
+            shell.StopApp();
 
-        [Test]
-        public void A_shell_on_a_child_object_moves_to_the_root() {
-            var parent = new GameObject("Parent");
-            var shell = Shells.StartWith(parent.transform);
-
-            Assert.That(shell.transform.parent, Is.Null);
-            Assert.That(shell.gameObject.scene.name, Is.EqualTo("DontDestroyOnLoad"));
-            Object.DestroyImmediate(parent);
-        }
-
-        [Test]
-        public void A_second_shell_does_nothing() {
-            var first = Shells.Start();
-            var services = Shell.Services;
-
-            var second = Shells.Start();
-
-            Assert.That(Shell.Owner, Is.SameAs(first));
-            Assert.That(second.enabled, Is.False);
-            Assert.That(Shell.Services, Is.SameAs(services));
-        }
-
-        [Test]
-        public void Stop_stops_the_app_and_Run_starts_it_again() {
-            var shell = Shells.Start();
-            var first = Shell.Services;
-
-            shell.Stop();
+            Assert.That(shell.IsRunning, Is.False);
             Assert.That(Shell.AppIsRunning, Is.False);
             Assert.That(Shell.Services, Is.Null);
+            Assert.That(shell.Host, Is.Null);
+            Assert.That(ProbeShell.Stops, Is.EqualTo(stops + 1));
+        }
 
-            shell.Run();
-            Assert.That(Shell.AppIsRunning, Is.True);
-            Assert.That(Shell.Services, Is.Not.SameAs(first));
+        [Test]
+        public void StartApp_after_StopApp_gives_a_new_app() {
+            var shell = Shells.Start();
+            var services = Shell.Services;
+            var host = shell.Host;
+
+            shell.StopApp();
+            shell.StartApp();
+
+            Assert.That(shell.IsRunning, Is.True);
+            Assert.That(Shell.Services, Is.Not.Null.And.Not.SameAs(services));
+            Assert.That(shell.Host, Is.Not.Null.And.Not.SameAs(host));
+        }
+
+        [Test]
+        public void StartApp_on_a_running_app_does_nothing() {
+            var shell = Shells.Start();
+            var services = Shell.Services;
+
+            shell.StartApp();
+
+            Assert.That(Shell.Services, Is.SameAs(services));
         }
 
         [Test]
@@ -126,56 +111,47 @@ namespace Umpire.Unity.Tests {
             Assert.That(Shell.Services, Is.Null);
         }
 
-        [UnityTest]
-        public IEnumerator A_presenter_event_from_the_main_thread_runs_on_the_main_thread() {
-            Shells.Start();
-            using var scope = Shell.Services.CreateScope();
-            scope.ServiceProvider.GetRequiredService<PresenterScope>();
-            var presenter = scope.ServiceProvider.GetRequiredService<PingPresenter>();
-            var main = System.Threading.Thread.CurrentThread.ManagedThreadId;
+        [Test]
+        public void A_second_shell_does_nothing() {
+            var first = Shells.Start();
+            var services = Shell.Services;
 
-            var send = presenter.PingAsync("near");
-            yield return new WaitUntil(() => send.IsCompleted && presenter.Last == "near");
+            var second = Shells.Add();
+            second.StartApp();
 
-            Assert.That(presenter.EventThread, Is.EqualTo(main));
+            Assert.That(Shell.Owner, Is.SameAs(first));
+            Assert.That(second.enabled, Is.False);
+            Assert.That(second.IsRunning, Is.False);
+            Assert.That(Shell.Services, Is.SameAs(services));
         }
 
-        [UnityTest]
-        public IEnumerator A_presenter_event_from_another_thread_reaches_the_presenter() {
-            Shells.Start();
-            using var scope = Shell.Services.CreateScope();
-            scope.ServiceProvider.GetRequiredService<PresenterScope>();
-            var presenter = scope.ServiceProvider.GetRequiredService<PingPresenter>();
+        [Test]
+        public void The_shell_has_the_lifetime_of_the_Unity_app() {
+            var parent = new GameObject("Parent");
+            var shell = Shells.Add(parent: parent.transform);
 
-            var send = Task.Run(() => presenter.PingAsync("far"));
-            yield return new WaitUntil(() => send.IsCompleted && presenter.Last == "far");
-
-            Assert.That(presenter.Last, Is.EqualTo("far"));
-        }
-
-        [UnityTest]
-        public IEnumerator A_scope_that_is_not_a_presenter_scope_gets_no_event() {
-            Shells.Start();
-            using var scope = Shell.Services.CreateScope();
-            var presenter = scope.ServiceProvider.GetRequiredService<PingPresenter>();
-
-            var send = presenter.PingAsync("none");
-            yield return new WaitUntil(() => send.IsCompleted);
-
-            Assert.That(presenter.Last, Is.EqualTo(""));
+            Assert.That(shell.transform.parent, Is.Null);
+            Assert.That(shell.gameObject.scene.name, Is.EqualTo("DontDestroyOnLoad"));
+            Object.DestroyImmediate(parent);
         }
     }
 
     static class Shells {
-        internal static ProbeShell Start(params string[] arguments) => StartWith(null, arguments);
+        // Adds a shell and starts its app at once, without the wait for Start.
+        internal static ProbeShell Start(params string[] arguments) {
+            var shell = Add(arguments: arguments);
+            shell.StartApp();
+            return shell;
+        }
 
-        internal static ProbeShell StartWith(Transform parent, params string[] arguments) {
+        internal static ProbeShell Add(bool autoStart = true, Transform parent = null, string[] arguments = null) {
             var go = new GameObject("Shell");
             go.SetActive(false);
             if (parent != null) {
                 go.transform.SetParent(parent);
             }
             var shell = go.AddComponent<ProbeShell>();
+            shell.AutoStartApp = autoStart;
             shell.Arguments = arguments;
             go.SetActive(true);
             return shell;

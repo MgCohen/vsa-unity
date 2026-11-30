@@ -18,8 +18,8 @@ TestResults*.xml
 /Assets/Checks/PlayerCheck/PlayerCheck.unity.meta
 
 # Test suite client
-/Assets/StatusChecker/Client~/bin/
-/Assets/StatusChecker/Client~/obj/
+/Assets/Tools/StatusChecker/Client~/bin/
+/Assets/Tools/StatusChecker/Client~/obj/
 
 # Run folders of the test suite
 /TestRuns/

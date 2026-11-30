@@ -3,13 +3,13 @@
 Drives a running game from the `unity` CLI and from C# scripts, with commands and evidence for each step.
 It needs `com.unity.pipeline` 1.0.0, `com.umpire.unity` and Unity 6000.6 or later. Videos need `com.unity.recorder` 5.0 or later.
 
-The test suite is a folder of this project (`Assets/TestSuite`) for now, not a package. Its package dependencies are in `Packages/manifest.json`.
+The test suite is a folder of this project (`Assets/Tools/TestSuite`) for now, not a package. Its package dependencies are in `Packages/manifest.json`.
 
 | Folder | Contains |
 |---|---|
 | `App/` | The Umpire app: commands, slices and the session |
 | `Editor/` | The video recorder of the Editor |
-| `Assets/TestSuiteLab/` | The lab scenes and the lab scripts |
+| `Assets/Tools/TestSuiteLab/` | The lab scenes and the lab scripts |
 
 ## Commands
 

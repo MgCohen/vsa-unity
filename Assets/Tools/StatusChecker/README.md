@@ -8,7 +8,7 @@ The status checker reads the state of a Unity Editor from outside Unity. The sup
 | `Editor/Status/` | The status beacon and the main-thread probe |
 | `Skills~/` | The skill that tells an agent when to call the CLI |
 | `Documentation~/` | The rules of the CLI tools |
-| `Assets/StatusLab/`, `Tools/StatusLab/` | The lab and its recorded results |
+| `Assets/Tools/StatusLab/` | The lab. `Runner~/` holds the .NET runner and the recorded results |
 
 ## Checker and supervisor
 
@@ -58,8 +58,8 @@ flowchart LR
 - The daemon ends when the Editor exits or after `close`. A lock file allows one daemon for each project.
 
 ```bash
-dotnet build Assets/StatusChecker/Client~/Cli
-dotnet Assets/StatusChecker/Client~/Cli/bin/Debug/net8.0/vsa-unity.dll open --timeout 600
+dotnet build Assets/Tools/StatusChecker/Client~/Cli
+dotnet Assets/Tools/StatusChecker/Client~/Cli/bin/Debug/net8.0/vsa-unity.dll open --timeout 600
 ```
 
-Tests: `dotnet test Assets/StatusChecker/Client~/Tests`. They include the supervisor with a fake control, one test for each CLI command, and the replay of `Tools/StatusLab/results/final` (115 of 117 or better).
+Tests: `dotnet test Assets/Tools/StatusChecker/Client~/Tests`. They include the supervisor with a fake control, one test for each CLI command, and the replay of `Assets/Tools/StatusLab/Runner~/results/final` (115 of 117 or better).

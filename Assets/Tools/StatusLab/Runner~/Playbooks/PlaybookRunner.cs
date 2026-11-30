@@ -144,7 +144,7 @@ namespace StatusLab
 
         protected string AssetPath(params string[] parts) => Path.Combine(new[] { Project, "Assets", "StatusLab" }.Concat(parts).ToArray());
 
-        /// <summary>Library/StatusLab of the project: the folder of hang.flag, read by HangOnLoad in Assets/StatusLab.</summary>
+        /// <summary>Library/StatusLab of the project: the folder of hang.flag, read by HangOnLoad in Assets/Tools/StatusLab.</summary>
         protected string LabFolder => Path.Combine(Project, "Library", "StatusLab");
 
         protected string HangFlag => Path.Combine(LabFolder, "hang.flag");

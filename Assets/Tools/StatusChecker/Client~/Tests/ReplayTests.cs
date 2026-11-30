@@ -6,7 +6,7 @@ namespace VSA.StatusChecker.Tests
     /// <summary>Replays the recorded live runs of the status lab through the current rules.</summary>
     public class ReplayTests
     {
-        /// <summary>The scored windows of Tools/StatusLab/results/final.</summary>
+        /// <summary>The scored windows of Assets/Tools/StatusLab/Runner~/results/final.</summary>
         const int Scored = 117;
 
         /// <summary>2 windows fail: their trigger was lost before a lab fix (T10 run 1, T02 run 3).</summary>
@@ -28,10 +28,10 @@ namespace VSA.StatusChecker.Tests
         {
             for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir != null; dir = dir.Parent)
             {
-                var lab = Path.Combine(dir.FullName, "Tools", "StatusLab");
+                var lab = Path.Combine(dir.FullName, "StatusLab", "Runner~");
                 if (Directory.Exists(Path.Combine(lab, "results", "final"))) return lab;
             }
-            throw new DirectoryNotFoundException("No Tools/StatusLab/results/final above " + AppContext.BaseDirectory);
+            throw new DirectoryNotFoundException("No StatusLab/Runner~/results/final above " + AppContext.BaseDirectory);
         }
     }
 }

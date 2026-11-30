@@ -1,0 +1,5 @@
+{
+  "name": "PlayerCheck",
+  "rootNamespace": "Checks",
+  "references": ["Basic", "Sample", "CheckProbe", "Umpire.Unity"]
+}

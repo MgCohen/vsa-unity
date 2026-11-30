@@ -1,0 +1,9 @@
+{
+  "name": "Basic.Tests",
+  "rootNamespace": "Basic.Tests",
+  "references": ["Basic", "Sample", "Umpire.Unity", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "Umpire.dll", "Umpire.Vsa.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "PlayerCheck.Editor",
+  "rootNamespace": "PlayerCheck.Editor",
+  "references": ["PlayerCheck", "Basic", "Umpire.Unity"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false
+}

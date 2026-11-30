@@ -3,7 +3,7 @@ using Umpire.Kernels;
 using UnityEngine;
 
 namespace Umpire.Unity {
-    // The settings of one module as a Unity asset. Put the assets on the shell (Settings).
+    // The settings of one module as a Unity asset. Put the assets in the Settings Assets list of the shell.
     // Derive one class from ModuleSettingsAsset<TModule, TSettings> for each module.
     public abstract class ModuleSettingsAsset : ScriptableObject {
         // The module class that the settings are for.

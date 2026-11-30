@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
 using CheckProbe;
 using Sample;
+using Umpire.Config;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Unity;
@@ -50,6 +51,7 @@ namespace Checks {
                 .Select(t => t.GetGenericArguments()[0].Name)
                 .OrderBy(n => n);
             Line("typeArguments", string.Join(",", moves), "Deck,Hand");
+            CheckSettings(types);
             yield return SendFromAnotherThread();
             yield return SendStructArguments();
             Debug.Log(failures == 0 ? "CHECK done ok" : $"CHECK done failures={failures}");
@@ -66,6 +68,21 @@ namespace Checks {
             Line("argument", arguments["Probe:Value"] ?? "null", "42");
             Line("argument-order", arguments["Probe:Order"] ?? "null", "process");
             Line("unity-argument", arguments["batchmode"] ?? "null", "null");
+        }
+
+        // The settings asset on the shell gives the module settings. The UmpireConfig line binds a TOML table to
+        // the settings class by reflection (vsa-template#388): stripping must keep the setters.
+        void CheckSettings(AppTypes types) {
+            var settings = Shell.Services.GetRequiredService<CheckProbeSettings>();
+            Line("setting-asset", settings.Source + " " + settings.Value, "asset 5");
+            try {
+                var module = types.Modules.OfType<CheckProbeModule>().Single();
+                var config = UmpireConfig.Parse("[CheckProbe]\nsource = \"config\"\nvalue = 7\n");
+                var bound = new UmpireConfigSettings(config).Get<CheckProbeSettings>(module);
+                Line("setting-config", bound == null ? "null" : bound.Source + " " + bound.Value, "config 7");
+            } catch (Exception e) {
+                Line("setting-config", e.GetType().Name + ": " + e.Message, "config 7");
+            }
         }
 
         // A request through the LocalHost of the shell, from a thread pool thread.

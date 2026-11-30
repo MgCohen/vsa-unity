@@ -7,10 +7,11 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 
 // Builds the player of the player check. player-check.ps1 calls Build with -executeMethod PlayerCheckBuild.Build.
-// The scene of the check is Basic.unity with the check object: a copy that git ignores.
+// The scene of the check is Basic.unity with the check object and a settings asset: copies that git ignores.
 public static class PlayerCheckBuild {
     const string BasicScene = "Assets/Samples/Basic/Basic.unity";
     const string Scene = "Assets/Checks/PlayerCheck/PlayerCheck.unity";
+    const string SettingsAsset = "Assets/Checks/PlayerCheck/CheckProbeSettings.asset";
 
     public static void Build() {
         var output = Argument("-checkOutput") ?? Path.GetFullPath("PlayerCheck/Player");
@@ -45,6 +46,9 @@ public static class PlayerCheckBuild {
         var scene = EditorSceneManager.OpenScene(BasicScene, OpenSceneMode.Single);
         var shell = UnityEngine.Object.FindFirstObjectByType<Basic.BasicShell>();
         shell.Arguments = new[] { "--Probe:Order=inspector" };
+        AssetDatabase.DeleteAsset(SettingsAsset);
+        AssetDatabase.CreateAsset(ScriptableObject.CreateInstance<Checks.CheckProbeSettingsAsset>(), SettingsAsset);
+        shell.SettingsAssets.Add(AssetDatabase.LoadAssetAtPath<Checks.CheckProbeSettingsAsset>(SettingsAsset));
         new GameObject("PlayerCheck").AddComponent<Checks.PlayerCheck>();
         EditorSceneManager.SaveScene(scene, Scene, true);
     }

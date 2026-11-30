@@ -3,7 +3,7 @@
 The Umpire framework (0.2.0-preview.25) for Unity 6000.6: the portable Umpire DLLs of the core and the VSA kernel, the Umpire engine analyzer, and the shell that starts an app.
 A Unity app starts with one shell component on a GameObject of the first scene. The shell runs the same builder chain as a .NET app.
 
-This version is a basic pass on preview.25. The Unity links of earlier versions (the Unity host, settings assets, views, factories, the VContainer bridge) are off for now. See "Disabled for now".
+This version is a basic pass on preview.25. The Unity links of earlier versions (the Unity host, views, factories, the VContainer bridge) are off for now. See "Disabled for now".
 
 ## Install
 
@@ -23,7 +23,7 @@ Each rule has its default values and its default severity on its class, so the p
 |---|---|
 | `Runtime/Plugins/` | `Umpire.dll` (core), `Umpire.Vsa.dll` (VSA kernel) and their `netstandard2.0` third-party DLLs (7 DLLs) |
 | `Runtime/Analyzers/` | `Umpire.Engine.Analyzer.dll` (Roslyn 4.10) and each DLL that it loads (12 DLLs) |
-| `Runtime/` | `Shell<TKernel>`, `Shell`, `VsaShell`, `ShellHost`, `UnityLoggerFactory`, `UnityLogProvider` |
+| `Runtime/` | `Shell<TKernel>`, `Shell`, `VsaShell`, `ShellHost`, the logger: `UnityLoggerFactory`, `UnityLogProvider`, and the module settings: `ModuleSettingsAsset`, `UnitySettings`, `WithUnitySettings` |
 | `Runtime/Disabled~/` | The Unity links of earlier versions. Unity does not compile a folder whose name ends with `~` |
 | `Tests/` | EditMode and PlayMode tests. `Tests/Disabled~/` has the tests of the disabled parts |
 
@@ -68,6 +68,7 @@ Shell.OnDestroy             Play Mode exit, player quit: StopApp()
 | `Services` (static) | The services of the running app, else null |
 | `AppIsRunning` (static) | True while the app of the owner shell runs |
 | `Owner` (static) | The shell that owns the app slot, else null |
+| `SettingsAssets` ("Settings Assets" in the Inspector) | The module settings assets. See [Module settings](#module-settings) |
 | `Compose(app)` (protected virtual) | Adds links to the chain, for example `WithModules`, `WithServices` or `WithStep` |
 | `OnStart()`, `OnStop()` (protected virtual) | The app hooks |
 
@@ -77,7 +78,44 @@ Shell.OnDestroy             Play Mode exit, player quit: StopApp()
 - `ScannedModules` finds the modules in each loaded assembly that references `Umpire.dll`, apart from assemblies that reference NUnit. The Editor loads each assembly of the project, so two apps in one project see the modules of both. To give a fixed list, override `Compose`: `app.WithModules(new FixedModules(new ScoreModule()))`.
 - The module name is the last part of the namespace of the module class.
 - The Umpire logs go to the Unity console. `ShellHost` registers `UnityLoggerFactory` as the `ILoggerFactory` of the app. The category is in brackets, for example `[Umpire.Messages] ...`.
-- The settings come from `.umpireconfig` in `AppContext.BaseDirectory`. A Unity app has no such file, so each module gets `new TSettings()`.
+- The default chain has `WithUnitySettings`. See [Module settings](#module-settings).
+
+### Module settings
+
+A module with settings derives from `Module<TSettings>`. The default chain of the shell asks these sources in order. The first source that gives settings wins:
+
+| Order | Source | Where |
+|---|---|---|
+| 1 | A `ModuleSettingsAsset` for the module | The Settings Assets list of the shell, in list order |
+| 2 | A `UnitySettings` class | The assembly of the module and the assembly of the shell, in full name order |
+| 3 | `.umpireconfig` | `AppContext.BaseDirectory`. A Unity app usually has no such file |
+| 4 | `new TSettings()` | The default |
+
+Settings asset:
+
+```csharp
+// The asset class needs a file of the same name: ScoreSettingsAsset.cs.
+[CreateAssetMenu(menuName = "Game/Score Settings")]
+public sealed class ScoreSettingsAsset : ModuleSettingsAsset<ScoreModule, ScoreSettings> {
+    [SerializeField] int maxScore = 10;
+
+    protected override ScoreSettings Create() => new ScoreSettings { MaxScore = maxScore };
+}
+```
+
+Settings class in code:
+
+```csharp
+public sealed class ScoreCodeSettings : UnitySettings {
+    public override TSettings Get<TSettings>(Module module) =>
+        module is ScoreModule ? new ScoreSettings { MaxScore = 3 } as TSettings : null;
+}
+```
+
+- Unity serializes fields, not properties. So `Create` makes the settings object from the fields of the asset.
+- The shell reads the list at `StartApp`. A change of the list applies at the next start.
+- A `UnitySettings` class needs a public constructor with no parameters.
+- To use other sources, override `Compose` and call `WithSettings(...)` or `WithUnitySettings(assets, assemblies)`. The last call wins.
 
 ### Limitation: no recompile during Play Mode
 
@@ -98,13 +136,12 @@ Enter Play Mode Options with domain reload off are supported: each entry starts 
 | Part | Earlier use |
 |---|---|
 | `UnityHost` | The main-thread presenter scope, the view injection |
-| `AssetSettings`, `UnitySettings`, `ModuleSettingsAsset` | Module settings from assets and code |
 | `View<T>`, `PresenterComponent<T>`, `ViewInjector` | uGUI views and the scene injection |
 | `Umpire.Factories`, `Bound<T>`, prefab factories | Factories and the bind step |
 | `Umpire.Unity.VContainer` | The VContainer bridge (`VsaLifetimeScope`, `RegisterVsa`) |
 | `VsaShell<TArchitecture>`, `Shell<TPack>` | Removed: the kernel selects the architecture |
 
-The files are in `Runtime/Disabled~/` and `Tests/Disabled~/`. Each part has one issue: views #87, factories #88, settings #89, VContainer #90. `docs/migrations/preview.25.md` in the repository lists each part and the sample that used it.
+The files are in `Runtime/Disabled~/` and `Tests/Disabled~/`. Each part has one issue: views #87, factories #88, VContainer #90. `docs/migrations/preview.25.md` in the repository lists each part and the sample that used it.
 
 ## Analyzers
 

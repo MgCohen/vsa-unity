@@ -60,6 +60,11 @@ PluginImporter:
 
 "@).Replace("`r`n", "`n")
 
+# The .meta file of a new definition DLL in Editor/Plugins: the Editor only, and only for an asmdef that names it.
+$EditorPluginMeta = $AnalyzerMeta.Replace("labels:`n- RoslynAnalyzer`n", "").
+    Replace("isExplicitlyReferenced: 0", "isExplicitlyReferenced: 1").
+    Replace("      Editor: Editor`n    second:`n      enabled: 0", "      Editor: Editor`n    second:`n      enabled: 1")
+
 $work = Join-Path ([IO.Path]::GetTempPath()) ("umpire-update-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Force $work | Out-Null
 try {
@@ -132,6 +137,20 @@ try {
         [IO.File]::WriteAllBytes($target, [IO.File]::ReadAllBytes($dll.FullName))
         if (-not (Test-Path ($target + ".meta"))) {
             [IO.File]::WriteAllText($target + ".meta", $AnalyzerMeta.Replace("{guid}", [guid]::NewGuid().ToString("N")))
+        }
+    }
+
+    # The definition DLLs also go to Editor/Plugins, for the Editor only. A Definition/ asmdef compiles against them,
+    # and the player gets no check-time code. They are explicitly referenced, so only a Definition/ asmdef uses them.
+    $editorPlugins = Join-Path $package "Editor/Plugins"
+    New-Item -ItemType Directory -Force $editorPlugins | Out-Null
+    foreach ($name in "Umpire.Definition.dll", "Umpire.Vsa.Definition.dll") {
+        $source = Join-Path $files "analyzers/dotnet/cs/$name"
+        if (-not (Test-Path $source)) { throw "The archive has no analyzers/dotnet/cs/$name." }
+        $target = Join-Path $editorPlugins $name
+        [IO.File]::WriteAllBytes($target, [IO.File]::ReadAllBytes($source))
+        if (-not (Test-Path ($target + ".meta"))) {
+            [IO.File]::WriteAllText($target + ".meta", $EditorPluginMeta.Replace("{guid}", [guid]::NewGuid().ToString("N")))
         }
     }
 

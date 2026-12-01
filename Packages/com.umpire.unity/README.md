@@ -23,7 +23,7 @@ Each rule has its default values and its default severity on its class, so the p
 |---|---|
 | `Runtime/Plugins/` | `Umpire.dll` (core), `Umpire.Vsa.dll` (VSA kernel), `Umpire.Binding.dll` (binder, factories) and their `netstandard2.0` third-party DLLs (8 DLLs) |
 | `Runtime/Analyzers/` | `Umpire.Engine.Analyzer.dll` (Roslyn 4.10) and each DLL that it loads (12 DLLs) |
-| `Runtime/` | `Shell<TKernel>`, `Shell`, `VsaShell`, `ShellHost`, the scene binding: `Bound<T>`, `PresenterComponent<T>`, `SceneBinder`, the prefab factories: `IPrefabFactory`, `AddPrefabFactory`, the logger: `UnityLoggerFactory`, `UnityLogProvider`, and the module settings: `ModuleSettingsAsset`, `UnitySettings`, `WithUnitySettings` |
+| `Runtime/` | `Shell<TKernel>`, `Shell`, `VsaShell`, `UnityHost`, the scene binding: `Bound<T>`, `PresenterComponent<T>`, `SceneBinder`, the prefab factories: `IPrefabFactory`, `AddPrefabFactory`, the logger: `UnityLoggerFactory`, `UnityLogProvider`, and the module settings: `ModuleSettingsAsset`, `UnitySettings`, `WithUnitySettings` |
 | `Runtime/Disabled~/` | The Unity links of earlier versions. Unity does not compile a folder whose name ends with `~` |
 | `Tests/` | EditMode and PlayMode tests. `Tests/Disabled~/` has the tests of the disabled parts |
 
@@ -47,7 +47,7 @@ The shell names only the kernel: `VsaShell` is `Shell<VsaKernel>`, and the kerne
 Shell.Awake                 claims the owner slot, DontDestroyOnLoad (no app start)
 Shell.Start                 if "Auto-start app" is on: StartApp()
 StartApp
-├─ new ShellHost(Arguments)                    a LocalHost with the arguments and the Unity logger
+├─ new UnityHost(Arguments)                    a LocalHost with the arguments and the Unity logger
 └─ AppBuilder<ShellApp>.WithHost(host)
    ├─ .WithApp(() => new ShellApp(this))       the hooks go to the shell
    ├─ Compose(...)                             virtual: custom links
@@ -77,7 +77,7 @@ Shell.OnDestroy             Play Mode exit, player quit: StopApp()
 - `HostArguments` holds `--Key=Value` and `--Key value` of the arguments. The host ignores other arguments, for example `-batchmode`. Get it with `Shell.Services.GetRequiredService<HostArguments>()`.
 - `ScannedModules` finds the modules in each loaded assembly that references `Umpire.dll`, apart from assemblies that reference NUnit. The Editor loads each assembly of the project, so two apps in one project see the modules of both. To give a fixed list, override `Compose`: `app.WithModules(new FixedModules(new ScoreModule()))`.
 - The module name is the last part of the namespace of the module class.
-- The Umpire logs go to the Unity console. `ShellHost` registers `UnityLoggerFactory` as the `ILoggerFactory` of the app. The category is in brackets, for example `[Umpire.Messages] ...`.
+- The Umpire logs go to the Unity console. `UnityHost` registers `UnityLoggerFactory` as the `ILoggerFactory` of the app. The category is in brackets, for example `[Umpire.Messages] ...`.
 - The default chain has `WithUnitySettings`. See [Module settings](#module-settings).
 
 ### Module settings

@@ -67,7 +67,7 @@ namespace Umpire.Unity {
 
         IShellApp app;
         LocalHost host;
-        ShellHost starting;
+        UnityHost starting;
         SceneBinder scenes;
 
         // The shell that owns the app, else null.
@@ -145,7 +145,7 @@ namespace Umpire.Unity {
         }
 
         void Run() {
-            starting = new ShellHost(arguments, GetType().Assembly);
+            starting = new UnityHost(arguments, GetType().Assembly);
             try {
                 RunApp(starting);
             } catch {

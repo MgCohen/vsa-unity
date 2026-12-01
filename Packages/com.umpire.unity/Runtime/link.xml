@@ -1,0 +1,6 @@
+<linker>
+  <!-- vsa-template#458: DiEngine uses the DI reflection engine. The netstandard2.0 DI build never uses it, so the linker removes it. -->
+  <assembly fullname="Microsoft.Extensions.DependencyInjection">
+    <type fullname="Microsoft.Extensions.DependencyInjection.ServiceLookup.RuntimeServiceProviderEngine" preserve="all" />
+  </assembly>
+</linker>

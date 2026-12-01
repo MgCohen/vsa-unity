@@ -1,6 +1,6 @@
 # com.umpire.unity
 
-The Umpire framework (0.2.0-preview.25) for Unity 6000.6: the portable Umpire DLLs of the core and the VSA kernel, the Umpire engine analyzer, and the shell that starts an app.
+The Umpire framework (0.2.0-preview.26) for Unity 6000.6: the portable Umpire DLLs of the core and the VSA kernel, the Umpire engine analyzer, and the shell that starts an app.
 A Unity app starts with one shell component on a GameObject of the first scene. The shell runs the same builder chain as a .NET app.
 
 This version is a basic pass on preview.25. The Unity links of earlier versions (the Unity host, views, factories, the VContainer bridge) are off for now. See "Disabled for now".

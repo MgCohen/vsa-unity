@@ -3,7 +3,7 @@
 The Umpire framework (0.2.0-preview.26) for Unity 6000.6: the portable Umpire DLLs of the core and the VSA kernel, the Umpire engine analyzer, and the shell that starts an app.
 A Unity app starts with one shell component on a GameObject of the first scene. The shell runs the same builder chain as a .NET app.
 
-This version is a basic pass on preview.25. The Unity links of earlier versions (the Unity host, views, factories, the VContainer bridge) are off for now. See "Disabled for now".
+The factories and the VContainer bridge are off for now. See "Disabled for now".
 
 ## Install
 
@@ -21,9 +21,9 @@ Each rule has its default values and its default severity on its class, so the p
 
 | Path | Contains |
 |---|---|
-| `Runtime/Plugins/` | `Umpire.dll` (core), `Umpire.Vsa.dll` (VSA kernel) and their `netstandard2.0` third-party DLLs (7 DLLs) |
+| `Runtime/Plugins/` | `Umpire.dll` (core), `Umpire.Vsa.dll` (VSA kernel), `Umpire.Binding.dll` (binder, factories) and their `netstandard2.0` third-party DLLs (8 DLLs) |
 | `Runtime/Analyzers/` | `Umpire.Engine.Analyzer.dll` (Roslyn 4.10) and each DLL that it loads (12 DLLs) |
-| `Runtime/` | `Shell<TKernel>`, `Shell`, `VsaShell`, `ShellHost`, the logger: `UnityLoggerFactory`, `UnityLogProvider`, and the module settings: `ModuleSettingsAsset`, `UnitySettings`, `WithUnitySettings` |
+| `Runtime/` | `Shell<TKernel>`, `Shell`, `VsaShell`, `ShellHost`, the scene binding: `Bound<T>`, `PresenterComponent<T>`, `SceneBinder`, the logger: `UnityLoggerFactory`, `UnityLogProvider`, and the module settings: `ModuleSettingsAsset`, `UnitySettings`, `WithUnitySettings` |
 | `Runtime/Disabled~/` | The Unity links of earlier versions. Unity does not compile a folder whose name ends with `~` |
 | `Tests/` | EditMode and PlayMode tests. `Tests/Disabled~/` has the tests of the disabled parts |
 
@@ -165,6 +165,8 @@ public sealed class RollPanel : Bound<RollController> {
 | App stop | Each bound behaviour releases its target |
 
 A module registration of `T` wins over the scoped default, for example `services.AddFactory<T>()` for one target for each behaviour.
+
+If an asmdef with `overrideReferences` derives from `Bound<T>`, add `Umpire.Binding.dll` to its `precompiledReferences`.
 
 ## Disabled for now
 

@@ -1,0 +1,19 @@
+{
+  "name": "DiceGame.Definition",
+  "rootNamespace": "DiceGame",
+  "references": [
+    "Umpire.Unity"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Umpire.dll",
+    "Umpire.Vsa.dll",
+    "Umpire.Definition.dll",
+    "Umpire.Vsa.Definition.dll"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

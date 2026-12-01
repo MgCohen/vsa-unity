@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
-using Umpire.Factories;
+using Umpire.Binding;
 using UnityEngine;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;

@@ -1,13 +1,13 @@
 {
-  "name": "Umpire.Factories.Tests",
-  "rootNamespace": "Umpire.Factories.Tests",
-  "references": ["Umpire.Factories", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
-  "includePlatforms": ["Editor"],
+  "name": "Umpire.Unity.Factories.Tests",
+  "rootNamespace": "Umpire.Unity.Factories.Tests",
+  "references": ["Umpire.Unity", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
   "overrideReferences": true,
   "precompiledReferences": [
     "nunit.framework.dll",
     "Umpire.dll",
     "Umpire.Vsa.dll",
+    "Umpire.Binding.dll",
     "Microsoft.Extensions.DependencyInjection.dll"
   ],
   "autoReferenced": false,

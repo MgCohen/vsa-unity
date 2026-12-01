@@ -1,7 +1,6 @@
 fileFormatVersion: 2
-guid: 53e0cb52773f83d4abb6aec590f260a8
-folderAsset: yes
-DefaultImporter:
+guid: cf15ea131eb64d0f89c8c793c6470614
+RoslynAnalyzerConfigImporter:
   externalObjects: {}
   userData: 
   assetBundleName: 

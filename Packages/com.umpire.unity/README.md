@@ -3,7 +3,7 @@
 The Umpire framework (0.2.0-preview.26) for Unity 6000.6: the portable Umpire DLLs of the core and the VSA kernel, the Umpire engine analyzer, and the shell that starts an app.
 A Unity app starts with one shell component on a GameObject of the first scene. The shell runs the same builder chain as a .NET app.
 
-The factories and the VContainer bridge are off for now. See "Disabled for now".
+The VContainer bridge is off for now. See "Disabled for now".
 
 ## Install
 
@@ -23,7 +23,7 @@ Each rule has its default values and its default severity on its class, so the p
 |---|---|
 | `Runtime/Plugins/` | `Umpire.dll` (core), `Umpire.Vsa.dll` (VSA kernel), `Umpire.Binding.dll` (binder, factories) and their `netstandard2.0` third-party DLLs (8 DLLs) |
 | `Runtime/Analyzers/` | `Umpire.Engine.Analyzer.dll` (Roslyn 4.10) and each DLL that it loads (12 DLLs) |
-| `Runtime/` | `Shell<TKernel>`, `Shell`, `VsaShell`, `UnityHost`, the scene binding: `Bound<T>`, `PresenterComponent<T>`, `SceneBinder`, the logger: `UnityLoggerFactory`, `UnityLogProvider`, and the module settings: `ModuleSettingsAsset`, `UnitySettings`, `WithUnitySettings` |
+| `Runtime/` | `Shell<TKernel>`, `Shell`, `VsaShell`, `UnityHost`, the scene binding: `Bound<T>`, `PresenterComponent<T>`, `SceneBinder`, the prefab factories: `IPrefabFactory`, `AddPrefabFactory`, the logger: `UnityLoggerFactory`, `UnityLogProvider`, and the module settings: `ModuleSettingsAsset`, `UnitySettings`, `WithUnitySettings` |
 | `Runtime/Disabled~/` | The Unity links of earlier versions. Unity does not compile a folder whose name ends with `~` |
 | `Tests/` | EditMode and PlayMode tests. `Tests/Disabled~/` has the tests of the disabled parts |
 
@@ -168,15 +168,38 @@ A module registration of `T` wins over the scoped default, for example `services
 
 If an asmdef with `overrideReferences` derives from `Bound<T>`, add `Umpire.Binding.dll` to its `precompiledReferences`.
 
+## Prefab factories
+
+A prefab factory makes a copy of a prefab and binds each `IBindable<T>` behaviour of the copy before `Start`. It uses the binder of `Umpire.Binding` (`AddFactory`, `IFactory<T>`, `IBinder`).
+
+```csharp
+// In a module
+services.AddPrefabFactory<Character>();                  // Character : Bound<CharacterModel>
+services.AddFactory<ItemData, ItemModel>((p, data) => new ItemModel(data));
+services.AddPrefabFactory<ItemData, Item>();             // Item : Bound<ItemModel>
+
+// In a behaviour or a controller
+var hero = characters.Create(characterPrefab, parent);   // IPrefabFactory<Character>
+var sword = items.Create(itemPrefab, swordData);         // IPrefabFactory<ItemData, Item>
+```
+
+| Item | Behavior |
+|---|---|
+| Target with a factory | From that factory |
+| Target with no registration | Transient: one target for each copy |
+| Scoped target, for example a presenter | Shared in the scope |
+| Disposable transient target | `AddPrefabFactory` throws |
+| Child and inactive behaviours | Bound too, with no argument |
+| Destroy of the copy | Each behaviour releases its target |
+
 ## Disabled for now
 
 | Part | Earlier use |
 |---|---|
-| `Umpire.Factories`, prefab factories | Factories and the bind step |
 | `Umpire.Unity.VContainer` | The VContainer bridge (`VsaLifetimeScope`, `RegisterVsa`) |
 | `VsaShell<TArchitecture>`, `Shell<TPack>` | Removed: the kernel selects the architecture |
 
-The files are in `Runtime/Disabled~/` and `Tests/Disabled~/`. Each part has one issue: factories #88, VContainer #90. `docs/migrations/preview.25.md` in the repository lists each part and the sample that used it.
+The files are in `Runtime/Disabled~/` and `Tests/Disabled~/`. The VContainer bridge has issue #90. `docs/migrations/preview.25.md` in the repository lists each part and the sample that used it.
 
 ## Analyzers
 

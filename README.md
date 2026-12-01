@@ -40,7 +40,6 @@ A folder whose name ends with `~` is off: Unity does not compile it. Each one ha
 
 | Off part | Issue |
 |---|---|
-| Factories and prefab factories | #88 |
 | Settings assets | #89 |
 | VContainer bridge | #90 |
 | Unity logger | #91 |

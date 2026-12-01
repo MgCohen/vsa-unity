@@ -1,0 +1,79 @@
+{
+  "format":4,
+  "madeAt":"2026-12-01T22:25:49.4106700Z",
+  "project":"Umpire.Web",
+  "files":[
+    {
+      "path":"/_/framework/Kernel/Hosts/Web/AppLifetime.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Hosts.Web.AppLifetime, Umpire.Web","location":{"namespace":"Umpire.Hosts.Web","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Hosts.Web.AppLifetime, Umpire.Web","System.Object, System.Runtime","Microsoft.Extensions.Hosting.IHostLifetime, Microsoft.Extensions.Hosting.Abstractions"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Hosts/Web/CircuitContext.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Hosts.Web.CircuitContext, Umpire.Web","location":{"namespace":"Umpire.Hosts.Web","line":6,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Hosts.Web.CircuitContext, Umpire.Web","Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler, Microsoft.AspNetCore.Components.Server","System.Object, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Hosts/Web/HttpApi.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Hosts.Web.HttpApi, Umpire.Web","location":{"namespace":"Umpire.Hosts.Web","line":8,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Hosts.Web.HttpApi, Umpire.Web","System.Object, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Hosts/Web/HttpValues.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Hosts.Web.HttpValues, Umpire.Web","location":{"namespace":"Umpire.Hosts.Web","line":7,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Hosts.Web.HttpValues, Umpire.Web","System.Object, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Hosts/Web/Views.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Hosts.Web.Views, Umpire.Web","location":{"namespace":"Umpire.Hosts.Web","line":7,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Hosts.Web.Views, Umpire.Web","System.Object, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Hosts/Web/ViewsRoot.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Hosts.Web.ViewsRoot, Umpire.Web","location":{"namespace":"Umpire.Hosts.Web","line":5,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Hosts.Web.ViewsRoot, Umpire.Web","Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components","System.Object, System.Runtime","Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components","Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components","Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Hosts/Web/WebHost.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Hosts.Web.WebHost, Umpire.Web","location":{"namespace":"Umpire.Hosts.Web","line":12,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Hosts.Web.WebHost, Umpire.Web","Umpire.Kernels.AppHost, Umpire","System.Object, System.Runtime","System.IDisposable, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Views/PresenterComponent.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Views.PresenterComponent`1, Umpire.Web","location":{"namespace":"Umpire.Vsa.Views","line":6,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Views.PresenterComponent`1, Umpire.Web","Umpire.Vsa.Views.PresenterWatcher, Umpire.Web","Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components","System.Object, System.Runtime","Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components","Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components","Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components","System.IDisposable, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Views/PresenterWatcher.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Views.PresenterWatcher, Umpire.Web","location":{"namespace":"Umpire.Vsa.Views","line":6,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Views.PresenterWatcher, Umpire.Web","Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components","System.Object, System.Runtime","Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components","Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components","Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components","System.IDisposable, System.Runtime"]}}
+      ]
+    }
+  ]
+}

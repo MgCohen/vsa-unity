@@ -1,6 +1,6 @@
 # com.umpire.unity
 
-The Umpire framework (0.2.0-preview.26) for Unity 6000.6: the portable Umpire DLLs of the core and the VSA kernel, the Umpire engine analyzer, and the shell that starts an app.
+The Umpire framework (0.2.0-preview.27) for Unity 6000.6: the portable Umpire DLLs of the core and the VSA kernel, the Umpire engine analyzer, and the shell that starts an app.
 A Unity app starts with one shell component on a GameObject of the first scene. The shell runs the same builder chain as a .NET app.
 
 The VContainer bridge is off for now. See "Disabled for now".
@@ -22,7 +22,10 @@ Each rule has its default values and its default severity on its class, so the p
 | Path | Contains |
 |---|---|
 | `Runtime/Plugins/` | `Umpire.dll` (core), `Umpire.Vsa.dll` (VSA kernel), `Umpire.Binding.dll` (binder, factories) and their `netstandard2.0` third-party DLLs (8 DLLs) |
-| `Runtime/Analyzers/` | `Umpire.Engine.Analyzer.dll` (Roslyn 4.10) and each DLL that it loads (12 DLLs) |
+| `Analyzers/` | `Umpire.Engine.Analyzer.dll` (Roslyn 4.10) and each DLL that it loads (12 DLLs) |
+| `Editor/Plugins/` | `Umpire.Definition.dll` and `Umpire.Vsa.Definition.dll`, for the Editor only: a `Definition/` asmdef compiles against them |
+| `Editor/Engine~/` | The engine console `umpire-engine.dll` (`net8.0`). Unity does not load it: the model check runs it after each compile |
+| `Editor/Checks/` | `UmpireBuild`: the model check after each compile |
 | `Runtime/` | `Shell<TKernel>`, `Shell`, `VsaShell`, `UnityHost`, the scene binding: `Bound<T>`, `PresenterComponent<T>`, `SceneBinder`, the prefab factories: `IPrefabFactory`, `AddPrefabFactory`, the logger: `UnityLoggerFactory`, `UnityLogProvider`, and the module settings: `ModuleSettingsAsset`, `UnitySettings`, `WithUnitySettings` |
 | `Runtime/Disabled~/` | The Unity links of earlier versions. Unity does not compile a folder whose name ends with `~` |
 | `Tests/` | EditMode and PlayMode tests. `Tests/Disabled~/` has the tests of the disabled parts |
@@ -203,42 +206,55 @@ The files are in `Runtime/Disabled~/` and `Tests/Disabled~/`. The VContainer bri
 
 ## Analyzers
 
-`Runtime/Analyzers/` holds the engine analyzer `Umpire.Engine.Analyzer.dll` and each DLL that it loads. Each DLL has the label `RoslynAnalyzer` and no platform, so Unity uses it as an analyzer, not as a library. Roslyn loads a dependency of an analyzer only if that file is also an analyzer item, so the folder holds all 12 DLLs. If a DLL does not load, the compiler gives `UMP010003`.
+`Analyzers/` holds the engine analyzer `Umpire.Engine.Analyzer.dll` and each DLL that it loads. Each DLL has the label `RoslynAnalyzer` and no platform, so Unity uses it as an analyzer, not as a library. Roslyn loads a dependency of an analyzer only if that file is also an analyzer item, so the folder holds all 12 DLLs. If a DLL does not load, the compiler gives `UMP010003`.
 
-| Assembly | Umpire rules | Rule values from |
-|---|---|---|
-| A consumer asmdef that references `Umpire.Unity` | Yes | The defaults, or `Assets/Default.globalconfig` |
-| `Assembly-CSharp`, `Assembly-CSharp-Editor` | Yes | The defaults, or `Assets/Default.globalconfig` |
-| A consumer asmdef with no `Umpire.Unity` reference | No | None |
-| The package asmdefs | Off | `<AsmdefName>.globalconfig` |
+| Assembly | Umpire rules | Snapshot in `State/` | Rule values from |
+|---|---|---|---|
+| A consumer asmdef that references an Umpire DLL, under a `.umpireconfig` | Yes | Yes | The defaults, `Assets/Default.globalconfig`, or `.umpireconfig` |
+| Another consumer asmdef, `Assembly-CSharp`, `Assembly-CSharp-Editor` | Yes | No | The defaults, or `Assets/Default.globalconfig` |
+| The package asmdefs, the Unity packages | Off | No | `<AsmdefName>.globalconfig` |
 
-- The analyzer folder sets the scope: Unity runs the analyzers on `Umpire.Unity` and on each assembly that references it.
+- The analyzer folder is outside each asmdef folder, so Unity runs the analyzers on each assembly. An app asmdef with no `Umpire.Unity` reference (for example a pure domain asmdef) gets its snapshot too.
+- The analyzer saves a snapshot only for an assembly that is or references an Umpire assembly, with its source files outside `Library/` and `Packages/`. When it saves none under a `.umpireconfig`, it gives `UMP030807` with the reason.
 - To change a severity, write `dotnet_diagnostic.<rule ID>.severity = <value>` in `Assets/Default.globalconfig`. A `<AsmdefName>.globalconfig` next to an asmdef replaces it for that asmdef.
 - The package code is framework code, so each package asmdef sets the `UMP` rules to `none`.
 - The package code is C# 9, the default language version of Unity 6000.6.
 
-### Rule values from `.umpireconfig`
+### `.umpireconfig`: one block for each app
 
-Unity does not give `.umpireconfig` to the compiler. A project gives it with `Assets/csc.rsp`:
+A `.umpireconfig` file marks the root folder of one app: one block, with one app class. The analyzer finds the nearest `.umpireconfig` above the source files of an assembly, so no `csc.rsp` is necessary. Unity does not import the file, because its name starts with a dot.
 
-1. Write `ProjectSettings/.umpireconfig`. Example line: `umpire.UMP010101.max = 140`.
-2. Write one line in `Assets/csc.rsp`: `-additionalfile:ProjectSettings/.umpireconfig`. The path starts at the project root.
-3. Let Unity compile.
-4. After each value change, make a clean compile with `CompilationPipeline.RequestScriptCompilation(RequestScriptCompilationOptions.CleanBuildCache)`.
+```
+Assets/Samples/DiceGame/.umpireconfig
+umpire.paths.state = "../../../State/DiceGame"
+umpire.UMP010101.max = 140
+```
 
-| Limit | Effect |
+| Key | Use |
 |---|---|
-| A value change does not start a compile | The old findings stay until the clean compile |
-| The file is missing | `CS2001` in each assembly. Keep the file and `csc.rsp` together in version control. |
-| A value is wrong | `UMP010001` in each consumer assembly that gets the analyzers |
-| A comment in `csc.rsp` | `CS2001`: `csc.rsp` does not accept comments |
+| `umpire.paths.state` | The `State/` folder of the block, relative to the folder of `.umpireconfig`. Default: `State`. Put it outside `Assets/`, so Unity does not import the JSON files |
+| `umpire.UMP<id>.<value>` | A rule value |
+
+After a value change, make a clean compile with `CompilationPipeline.RequestScriptCompilation(RequestScriptCompilationOptions.CleanBuildCache)`. A value change does not start a compile, so the old findings stay until then.
+
+## Model check after each compile
+
+In .NET, an MSBuild target runs the engine job `jobs build` after each build. Unity has no MSBuild, so `Editor/Checks/UmpireBuild.cs` runs the same job:
+
+1. Unity compiles. The analyzer writes `State/Snapshots/<Assembly>.snapshot.json` for each assembly of a block.
+2. After the domain reload, `UmpireBuild` runs `Editor/Engine~/umpire-engine.dll jobs build --block <block> --bin Library/ScriptAssemblies` with the .NET runtime of the Editor (`Editor/Data/NetCoreRuntime`), once for each `.umpireconfig`.
+3. The job writes `State/Architectures/` and `State/Stamps/`, and checks the model. Each finding goes to the Console with the prefix `[Umpire]`.
+4. If an architecture file changed, `UmpireBuild` starts one more compile, so the analyzer uses the new architecture.
+
+- A Play Mode reload does not run the job. The menu item **Tools > Umpire > Check the model** runs it at any time.
+- A custom definition goes in `Definition/` of the app folder, with an Editor-only asmdef that names `Umpire.Definition.dll` and `Umpire.Vsa.Definition.dll` in `precompiledReferences`. See `Assets/Samples/DiceGame/Definition/`.
 
 ## Code rules in Unity
 
 - A `MonoBehaviour` uses a block namespace (`namespace X { }`), not a file-scoped namespace.
 - An assembly definition (`.asmdef`) is one layer. Its references give the layers and the Umpire DLLs that the layer can use. A module asmdef with `overrideReferences` lists `Umpire.dll` and `Umpire.Vsa.dll`.
 - Unity compiles app code as C# 9. A positional record or an `init` accessor needs an internal `IsExternalInit` class in the assembly (#31). The package does not ship it. Add `namespace System.Runtime.CompilerServices { static class IsExternalInit { } }` in one file of the assembly.
-- Definition code (`VsaArchitecture`, `Layer`, `RuleBook`) is not in the runtime DLLs of preview.25. A Unity project cannot compile a custom definition now.
+- Definition code (`VsaArchitecture`, `Layer`, `RuleBook`) is not in the runtime DLLs. It compiles only in an Editor-only `Definition/` asmdef (see "Model check after each compile").
 
 ## Rule engine
 

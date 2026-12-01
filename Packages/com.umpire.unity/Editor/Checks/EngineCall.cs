@@ -10,7 +10,7 @@ namespace Umpire.Unity.Editor.Checks {
     internal static class EngineCall {
         public const string ConfigFile = ".umpireconfig";
         const string DefaultState = "State";
-        static readonly Regex StatePath = new Regex(@"^\s*umpire\.state\.path\s*=\s*""([^""]*)""", RegexOptions.Multiline);
+        static readonly Regex StatePath = new Regex(@"^\s*umpire\.paths\.state\s*=\s*""([^""]*)""", RegexOptions.Multiline);
 
         // Each folder with a .umpireconfig file is one block: one app class, one State/ folder. Unity ignores the
         // file, because its name starts with a dot. Folders that end with ~ are hidden from Unity, so they hold no block.
@@ -33,7 +33,7 @@ namespace Umpire.Unity.Editor.Checks {
             $"{Quote(engine)} jobs build --block {Quote(block)} --bin {Quote(bin)}"
             + $" --references {Quote(string.Join(";", references.Select(Normal)))}";
 
-        // The value of umpire.state.path starts at the folder of .umpireconfig. With no value, it is State/.
+        // The value of umpire.paths.state starts at the folder of .umpireconfig. With no value, it is State/.
         public static string StateFolder(string block) {
             var config = Path.Combine(block, ConfigFile);
             var text = File.Exists(config) ? File.ReadAllText(config) : "";

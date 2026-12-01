@@ -1,0 +1,287 @@
+{
+  "format":4,
+  "madeAt":"2026-12-01T22:25:48.2877664Z",
+  "project":"Umpire.Vsa",
+  "files":[
+    {
+      "path":"/_/packs/Vsa/Kernel/Composition/LocalRequests.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Composition.LocalRequests, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Composition","line":7,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Composition.LocalRequests, Umpire.Vsa","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Composition/Plugin.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Composition.Plugin, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Composition","line":5,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Composition.Plugin, Umpire.Vsa","Umpire.Kernels.Module, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Composition/PluginOfTSettings.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Composition.Plugin`1, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Composition","line":6,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Composition.Plugin`1, Umpire.Vsa","Umpire.Vsa.Composition.Plugin, Umpire.Vsa","Umpire.Kernels.Module, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Composition/RequestBinder.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Composition.RequestBinder, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Composition","line":8,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Composition.RequestBinder, Umpire.Vsa","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Composition/RequestConverter.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Composition.RequestConverter, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Composition","line":8,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Composition.RequestConverter, Umpire.Vsa","System.Object, netstandard","Umpire.Kernels.IOperationConverter, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Composition/RequestConverterServiceCollectionExtensions.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Composition.RequestConverterServiceCollectionExtensions, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Composition","line":6,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Composition.RequestConverterServiceCollectionExtensions, Umpire.Vsa","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Composition/RequestNames.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Composition.RequestNames, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Composition","line":6,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Composition.RequestNames, Umpire.Vsa","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Contracts/Commands/ICommand.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Contracts.Commands","line":5,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa","Umpire.Messages.Contracts.IMessage`1, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Contracts/Events/IntegrationEvent.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Contracts.Events","line":5,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa","System.Object, netstandard","Umpire.Messages.Contracts.IEvent, Umpire","Umpire.Messages.Contracts.IMessage`1, Umpire","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Contracts/Requests/IRequest.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Contracts.Requests","line":5,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa","Umpire.Messages.Contracts.IMessage`1, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Contracts/Requests/IResponse.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Contracts.Requests","line":3,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Domain/Entity.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Domain.Entity`1, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Domain","line":3,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Domain.Entity`1, Umpire.Vsa","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Handlers/Commands/AfterCommandHook.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Handlers.Commands.AfterCommandHook`2, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Handlers.Commands","line":9,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Handlers.Commands.AfterCommandHook`2, Umpire.Vsa","System.Object, netstandard","Umpire.Messages.Handlers.IAfterCall, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Handlers/Commands/BeforeCommandHook.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Handlers.Commands","line":9,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1, Umpire.Vsa","System.Object, netstandard","Umpire.Messages.Handlers.IBeforeCall, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Handlers/Commands/CommandHandler.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Handlers.Commands","line":8,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa","System.Object, netstandard","Umpire.Messages.Contracts.IHandler`1, Umpire","Umpire.Messages.Contracts.IHandler, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Handlers/Commands/CommandHandlerCall.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Handlers.Commands.CommandHandlerCall`2, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Handlers.Commands","line":7,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Handlers.Commands.CommandHandlerCall`2, Umpire.Vsa","Umpire.Messages.Handlers.HandlerCall`2, Umpire","System.Object, netstandard","Umpire.Messages.Handlers.IHandlerCall, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Handlers/Commands/CommandHandlerServiceCollectionExtensions.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Handlers.Commands.CommandHandlerServiceCollectionExtensions, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Handlers.Commands","line":7,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Handlers.Commands.CommandHandlerServiceCollectionExtensions, Umpire.Vsa","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Handlers/Commands/CommandPipelineBuilderExtensions.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Handlers.Commands","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions, Umpire.Vsa","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Handlers/Events/AfterEventHook.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Handlers.Events.AfterEventHook`1, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Handlers.Events","line":9,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Handlers.Events.AfterEventHook`1, Umpire.Vsa","System.Object, netstandard","Umpire.Messages.Handlers.IAfterCall, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Handlers/Events/BeforeEventHook.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Handlers.Events.BeforeEventHook`1, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Handlers.Events","line":9,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Handlers.Events.BeforeEventHook`1, Umpire.Vsa","System.Object, netstandard","Umpire.Messages.Handlers.IBeforeCall, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Handlers/Events/EventHandlerCall.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Handlers.Events.EventHandlerCall`1, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Handlers.Events","line":7,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Handlers.Events.EventHandlerCall`1, Umpire.Vsa","Umpire.Messages.Handlers.HandlerCall`2, Umpire","System.Object, netstandard","Umpire.Messages.Handlers.IHandlerCall, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Handlers/Events/EventHandlerServiceCollectionExtensions.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Handlers.Events.EventHandlerServiceCollectionExtensions, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Handlers.Events","line":7,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Handlers.Events.EventHandlerServiceCollectionExtensions, Umpire.Vsa","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Handlers/Events/EventPipelineBuilderExtensions.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Handlers.Events.EventPipelineBuilderExtensions, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Handlers.Events","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Handlers.Events.EventPipelineBuilderExtensions, Umpire.Vsa","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Handlers/Events/IIntegrationEventHandler.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Handlers.Events","line":6,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1, Umpire.Vsa","Umpire.Messages.Contracts.IHandler`1, Umpire","Umpire.Messages.Contracts.IHandler, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Handlers/Events/IntegrationEventHandler.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Handlers.Events.IntegrationEventHandler`1, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Handlers.Events","line":8,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Handlers.Events.IntegrationEventHandler`1, Umpire.Vsa","System.Object, netstandard","Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1, Umpire.Vsa","Umpire.Messages.Contracts.IHandler`1, Umpire","Umpire.Messages.Contracts.IHandler, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Handlers/Requests/RequestHandler.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Handlers.Requests","line":8,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa","System.Object, netstandard","Umpire.Messages.Contracts.IHandler`1, Umpire","Umpire.Messages.Contracts.IHandler, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Handlers/Requests/RequestHandlerCall.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Handlers.Requests.RequestHandlerCall`2, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Handlers.Requests","line":7,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Handlers.Requests.RequestHandlerCall`2, Umpire.Vsa","Umpire.Messages.Handlers.HandlerCall`2, Umpire","System.Object, netstandard","Umpire.Messages.Handlers.IHandlerCall, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Handlers/Requests/RequestHandlerServiceCollectionExtensions.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Handlers.Requests.RequestHandlerServiceCollectionExtensions, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Handlers.Requests","line":7,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Handlers.Requests.RequestHandlerServiceCollectionExtensions, Umpire.Vsa","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Handlers/Requests/RequestPipelineBuilderExtensions.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Handlers.Requests.RequestPipelineBuilderExtensions, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Handlers.Requests","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Handlers.Requests.RequestPipelineBuilderExtensions, Umpire.Vsa","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Infrastructure/IRepository.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Infrastructure","line":5,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Presenters/OpState.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Presenters.OpState, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Presenters","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Presenters.OpState, Umpire.Vsa","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Presenters/Presenter.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Presenters.Presenter, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Presenters","line":7,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Presenters.Presenter, Umpire.Vsa","System.Object, netstandard","System.IDisposable, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/Presenters/PresenterServiceCollectionExtensions.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Presenters.PresenterServiceCollectionExtensions, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Presenters","line":9,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Presenters.PresenterServiceCollectionExtensions, Umpire.Vsa","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Kernel/VsaKernel.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa","location":{"namespace":"Umpire.Vsa.Composition","line":10,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa","Umpire.Kernels.Kernel, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/tools/bundle/Umpire/build/Polyfills~/IsExternalInit.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa","location":{"namespace":"System.Runtime.CompilerServices","line":2,"column":27},"content":{"kind":"Class","access":"Public","bases":["System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa","System.Object, netstandard"]}}
+      ]
+    }
+  ]
+}

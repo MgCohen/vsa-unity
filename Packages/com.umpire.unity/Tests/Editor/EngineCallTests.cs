@@ -42,7 +42,7 @@ namespace Umpire.Unity.Editor.Tests {
 
         [Test]
         public void The_state_folder_starts_at_the_folder_of_the_config_file() {
-            Config("Assets/Samples/Dice", "umpire.state.path = \"../../../State/Dice\"\n");
+            Config("Assets/Samples/Dice", "umpire.paths.state = \"../../../State/Dice\"\n");
 
             Assert.That(EngineCall.StateFolder(Full("Assets/Samples/Dice")), Is.EqualTo(Full("State/Dice")));
         }

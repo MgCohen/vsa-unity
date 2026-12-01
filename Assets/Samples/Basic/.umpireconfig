@@ -1,2 +1,2 @@
 # One block for each sample: each sample has one app class.
-umpire.state.path = "../../../State/Basic"
+umpire.paths.state = "../../../State/Basic"

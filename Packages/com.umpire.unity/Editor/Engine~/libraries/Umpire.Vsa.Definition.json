@@ -1,0 +1,138 @@
+{
+  "format":4,
+  "madeAt":"2026-12-01T22:25:49.1481047Z",
+  "project":"Umpire.Vsa.Definition",
+  "files":[
+    {
+      "path":"/_/packs/Vsa/Definition/Concepts/Composition.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Definition.Composition, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":3,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Composition, Umpire.Vsa.Definition","Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Definition/Concepts/Contracts.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Definition.Contracts, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":8,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Contracts, Umpire.Vsa.Definition","Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Vsa.Definition.Contracts+Requests, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":13,"column":19,"declaringType":"Umpire.Vsa.Definition.Contracts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Contracts+Requests, Umpire.Vsa.Definition","Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Vsa.Definition.Contracts+Events, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":17,"column":19,"declaringType":"Umpire.Vsa.Definition.Contracts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Contracts+Events, Umpire.Vsa.Definition","Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Vsa.Definition.Contracts+Commands, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":21,"column":19,"declaringType":"Umpire.Vsa.Definition.Contracts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Contracts+Commands, Umpire.Vsa.Definition","Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Definition/Concepts/Domain.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Definition.Domain, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":3,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Domain, Umpire.Vsa.Definition","Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Vsa.Definition.Domain+Shared, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":4,"column":19,"declaringType":"Umpire.Vsa.Definition.Domain"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Domain+Shared, Umpire.Vsa.Definition","Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Definition/Concepts/Feature.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Definition.Feature, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":6,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Feature, Umpire.Vsa.Definition","Umpire.Kernels.Blocks.Module, Umpire.Definition","Umpire.Architecture.Blocks.Component, Umpire.Definition","Umpire.Architecture.Blocks.Block, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Definition/Concepts/Handlers.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Definition.Handlers, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":8,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Handlers, Umpire.Vsa.Definition","Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Vsa.Definition.Handlers+Requests, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":13,"column":19,"declaringType":"Umpire.Vsa.Definition.Handlers"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Handlers+Requests, Umpire.Vsa.Definition","Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Vsa.Definition.Handlers+Events, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":17,"column":19,"declaringType":"Umpire.Vsa.Definition.Handlers"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Handlers+Events, Umpire.Vsa.Definition","Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Vsa.Definition.Handlers+Events+Hooks, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":20,"column":23,"declaringType":"Umpire.Vsa.Definition.Handlers+Events"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Handlers+Events+Hooks, Umpire.Vsa.Definition","Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Vsa.Definition.Handlers+Commands, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":26,"column":19,"declaringType":"Umpire.Vsa.Definition.Handlers"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Handlers+Commands, Umpire.Vsa.Definition","Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Vsa.Definition.Handlers+Commands+Hooks, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":29,"column":23,"declaringType":"Umpire.Vsa.Definition.Handlers+Commands"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Handlers+Commands+Hooks, Umpire.Vsa.Definition","Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Definition/Concepts/Infrastructure.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Definition.Infrastructure, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":3,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Infrastructure, Umpire.Vsa.Definition","Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Definition/Concepts/Layer.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":5,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Definition/Concepts/Plugin.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Definition.Plugin, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":6,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Plugin, Umpire.Vsa.Definition","Umpire.Kernels.Blocks.Module, Umpire.Definition","Umpire.Architecture.Blocks.Component, Umpire.Definition","Umpire.Architecture.Blocks.Block, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Definition/Concepts/Presenters.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Definition.Presenters, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":3,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Presenters, Umpire.Vsa.Definition","Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Definition/Concepts/Slice.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Definition.Slice, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":9,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Slice, Umpire.Vsa.Definition","Umpire.Architecture.Blocks.Block, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Vsa.Definition.Slice+Shared, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":40,"column":19,"declaringType":"Umpire.Vsa.Definition.Slice"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Slice+Shared, Umpire.Vsa.Definition","Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Vsa.Definition.Slice+Validators, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":44,"column":19,"declaringType":"Umpire.Vsa.Definition.Slice"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Slice+Validators, Umpire.Vsa.Definition","Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Definition/Concepts/UmpireLibraries.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Definition.UmpireLibraries, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":5,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.UmpireLibraries, Umpire.Vsa.Definition","Umpire.Architecture.External, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Definition/Concepts/Views.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Definition.Views, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":3,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.Views, Umpire.Vsa.Definition","Umpire.Vsa.Definition.Layer, Umpire.Vsa.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Definition/VsaArchitecture.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Definition.VsaArchitecture`1, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":14,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.VsaArchitecture`1, Umpire.Vsa.Definition","Umpire.Kernels.Architecture`1, Umpire.Definition","Umpire.Architecture.Architecture, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Definition/VsaArchitectureOfVsaKernel.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa.Definition","location":{"namespace":"Umpire.Vsa.Definition","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa.Definition","Umpire.Vsa.Definition.VsaArchitecture`1, Umpire.Vsa.Definition","Umpire.Kernels.Architecture`1, Umpire.Definition","Umpire.Architecture.Architecture, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/tools/bundle/Umpire/build/Polyfills~/IsExternalInit.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa.Definition","location":{"namespace":"System.Runtime.CompilerServices","line":2,"column":27},"content":{"kind":"Class","access":"Public","bases":["System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa.Definition","System.Object, netstandard"]}}
+      ]
+    }
+  ]
+}

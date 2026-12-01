@@ -32,9 +32,9 @@ namespace VSA.TestSuite.Plugins.Session
             }
             Debug.LogWarning($"{head}failed {node.Name} {tail} error={node.Error}");
             if (!node.IsStep) return;
-            var events = envelope.Services.GetRequiredService<IIntegrationEventPublisher>();
+            var bus = envelope.Services.GetRequiredService<IBus>();
             var failed = new StepFailed(session.Id, node.Name, node.Folder, node.Error);
-            await events.PublishAsync(failed, CancellationToken.None);
+            await bus.Publish(failed, CancellationToken.None);
         }
     }
 }

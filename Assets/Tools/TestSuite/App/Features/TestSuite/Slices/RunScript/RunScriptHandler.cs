@@ -10,10 +10,10 @@ namespace VSA.TestSuite.Features.TestSuite
     internal sealed class RunScriptHandler : RequestHandler<RunScript, ScriptResult>
     {
         readonly ScriptCatalog catalog;
-        readonly IRequestSender requests;
+        readonly IBus requests;
         readonly TestSession session;
 
-        public RunScriptHandler(ScriptCatalog catalog, IRequestSender requests, TestSession session)
+        public RunScriptHandler(ScriptCatalog catalog, IBus requests, TestSession session)
         {
             this.catalog = catalog;
             this.requests = requests;

@@ -8,16 +8,16 @@ namespace VSA.TestSuite.Features.Touch
 {
     internal sealed class HoldObjectHandler : RequestHandler<HoldObject, HoldObjectResult>
     {
-        readonly ICommandSender commands;
+        readonly IBus commands;
 
-        public HoldObjectHandler(ICommandSender commands) => this.commands = commands;
+        public HoldObjectHandler(IBus commands) => this.commands = commands;
 
         public override async Task<Result<HoldObjectResult>> HandleAsync(IEnvelope<HoldObject> envelope)
         {
-            var found = await commands.SendAsync(new LocateObject(envelope.Message.Path), envelope.Cancellation);
+            var found = await commands.Publish(new LocateObject(envelope.Message.Path), envelope.Cancellation);
             if (!found.IsSuccess) return found.Error;
             var pointer = new HoldPointer(found.Value.Point, envelope.Message.Seconds);
-            var held = await commands.SendAsync(pointer, envelope.Cancellation);
+            var held = await commands.Publish(pointer, envelope.Cancellation);
             if (!held.IsSuccess) return held.Error;
             var value = found.Value;
             return new HoldObjectResult(

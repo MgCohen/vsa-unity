@@ -59,7 +59,8 @@ Each part is in a folder with a `~` suffix (Unity does not compile it), or its a
 | VContainer sample (`GreeterHost`, `SampleRootScope`, scene, tests) | `Assets/Disabled~/VContainerSample/` | VContainer bridge |
 | `FactoryCheck` of the IL2CPP check | `Assets/Disabled~/SampleApp/` | Factories are off |
 | `SampleHost` | Deleted (B3: no host with modules) | `ScannedModules` finds `Sample` |
-| TestSuite (`VSA.TestSuite`, `VSA.TestSuite.Editor`) and TestSuiteLab, with `TestSuiteHost`, the `TestSuite<THost>` pack and `TestSuiteArchitecture`, `CliCommand` (B5 option 3) | In place. Each asmdef needs the define `VSA_TESTSUITE_ENABLED` | Settings, fixed modules, custom definition. The folders stay in place, because the parallel test suite PRs change them |
+| TestSuite (`VSA.TestSuite`, `VSA.TestSuite.Editor`) and TestSuiteLab | In place, on the preview.26 API. Each asmdef needs the define `VSA_TESTSUITE_ENABLED` | The user keeps the define until the last step of the cleanup review. With the define set, the suite compiles, the Unity tests pass and the 9 lab scripts run. When it is on, apps that use the module scan also get the 8 test suite modules |
+| TestSuite `TestSuiteArchitecture`, `CliCommand` | `Assets/Tools/TestSuite/App/Packs/TestSuite/Definition~/` | Custom definition (B5), [#92](https://github.com/MgCohen/vsa-unity/issues/92) |
 | The Dice scenes in the build settings | Removed from `ProjectSettings/EditorBuildSettings.asset` | DiceGame is off |
 
 Not changed yet: `README.md` and `Packages/com.umpire.unity/README.md` still describe the preview.24 shells and `UnityHost`.

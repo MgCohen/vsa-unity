@@ -16,7 +16,7 @@ The dice sample is the standard sample. It comes back here first (#93). vsa-unit
 Add the git URL to `Packages/manifest.json`, with the tag of a release:
 
 ```json
-"com.umpire.unity": "https://github.com/MgCohen/vsa-unity.git?path=/Packages/com.umpire.unity#v0.1.0-preview.28"
+"com.umpire.unity": "https://github.com/MgCohen/vsa-unity.git?path=/Packages/com.umpire.unity#v0.1.0-preview.29"
 ```
 
 Each release has a tag `v<version>`, the version in `package.json`. To use a later release, change the tag in the URL. The package documentation is in [`Packages/com.umpire.unity/README.md`](Packages/com.umpire.unity/README.md).

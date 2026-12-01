@@ -10,7 +10,7 @@ The VContainer bridge is off for now. See "Disabled for now".
 Add the package to `Packages/manifest.json`:
 
 ```json
-"com.umpire.unity": "https://github.com/MgCohen/vsa-unity.git?path=/Packages/com.umpire.unity#v0.1.0-preview.28"
+"com.umpire.unity": "https://github.com/MgCohen/vsa-unity.git?path=/Packages/com.umpire.unity#v0.1.0-preview.29"
 ```
 
 Each release has a tag `v<version>`, the version in `package.json`. To use a later release, change the tag in the URL.

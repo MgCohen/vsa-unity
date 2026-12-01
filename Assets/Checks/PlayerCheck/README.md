@@ -21,7 +21,7 @@ The check must run in a built IL2CPP player with stripping, because a consumer s
 | `shell`, `running` | `BasicShell` owns the app, and auto-start started it |
 | `argument`, `unity-argument` | `--Probe:Value=42` is in `HostArguments`, and `-batchmode` is not |
 | `argument-order` | A process argument wins over the same key in `Shell.Arguments` |
-| `modules`, `typeArguments` | The scan finds `CheckProbe` and `Sample`, and closes `MoveHandler<T>` over `Deck` and `Hand` |
+| `modules`, `typeArguments` | The scan finds `CheckProbe`, `Sample` and the dice modules `Counter`, `Dice`, `Views`, and closes `MoveHandler<T>` over `Deck` and `Hand` |
 | `setting-asset` | The settings asset in `Shell.SettingsAssets` gives the `CheckProbe` settings (`WithUnitySettings`) |
 | `setting-config` | `UmpireConfigSettings` binds a TOML table to the settings class by reflection, under stripping (vsa-template#388) |
 | `request` | A request through `Shell.Host.SendAsync` from a thread pool thread |

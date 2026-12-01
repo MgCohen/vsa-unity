@@ -1,3 +1,4 @@
+using Umpire.Messages.Contracts;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -8,9 +9,9 @@ namespace VSA.TestSuite.Plugins.Session
 {
     public sealed class ScriptContext
     {
-        readonly IRequestSender requests;
+        readonly IBus requests;
 
-        public ScriptContext(IRequestSender requests, string script, CancellationToken cancel)
+        public ScriptContext(IBus requests, string script, CancellationToken cancel)
         {
             this.requests = requests;
             Script = script;
@@ -27,7 +28,7 @@ namespace VSA.TestSuite.Plugins.Session
             where TResponse : IResponse
         {
             Steps++;
-            var result = await requests.SendAsync(request, Cancel);
+            var result = await requests.Publish(request, Cancel);
             await Awaitable.MainThreadAsync();
             return result.IsSuccess
                 ? result.Value

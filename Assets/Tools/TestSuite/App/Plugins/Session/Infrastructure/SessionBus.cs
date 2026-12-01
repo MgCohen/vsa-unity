@@ -3,6 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
 using UnityEngine;
+using Umpire.Messages.Contracts;
 using Umpire.Unity;
 using Umpire.Vsa.Contracts.Events;
 using Umpire.Vsa.Contracts.Requests;
@@ -38,7 +39,7 @@ namespace VSA.TestSuite.Plugins.Session
             run.Cancel();
             run.Dispose();
             run = new CancellationTokenSource();
-            Shell.Owner?.Stop();
+            Shell.Owner?.StopApp();
             return new EndResult(true, folder);
         }
 
@@ -68,7 +69,7 @@ namespace VSA.TestSuite.Plugins.Session
         {
             if (!Shell.AppIsRunning)
                 (Shell.Owner ?? throw new InvalidOperationException(
-                    "No Umpire app runs. Put a TestSuiteShell in the first scene.")).Run();
+                    "No Umpire app runs. Put a TestSuiteShell in the first scene.")).StartApp();
             return Shell.Services;
         }
 
@@ -78,8 +79,8 @@ namespace VSA.TestSuite.Plugins.Session
             if (session.Folder != null) return;
             services.GetRequiredService<TraceRecorder>().Start();
             using var scope = services.CreateScope();
-            var events = scope.ServiceProvider.GetRequiredService<IIntegrationEventPublisher>();
-            await events.PublishAsync(new SessionStarted(session.Id, session.Folder), CancellationToken.None);
+            var bus = scope.ServiceProvider.GetRequiredService<IBus>();
+            await bus.Publish(new SessionStarted(session.Id, session.Folder), CancellationToken.None);
         }
 
         static async Task<(bool Ok, string Error)> Run<TResponse>(
@@ -91,8 +92,8 @@ namespace VSA.TestSuite.Plugins.Session
             using var scope = services.CreateScope();
             try
             {
-                var requests = scope.ServiceProvider.GetRequiredService<IRequestSender>();
-                var result = await requests.SendAsync(request, cap.Token);
+                var bus = scope.ServiceProvider.GetRequiredService<IBus>();
+                var result = await bus.Publish(request, cap.Token);
                 return (result.IsSuccess, result.IsSuccess ? null : result.Error.ToString());
             }
             catch (Exception e)
@@ -109,8 +110,8 @@ namespace VSA.TestSuite.Plugins.Session
             trace.EndOpen();
             using (var scope = services.CreateScope())
             {
-                var events = scope.ServiceProvider.GetRequiredService<IIntegrationEventPublisher>();
-                await events.PublishAsync(new SessionEnded(session.Id, session.Folder, reason), CancellationToken.None);
+                var bus = scope.ServiceProvider.GetRequiredService<IBus>();
+                await bus.Publish(new SessionEnded(session.Id, session.Folder, reason), CancellationToken.None);
             }
             trace.End(reason);
         }

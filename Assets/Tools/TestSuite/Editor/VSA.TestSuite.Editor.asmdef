@@ -9,7 +9,7 @@
   ],
   "includePlatforms": ["Editor"],
   "autoReferenced": false,
-  "defineConstraints": ["VSA_TESTSUITE_RECORDER", "VSA_TESTSUITE_ENABLED"],
+  "defineConstraints": ["VSA_TESTSUITE_RECORDER"],
   "versionDefines": [
     {
       "name": "com.unity.recorder",

@@ -30,7 +30,7 @@ namespace Umpire.Unity.Editor.Checks {
         }
 
         public static string Arguments(string engine, string block, string bin, IEnumerable<string> references) =>
-            $"{Quote(engine)} jobs build --project {Quote(block)} --block {Quote(block)} --bin {Quote(bin)}"
+            $"{Quote(engine)} jobs build --block {Quote(block)} --bin {Quote(bin)}"
             + $" --references {Quote(string.Join(";", references.Select(Normal)))}";
 
         // The value of umpire.state.path starts at the folder of .umpireconfig. With no value, it is State/.

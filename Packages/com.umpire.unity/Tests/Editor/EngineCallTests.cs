@@ -59,7 +59,7 @@ namespace Umpire.Unity.Editor.Tests {
             var arguments = EngineCall.Arguments("C:\\e\\umpire-engine.dll", "C:\\p\\Dice", "C:\\p\\Library\\ScriptAssemblies",
                 new[] { "C:\\u\\UnityEngine", "C:\\k\\Plugins" });
 
-            Assert.That(arguments, Is.EqualTo("\"C:/e/umpire-engine.dll\" jobs build --project \"C:/p/Dice\" --block \"C:/p/Dice\""
+            Assert.That(arguments, Is.EqualTo("\"C:/e/umpire-engine.dll\" jobs build --block \"C:/p/Dice\""
                 + " --bin \"C:/p/Library/ScriptAssemblies\" --references \"C:/u/UnityEngine;C:/k/Plugins\""));
         }
 

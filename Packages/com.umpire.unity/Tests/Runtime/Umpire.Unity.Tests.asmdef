@@ -1,12 +1,13 @@
 {
   "name": "Umpire.Unity.Tests",
   "rootNamespace": "Umpire.Unity.Tests",
-  "references": ["Umpire.Unity", "Umpire.Unity.Tests.Probe", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "references": ["Umpire.Unity", "Umpire.Unity.Tests.Probe", "UnityEngine.UI", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
   "overrideReferences": true,
   "precompiledReferences": [
     "nunit.framework.dll",
     "Umpire.dll",
     "Umpire.Vsa.dll",
+    "Umpire.Binding.dll",
     "Microsoft.Extensions.DependencyInjection.Abstractions.dll"
   ],
   "autoReferenced": false,

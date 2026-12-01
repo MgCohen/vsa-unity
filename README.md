@@ -40,8 +40,7 @@ A folder whose name ends with `~` is off: Unity does not compile it. Each one ha
 
 | Off part | Issue |
 |---|---|
-| Views: `UnityHost` app scope, `ViewInjector` | #87 |
-| Factories and `Bound<T>` | #88 |
+| Factories and prefab factories | #88 |
 | Settings assets | #89 |
 | VContainer bridge | #90 |
 | Unity logger | #91 |

@@ -1,9 +1,10 @@
-using Umpire.Factories;
+using Umpire.Binding;
 using UnityEngine;
 
-namespace Umpire.Unity.Factories {
-    // A MonoBehaviour that binds to one .NET object, for example a view controller or a character model.
-    // A prefab factory or the scene injection calls Bind before Start. The behaviour never resolves its target.
+namespace Umpire.Unity {
+    // A MonoBehaviour that binds to one .NET object, for example a presenter or a view controller.
+    // The scene binder or a prefab factory calls Bind before Start. The behaviour never resolves its target.
+    //   public sealed class RollListView : Bound<RollListController> { ... }
     // An override of OnDestroy calls the base method.
     public abstract class Bound<T> : MonoBehaviour, IBindable<T>, IBoundBehaviour where T : class {
         public T Target { get; private set; }
@@ -48,7 +49,7 @@ namespace Umpire.Unity.Factories {
         }
     }
 
-    // The part of Bound<T> that does not know T. The scene injection uses it.
+    // The part of Bound<T> that does not know T. The scene binder uses it.
     interface IBoundBehaviour {
         object BoundTarget { get; }
 

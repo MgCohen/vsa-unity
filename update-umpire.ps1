@@ -145,8 +145,8 @@ try {
     $editorPlugins = Join-Path $package "Editor/Plugins"
     New-Item -ItemType Directory -Force $editorPlugins | Out-Null
     foreach ($name in "Umpire.Definition.dll", "Umpire.Vsa.Definition.dll") {
-        $source = Join-Path $files "analyzers/dotnet/cs/$name"
-        if (-not (Test-Path $source)) { throw "The archive has no analyzers/dotnet/cs/$name." }
+        $source = Join-Path $files "definition/netstandard2.0/$name"
+        if (-not (Test-Path $source)) { throw "The archive has no definition/netstandard2.0/$name." }
         $target = Join-Path $editorPlugins $name
         [IO.File]::WriteAllBytes($target, [IO.File]::ReadAllBytes($source))
         if (-not (Test-Path ($target + ".meta"))) {

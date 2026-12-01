@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Umpire.Unity.Factories {
+namespace Umpire.Unity {
     // Makes a copy of a prefab and binds each IBindable<T> behaviour of the copy, also inactive ones, before Start.
     // Awake of the copy runs before the bind. Register it with AddPrefabFactory.
     public interface IPrefabFactory<TComponent> where TComponent : Component {

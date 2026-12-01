@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using Microsoft.Extensions.DependencyInjection;
-using Umpire.Factories;
+using Umpire.Binding;
 using Umpire.Kernels;
-using Umpire.Unity.Factories;
+using Umpire.Unity;
 using UnityEngine;
 
-namespace SampleApp {
+namespace Checks {
     public sealed class Score {
         public int Value { get; set; } = 42;
     }

@@ -26,6 +26,8 @@ The check must run in a built IL2CPP player with stripping, because a consumer s
 | `setting-config` | `UmpireConfigSettings` binds a TOML table to the settings class by reflection, under stripping (vsa-template#388) |
 | `request` | A request through `Shell.Host.SendAsync` from a thread pool thread |
 | `struct-argument` | The handlers closed over struct type arguments, through `IBus` of a new scope. Known failure on IL2CPP: MgCohen/vsa-template#458 |
+| `factory-bind` | `IFactory<T>` binds a plain C# product. The binder calls `Bind` by reflection, so stripping must keep it |
+| `prefab-bind` | `IPrefabFactory<T>` binds the behaviour of a prefab copy |
 | `stopped` | The quit stops the app: the script finds the line `Basic: the app stopped` |
 
 Until vsa-template#458 is fixed, the IL2CPP check exits 1 with one `FAIL` line. `-Backend Mono2x` passes all lines.

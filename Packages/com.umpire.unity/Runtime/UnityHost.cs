@@ -10,14 +10,14 @@ using Umpire.Kernels;
 using UnityEngine;
 
 namespace Umpire.Unity {
-    // The host of a shell: the LocalHost of the template, with the arguments of the shell. LocalHost has no
+    // The host of a Unity app: the LocalHost of the template, with the arguments of the shell. LocalHost has no
     // constructor with arguments, so this class sets Args.
     // A player adds the arguments of its process after the shell arguments, so the process arguments win.
     // The Editor does not: its process arguments belong to the Editor, not to the app.
-    sealed class ShellHost : LocalHost {
+    sealed class UnityHost : LocalHost {
         readonly Assembly shellAssembly;
 
-        public ShellHost(string[] arguments, Assembly shellAssembly) {
+        public UnityHost(string[] arguments, Assembly shellAssembly) {
             this.shellAssembly = shellAssembly;
             Args = Application.isEditor
                 ? arguments
@@ -38,6 +38,12 @@ namespace Umpire.Unity {
             services.AddBinding();
             AddSceneTargets(services, types);
         }
+
+#if ENABLE_IL2CPP
+        // vsa-template#458: IL2CPP has no JIT, so the DI expression engine runs in the interpreter, where it fails.
+        protected override IServiceProvider BuildProvider(IServiceCollection services) =>
+            DiEngine.UseReflection(base.BuildProvider(services));
+#endif
 
         // Registers the T of each Bound<T> class of the app as scoped, if T has no registration: one target for each
         // app scope, as for a presenter. A scene controller then needs no registration. The host runs after the

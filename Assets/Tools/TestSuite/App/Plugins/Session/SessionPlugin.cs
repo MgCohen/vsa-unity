@@ -14,9 +14,12 @@ namespace VSA.TestSuite.Plugins.Session
             services.AddSingleton<TraceRecorder>();
             services.AddPipeline(new PipelineBuilder(typeof(TestRequest<>))
                 .HandlersOf(typeof(RequestHandler<,>))
+                .SingleHandler()
+                .EndsRun()
                 .Runner<MainThreadRunner>()
                 .BeforeStep<TraceStartStep>()
-                .AfterStep<TraceDoneStep>());
+                .AfterStep<TraceDoneStep>()
+                .CallsRequestHandlers());
         }
     }
 }

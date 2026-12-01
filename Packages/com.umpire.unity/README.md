@@ -131,17 +131,50 @@ With "Recompile And Continue Playing", Unity unloads all C# objects and keeps on
 
 Enter Play Mode Options with domain reload off are supported: each entry starts a new app with clean static fields. The work to limit the damage of a reload is MgCohen/vsa-unity#74.
 
+## Scene binding
+
+The shell binds each `Bound<T>` behaviour of the loaded scenes to a `T` of the app scope. The app scope is the one scope of `LocalHost`: `SendAsync` and the events use it too.
+
+```mermaid
+flowchart LR
+  S["App start"] --> B["SceneBinder scans the scenes"]
+  B --> I["IBinder.Bind(behaviour)"]
+  I --> T["T from its factory, else the app scope"]
+  T --> C["Bound<T>.Bind(target)"]
+```
+
+```csharp
+public sealed class ScoreLabel : PresenterComponent<ScorePresenter> {
+    [SerializeField] Text label;
+    protected override void Render() => label.text = Presenter.Score.ToString();
+}
+
+public sealed class RollPanel : Bound<RollController> {
+    protected override void OnBind() { /* Target is the controller */ }
+}
+```
+
+| Item | Behavior |
+|---|---|
+| `Bound<T>` | Base of each bound behaviour. `OnBind`, `OnRelease`, `Target` |
+| `PresenterComponent<T>` | `Bound<T>` of a presenter. `Render` runs on the main thread |
+| When | At the app start, and at each scene load |
+| Inactive objects | Bound too |
+| Target exists | A behaviour with a target keeps it |
+| Target with no registration | Scoped: one target for each app |
+| App stop | Each bound behaviour releases its target |
+
+A module registration of `T` wins over the scoped default, for example `services.AddFactory<T>()` for one target for each behaviour.
+
 ## Disabled for now
 
 | Part | Earlier use |
 |---|---|
-| `UnityHost` | The main-thread presenter scope, the view injection |
-| `View<T>`, `PresenterComponent<T>`, `ViewInjector` | uGUI views and the scene injection |
-| `Umpire.Factories`, `Bound<T>`, prefab factories | Factories and the bind step |
+| `Umpire.Factories`, prefab factories | Factories and the bind step |
 | `Umpire.Unity.VContainer` | The VContainer bridge (`VsaLifetimeScope`, `RegisterVsa`) |
 | `VsaShell<TArchitecture>`, `Shell<TPack>` | Removed: the kernel selects the architecture |
 
-The files are in `Runtime/Disabled~/` and `Tests/Disabled~/`. Each part has one issue: views #87, factories #88, VContainer #90. `docs/migrations/preview.25.md` in the repository lists each part and the sample that used it.
+The files are in `Runtime/Disabled~/` and `Tests/Disabled~/`. Each part has one issue: factories #88, VContainer #90. `docs/migrations/preview.25.md` in the repository lists each part and the sample that used it.
 
 ## Analyzers
 

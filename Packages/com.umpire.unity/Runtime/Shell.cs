@@ -36,7 +36,13 @@ namespace Umpire.Unity {
                 shell.OnStart();
             }
 
-            protected override void OnStop() => shell.OnStop();
+            protected override void OnStop() {
+                try {
+                    shell.OnStop();
+                } finally {
+                    shell.Detach();
+                }
+            }
         }
     }
 
@@ -61,7 +67,8 @@ namespace Umpire.Unity {
 
         IShellApp app;
         LocalHost host;
-        LocalHost starting;
+        ShellHost starting;
+        SceneBinder scenes;
 
         // The shell that owns the app, else null.
         public static Shell Owner => owner;
@@ -122,18 +129,28 @@ namespace Umpire.Unity {
         private protected abstract void RunApp(LocalHost host);
 
         // The app calls it in its OnStart, so Shell.Services works in the OnStart hook of the shell.
+        // The host has started its app scope, so the scene binder binds the loaded scenes before the hook.
         internal void Attach(IShellApp started) {
             app = started;
             host = starting;
             current = started;
+            scenes = new SceneBinder(starting.Binder);
+        }
+
+        // The app calls it in its OnStop, before the app scope ends: the bound behaviours release their targets.
+        internal void Detach() {
+            var stopped = scenes;
+            scenes = null;
+            stopped?.Dispose();
         }
 
         void Run() {
-            starting = new ShellHost(arguments);
+            starting = new ShellHost(arguments, GetType().Assembly);
             try {
                 RunApp(starting);
             } catch {
                 if (app != null && app.State != AppState.Running) {
+                    Detach();
                     current = current == app ? null : current;
                     app = null;
                     host = null;

@@ -1,6 +1,7 @@
 using System.Collections;
 using Microsoft.Extensions.DependencyInjection;
-using Umpire.Vsa.Presenters;
+using Umpire.Kernels;
+using Umpire.Unity.Tests.Probe;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -19,19 +20,19 @@ namespace Umpire.Unity.Tests {
     }
 
     // A view of a controller, not of a presenter.
-    public sealed class PingPanel : View<PingController> {
+    public sealed class PingPanel : Bound<PingController> {
         public int Releases;
 
         protected override void OnRelease() => Releases++;
     }
 
-    public sealed class PingNote : View<NoteController> {
+    public sealed class PingNote : Bound<NoteController> {
     }
 
-    public sealed class FreshView : View<FreshController> {
+    public sealed class FreshView : Bound<FreshController> {
     }
 
-    public sealed class ViewTests {
+    public sealed class SceneBindingTests {
         [TearDown]
         public void StopTheApp() {
             Shells.DestroyAll();
@@ -75,7 +76,7 @@ namespace Umpire.Unity.Tests {
             var panel = new GameObject("Panel").AddComponent<PingPanel>();
             var shell = Shells.Start();
 
-            shell.Stop();
+            shell.StopApp();
 
             Assert.That(panel.Target, Is.Null);
             Assert.That(panel.Releases, Is.EqualTo(1));
@@ -149,6 +150,17 @@ namespace Umpire.Unity.Tests {
         }
 
         [UnityTest]
+        public IEnumerator The_view_renders_the_event_of_a_request_through_the_host() {
+            var view = Label();
+            var shell = Shells.Start();
+
+            var send = shell.Host.SendAsync(new PingRequest("host"));
+            yield return new WaitUntil(() => send.IsCompleted && view.Label.text == "host");
+
+            Assert.That(view.Label.text, Is.EqualTo("host"));
+        }
+
+        [UnityTest]
         public IEnumerator The_presenter_gets_an_event_after_the_destroy_of_the_view() {
             var view = Label();
             Shells.Start();
@@ -168,7 +180,7 @@ namespace Umpire.Unity.Tests {
             var shell = Shells.Start();
             var presenter = view.Presenter;
 
-            shell.Stop();
+            shell.StopApp();
 
             Assert.That(presenter.Disposed, Is.True);
             Assert.That(view.Presenter, Is.Null);
@@ -179,9 +191,9 @@ namespace Umpire.Unity.Tests {
             var view = Label();
             var shell = Shells.Start();
             var first = view.Presenter;
-            shell.Stop();
+            shell.StopApp();
 
-            shell.Run();
+            shell.StartApp();
 
             Assert.That(view.Presenter, Is.Not.Null.And.Not.SameAs(first));
         }
@@ -194,8 +206,8 @@ namespace Umpire.Unity.Tests {
             var view = Label();
             view.Bind(given);
 
-            shell.Stop();
-            shell.Run();
+            shell.StopApp();
+            shell.StartApp();
 
             Assert.That(view.Presenter, Is.SameAs(given));
         }
@@ -251,7 +263,6 @@ namespace Umpire.Unity.Tests {
         public IEnumerator A_destroyed_view_does_not_render() {
             Shells.Start();
             using var scope = Shell.Services.CreateScope();
-            scope.ServiceProvider.GetRequiredService<PresenterScope>();
             var presenter = scope.ServiceProvider.GetRequiredService<PingPresenter>();
             var view = Label();
             view.Bind(presenter);

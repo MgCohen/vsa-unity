@@ -1,12 +1,12 @@
 using System.Threading.Tasks;
 using DiceGame.Features.Counter.Slices.GetCount;
 using DiceGame.Features.Counter.Slices.Roll;
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 using Umpire.Vsa.Presenters;
 
 namespace DiceGame.Features.Counter.Presenters {
     public sealed class CounterPresenter : Presenter {
-        public CounterPresenter(IRequestSender requests) : base(requests) {
+        public CounterPresenter(IBus bus) : base(bus) {
         }
 
         public int Count { get; private set; }
@@ -18,7 +18,7 @@ namespace DiceGame.Features.Counter.Presenters {
         public OpState Roll { get; } = new OpState();
 
         public Task LoadAsync() => Run(Load, async () => {
-            var result = await Requests.SendAsync(new GetCountRequest());
+            var result = await Bus.Publish(new GetCountRequest());
             if (result.IsSuccess) {
                 Count = result.Value.Count;
                 Last = result.Value.Last;
@@ -27,7 +27,7 @@ namespace DiceGame.Features.Counter.Presenters {
         });
 
         public Task RollAsync() => Run(Roll, async () => {
-            var result = await Requests.SendAsync(new RollRequest());
+            var result = await Bus.Publish(new RollRequest());
             if (result.IsSuccess) {
                 Count = result.Value.Count;
                 Last = result.Value.Value;

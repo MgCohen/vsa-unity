@@ -1,0 +1,13 @@
+{
+  "name": "DiceGame.Views",
+  "rootNamespace": "DiceGame.App.Views",
+  "references": ["DiceGame", "Umpire.Unity", "UnityEngine.UI"],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Umpire.dll",
+    "Umpire.Vsa.dll",
+    "Umpire.Binding.dll",
+    "Microsoft.Extensions.DependencyInjection.Abstractions.dll"
+  ],
+  "autoReferenced": false
+}

@@ -29,7 +29,7 @@ Each release has a tag `v<version>`, the version in `package.json`. To use a lat
 | `Assets/Samples/SampleModule/` | One plain VSA module (a ping request). The Raw and Basic samples run it |
 | `Assets/Samples/Raw/` | Raw Umpire with no package code: `AppBuilder` over `LocalHost`. `Raw.unity`, one EditMode test |
 | `Assets/Samples/Basic/` | `BasicShell : VsaShell` with the module. It logs the reply of one ping. `Basic.unity`, one PlayMode test |
-| `Assets/Samples/DiceGame~/` | The dice sample, off until #93 |
+| `Assets/Samples/DiceGame/` | The dice sample: the standard sample. `DiceShell : VsaShell`, views, prefab factories. `MainMenu.unity`, `DiceGame.unity`, one PlayMode test. vsa-consumer-unity has a copy. See its [README](Assets/Samples/DiceGame/README.md) |
 | `Assets/Samples/VContainer~/` | The VContainer sample, off until #90 |
 | `Assets/Checks/PlayerCheck/` | The player check: the Basic sample in a built IL2CPP player. See its [README](Assets/Checks/PlayerCheck/README.md) |
 | `Assets/Tools/` | Dev tools, not part of the package: `StatusChecker/` (CLI `vsa-unity`), `StatusLab/`, `TestSuite/`, `TestSuiteLab/`. Each tool stays separate |
@@ -43,8 +43,7 @@ A folder whose name ends with `~` is off: Unity does not compile it. Each one ha
 | Settings assets | #89 |
 | VContainer bridge | #90 |
 | Unity logger | #91 |
-| Custom definitions (B5) | #92 |
-| The dice sample | #93 |
+| Custom definitions (B5), with `Assets/Samples/DiceGame/Definition~/` | #92 |
 
 ## The levels of the checks
 

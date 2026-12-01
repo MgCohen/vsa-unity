@@ -1,0 +1,171 @@
+{
+  "format":4,
+  "madeAt":"2026-12-01T22:25:50.4573767Z",
+  "project":"Umpire.Testing",
+  "files":[
+    {
+      "path":"/_/engine/App/Plugins/Facts/Domain/Shared/Queries/Bindings.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Bindings, Umpire.Testing","location":{"namespace":"Umpire.Architecture","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Bindings, Umpire.Testing","System.Object, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/engine/App/Plugins/Facts/Domain/Shared/Queries/BlockFolders.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.BlockFolders, Umpire.Testing","location":{"namespace":"Umpire.Architecture","line":3,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.BlockFolders, Umpire.Testing","System.Object, System.Runtime","System.IEquatable`1, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/engine/App/Plugins/Facts/Domain/Shared/Queries/ContentCheck.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.ContentCheck, Umpire.Testing","location":{"namespace":"Umpire.Architecture","line":3,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.ContentCheck, Umpire.Testing","System.Object, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/engine/App/Plugins/Facts/Domain/Shared/Queries/ContentResult.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.ContentResult, Umpire.Testing","location":{"namespace":"Umpire.Architecture","line":3,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.ContentResult, Umpire.Testing","System.Object, System.Runtime","System.IEquatable`1, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/engine/App/Plugins/Facts/Domain/Shared/Queries/Decision.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Decision, Umpire.Testing","location":{"namespace":"Umpire.Architecture","line":3,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Decision, Umpire.Testing","System.Object, System.Runtime","System.IEquatable`1, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/engine/App/Plugins/Facts/Domain/Shared/Queries/PartOf.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.PartOf, Umpire.Testing","location":{"namespace":"Umpire.Architecture","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.PartOf, Umpire.Testing","System.Object, System.Runtime"]}},
+        {"name":"Umpire.Architecture.PartOf+PlacedRoot, Umpire.Testing","location":{"namespace":"Umpire.Architecture","line":123,"column":19,"declaringType":"Umpire.Architecture.PartOf"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.PartOf+PlacedRoot, Umpire.Testing","System.Object, System.Runtime","System.IEquatable`1, System.Runtime"]}},
+        {"name":"Umpire.Architecture.PartOf+FolderMatch, Umpire.Testing","location":{"namespace":"Umpire.Architecture","line":223,"column":19,"declaringType":"Umpire.Architecture.PartOf"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.PartOf+FolderMatch, Umpire.Testing","System.Object, System.Runtime","System.IEquatable`1, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/engine/App/Plugins/Facts/Domain/Shared/Queries/PlaceFolder.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.PlaceFolder, Umpire.Testing","location":{"namespace":"Umpire.Architecture","line":3,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.PlaceFolder, Umpire.Testing","System.Object, System.Runtime","System.IEquatable`1, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/engine/App/Plugins/Facts/Domain/Shared/Queries/ResolvedArchitecture.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.ResolvedArchitecture, Umpire.Testing","location":{"namespace":"Umpire.Architecture","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.ResolvedArchitecture, Umpire.Testing","System.Object, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/engine/App/Plugins/Facts/Domain/Shared/Queries/UnmappedType.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.UnmappedType, Umpire.Testing","location":{"namespace":"Umpire.Architecture","line":3,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.UnmappedType, Umpire.Testing","System.Object, System.Runtime","System.IEquatable`1, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Tests/Unit/ArchitectureTest.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.ArchitectureTest`1, Umpire.Testing","location":{"namespace":"Umpire.Architecture","line":3,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.ArchitectureTest`1, Umpire.Testing","System.Object, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Tests/Unit/HoldEventHandlers.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Testing.Unit.HoldEventHandlers, Umpire.Testing","location":{"namespace":"Umpire.Vsa.Testing.Unit","line":7,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Testing.Unit.HoldEventHandlers, Umpire.Testing","Umpire.Messages.Handlers.BeforeStep`1, Umpire","Umpire.Messages.Handlers.BeforeStep, Umpire","System.Object, System.Runtime","Umpire.Messages.Handlers.IBeforeCall, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Tests/Unit/InMemoryRepository.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Testing.Unit.InMemoryRepository`2, Umpire.Testing","location":{"namespace":"Umpire.Vsa.Testing.Unit","line":6,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Testing.Unit.InMemoryRepository`2, Umpire.Testing","System.Object, System.Runtime","Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa"]}},
+        {"name":"Umpire.Vsa.Testing.Unit.InMemoryRepository`2+PendingChange, Umpire.Testing","location":{"namespace":"Umpire.Vsa.Testing.Unit","line":42,"column":28,"declaringType":"Umpire.Vsa.Testing.Unit.InMemoryRepository`2"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Testing.Unit.InMemoryRepository`2+PendingChange, Umpire.Testing","System.ValueType, System.Runtime","System.IEquatable`1, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Tests/Unit/Place.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Place, Umpire.Testing","location":{"namespace":"Umpire.Architecture","line":3,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Place, Umpire.Testing","System.Object, System.Runtime","System.IEquatable`1, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Tests/Unit/RecordEvents.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Testing.Unit.RecordEvents, Umpire.Testing","location":{"namespace":"Umpire.Vsa.Testing.Unit","line":7,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Testing.Unit.RecordEvents, Umpire.Testing","Umpire.Messages.Handlers.HubStep, Umpire","System.Object, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Tests/Unit/RecordedEvents.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Testing.Unit.RecordedEvents, Umpire.Testing","location":{"namespace":"Umpire.Vsa.Testing.Unit","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Testing.Unit.RecordedEvents, Umpire.Testing","System.Object, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Tests/Unit/TypeFactsOf.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.TypeFactsOf, Umpire.Testing","location":{"namespace":"Umpire.Architecture","line":7,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.TypeFactsOf, Umpire.Testing","System.Object, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Tests/Unit/UnitTestApp.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Testing.Unit.UnitTestApp`1, Umpire.Testing","location":{"namespace":"Umpire.Vsa.Testing.Unit","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Testing.Unit.UnitTestApp`1, Umpire.Testing","Umpire.Kernels.App`1, Umpire","Umpire.Kernels.App, Umpire","System.Object, System.Runtime","Umpire.Kernels.IApp, Umpire","Umpire.Kernels.IAppEntry`1, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Tests/Unit/UnitTestHost.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Testing.Unit.UnitTestHost, Umpire.Testing","location":{"namespace":"Umpire.Vsa.Testing.Unit","line":6,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Testing.Unit.UnitTestHost, Umpire.Testing","Umpire.Kernels.LocalHost, Umpire","Umpire.Kernels.AppHost, Umpire","System.Object, System.Runtime","System.IDisposable, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Tests/Unit/VsaArchitectureTest.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1, Umpire.Testing","location":{"namespace":"Umpire.Vsa.Testing.Unit","line":6,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1, Umpire.Testing","Umpire.Architecture.ArchitectureTest`1, Umpire.Testing","System.Object, System.Runtime"]}},
+        {"name":"Umpire.Vsa.Testing.Unit.VsaArchitectureTest, Umpire.Testing","location":{"namespace":"Umpire.Vsa.Testing.Unit","line":15,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Testing.Unit.VsaArchitectureTest, Umpire.Testing","Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1, Umpire.Testing","Umpire.Architecture.ArchitectureTest`1, Umpire.Testing","System.Object, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/packs/Vsa/Tests/Unit/VsaUnitTest.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Vsa.Testing.Unit.VsaUnitTest, Umpire.Testing","location":{"namespace":"Umpire.Vsa.Testing.Unit","line":18,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Vsa.Testing.Unit.VsaUnitTest, Umpire.Testing","System.Object, System.Runtime"]}}
+      ]
+    }
+  ]
+}

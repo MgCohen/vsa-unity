@@ -1,0 +1,23 @@
+{
+  "format":4,
+  "madeAt":"2026-12-01T22:25:49.5792842Z",
+  "project":"Umpire.Console",
+  "files":[
+    {
+      "path":"/_/framework/Kernel/Hosts/Console/CommandLine.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Hosts.Console.CommandLine, Umpire.Console","location":{"namespace":"Umpire.Hosts.Console","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Hosts.Console.CommandLine, Umpire.Console","System.Object, System.Runtime"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Hosts/Console/ConsoleHost.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Hosts.Console.ConsoleHost, Umpire.Console","location":{"namespace":"Umpire.Hosts.Console","line":8,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Hosts.Console.ConsoleHost, Umpire.Console","Umpire.Kernels.AppHost, Umpire","System.Object, System.Runtime","System.IDisposable, System.Runtime"]}}
+      ]
+    }
+  ]
+}

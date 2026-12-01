@@ -116,11 +116,18 @@ try {
         }
     }
 
-    # The analyzer entry of the engine and each DLL that it loads go to Runtime/Analyzers, under the Umpire.Unity asmdef.
-    # They run on Umpire.Unity and on each assembly that references it. Roslyn loads a dependency of an analyzer only
-    # if that file is also an analyzer item, so each DLL of the folder gets the label RoslynAnalyzer.
-    # The label makes Unity use the DLL as an analyzer, not as a library.
-    $analyzerFolder = Join-Path $runtime "Analyzers"
+    # The analyzer entry of the engine and each DLL that it loads go to Analyzers at the package root, outside each
+    # asmdef folder. So Unity runs them on each assembly, also on an app assembly that does not reference Umpire.Unity.
+    # The analyzer saves a snapshot only for an Umpire compilation outside the ignored folders (Library/, Packages/).
+    # Roslyn loads a dependency of an analyzer only if that file is also an analyzer item, so each DLL of the folder
+    # gets the label RoslynAnalyzer. The label makes Unity use the DLL as an analyzer, not as a library.
+    $analyzerFolder = Join-Path $package "Analyzers"
+    # The analyzers of preview.29 and earlier were in Runtime/Analyzers. Move them, so each .meta file keeps its GUID.
+    $oldAnalyzers = Join-Path $runtime "Analyzers"
+    if ((Test-Path $oldAnalyzers) -and -not (Test-Path $analyzerFolder)) {
+        Move-Item $oldAnalyzers $analyzerFolder
+        if (Test-Path ($oldAnalyzers + ".meta")) { Move-Item ($oldAnalyzers + ".meta") ($analyzerFolder + ".meta") }
+    }
     New-Item -ItemType Directory -Force $analyzerFolder | Out-Null
     # The analyzers of preview.24 and earlier were in the Runtime folder itself.
     foreach ($old in Get-ChildItem $runtime -Filter *.Analyzers.dll) {
@@ -152,6 +159,19 @@ try {
         if (-not (Test-Path ($target + ".meta"))) {
             [IO.File]::WriteAllText($target + ".meta", $EditorPluginMeta.Replace("{guid}", [guid]::NewGuid().ToString("N")))
         }
+    }
+
+    # The engine console goes to Editor/Engine~. Unity does not import a folder that ends with ~, so it does not load
+    # these DLLs. After each compile, the Editor runs the engine with its own .NET runtime (Editor/Checks/UmpireBuild.cs).
+    $engineSource = Join-Path $files "engine/net8.0"
+    if (-not (Test-Path (Join-Path $engineSource "umpire-engine.dll"))) { throw "The archive has no engine/net8.0/umpire-engine.dll." }
+    $engineFolder = Join-Path $package "Editor/Engine~"
+    Remove-Item -Recurse -Force $engineFolder -ErrorAction SilentlyContinue
+    New-Item -ItemType Directory -Force $engineFolder | Out-Null
+    foreach ($file in Get-ChildItem $engineSource -File -Recurse) {
+        $target = Join-Path $engineFolder $file.FullName.Substring($engineSource.Length + 1)
+        New-Item -ItemType Directory -Force (Split-Path $target) | Out-Null
+        [IO.File]::WriteAllBytes($target, [IO.File]::ReadAllBytes($file.FullName))
     }
 
     $readme = Join-Path $package "README.md"

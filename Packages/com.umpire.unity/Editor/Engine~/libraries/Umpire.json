@@ -1,0 +1,1006 @@
+{
+  "format":4,
+  "madeAt":"2026-12-01T22:25:48.0362874Z",
+  "project":"Umpire",
+  "files":[
+    {
+      "path":"/_/architecture/Markers/AutoCloseAttribute.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Markers.AutoCloseAttribute, Umpire","location":{"namespace":"Umpire.Markers","line":7,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Markers.AutoCloseAttribute, Umpire","System.Attribute, netstandard","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Markers/AutoRegisterAttribute.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Markers.AutoRegisterAttribute, Umpire","location":{"namespace":"Umpire.Markers","line":4,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Markers.AutoRegisterAttribute, Umpire","System.Attribute, netstandard","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Markers/Lifetime.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Markers.Lifetime, Umpire","location":{"namespace":"Umpire.Markers","line":3,"column":13},"content":{"kind":"Class","access":"Public","bases":["Umpire.Markers.Lifetime, Umpire","System.Enum, netstandard","System.ValueType, netstandard","System.IComparable, netstandard","System.IConvertible, netstandard","System.IFormattable, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Config/ConfigBinder.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Config.ConfigBinder, Umpire","location":{"namespace":"Umpire.Config","line":7,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Config.ConfigBinder, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Config/ConfigFloat.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Config.ConfigFloat, Umpire","location":{"namespace":"Umpire.Config","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Config.ConfigFloat, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Config/ConfigFormatException.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Config.ConfigFormatException, Umpire","location":{"namespace":"Umpire.Config","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Config.ConfigFormatException, Umpire","System.FormatException, netstandard","System.SystemException, netstandard","System.Exception, netstandard","System.Object, netstandard","System.Runtime.Serialization.ISerializable, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Config/ConfigTable.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Config.ConfigTable, Umpire","location":{"namespace":"Umpire.Config","line":3,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Config.ConfigTable, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Config/RootConfig.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Config.RootConfig, Umpire","location":{"namespace":"Umpire.Config","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Config.RootConfig, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Config/StateLayout.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Config.StateLayout, Umpire","location":{"namespace":"Umpire.Config","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Config.StateLayout, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Config/TomlCursor.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Config.TomlCursor, Umpire","location":{"namespace":"Umpire.Config","line":3,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Config.TomlCursor, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Config/TomlReader.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Config.TomlReader, Umpire","location":{"namespace":"Umpire.Config","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Config.TomlReader, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Config/TomlValues.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Config.TomlValues, Umpire","location":{"namespace":"Umpire.Config","line":6,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Config.TomlValues, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Config/UmpireConfig.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Config.UmpireConfig, Umpire","location":{"namespace":"Umpire.Config","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Config.UmpireConfig, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Messages/Contracts/Effect.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Contracts.Effect, Umpire","location":{"namespace":"Umpire.Messages.Contracts","line":3,"column":13},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Contracts.Effect, Umpire","System.Enum, netstandard","System.ValueType, netstandard","System.IComparable, netstandard","System.IConvertible, netstandard","System.IFormattable, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Messages/Contracts/Envelope.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Contracts.Envelope, Umpire","location":{"namespace":"Umpire.Messages.Contracts","line":3,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Contracts.Envelope, Umpire","System.Object, netstandard","Umpire.Messages.Contracts.IEnvelope, Umpire"]}},
+        {"name":"Umpire.Messages.Contracts.Envelope`1, Umpire","location":{"namespace":"Umpire.Messages.Contracts","line":72,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Contracts.Envelope`1, Umpire","Umpire.Messages.Contracts.Envelope, Umpire","System.Object, netstandard","Umpire.Messages.Contracts.IEnvelope`1, Umpire","Umpire.Messages.Contracts.IEnvelope, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Messages/Contracts/EnvelopeStage.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Contracts.EnvelopeStage, Umpire","location":{"namespace":"Umpire.Messages.Contracts","line":3,"column":13},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Contracts.EnvelopeStage, Umpire","System.Enum, netstandard","System.ValueType, netstandard","System.IComparable, netstandard","System.IConvertible, netstandard","System.IFormattable, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Messages/Contracts/EnvelopeState.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Contracts.EnvelopeState, Umpire","location":{"namespace":"Umpire.Messages.Contracts","line":3,"column":13},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Contracts.EnvelopeState, Umpire","System.Enum, netstandard","System.ValueType, netstandard","System.IComparable, netstandard","System.IConvertible, netstandard","System.IFormattable, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Messages/Contracts/Error.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Contracts.Error, Umpire","location":{"namespace":"Umpire.Messages.Contracts","line":3,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Contracts.Error, Umpire","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Messages/Contracts/IBus.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Contracts.IBus, Umpire","location":{"namespace":"Umpire.Messages.Contracts","line":3,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Contracts.IBus, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Messages/Contracts/IEnvelope.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Contracts.IEnvelope, Umpire","location":{"namespace":"Umpire.Messages.Contracts","line":3,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Contracts.IEnvelope, Umpire"]}},
+        {"name":"Umpire.Messages.Contracts.IEnvelope`1, Umpire","location":{"namespace":"Umpire.Messages.Contracts","line":21,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Contracts.IEnvelope`1, Umpire","Umpire.Messages.Contracts.IEnvelope, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Messages/Contracts/IEvent.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Contracts.IEvent, Umpire","location":{"namespace":"Umpire.Messages.Contracts","line":3,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Contracts.IEvent, Umpire","Umpire.Messages.Contracts.IMessage`1, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Messages/Contracts/IExitCode.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Contracts.IExitCode, Umpire","location":{"namespace":"Umpire.Messages.Contracts","line":3,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Contracts.IExitCode, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Messages/Contracts/IHandler.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Contracts.IHandler, Umpire","location":{"namespace":"Umpire.Messages.Contracts","line":3,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Contracts.IHandler, Umpire"]}},
+        {"name":"Umpire.Messages.Contracts.IHandler`1, Umpire","location":{"namespace":"Umpire.Messages.Contracts","line":5,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Contracts.IHandler`1, Umpire","Umpire.Messages.Contracts.IHandler, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Messages/Contracts/IMessage.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Contracts.IMessage`1, Umpire","location":{"namespace":"Umpire.Messages.Contracts","line":3,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Contracts.IMessage`1, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Messages/Contracts/IMessageResult.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Contracts.IMessageResult, Umpire","location":{"namespace":"Umpire.Messages.Contracts","line":3,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Contracts.IMessageResult, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Messages/Contracts/Result.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Contracts.Result`1, Umpire","location":{"namespace":"Umpire.Messages.Contracts","line":3,"column":31},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Contracts.Result`1, Umpire","System.ValueType, netstandard","Umpire.Messages.Contracts.IMessageResult, Umpire","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Messages/Contracts/Unit.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Contracts.Unit, Umpire","location":{"namespace":"Umpire.Messages.Contracts","line":3,"column":31},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Contracts.Unit, Umpire","System.ValueType, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/App/App.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.App, Umpire","location":{"namespace":"Umpire.Kernels","line":9,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.App, Umpire","System.Object, netstandard","Umpire.Kernels.IApp, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/App/AppBuilder.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.AppBuilder`1, Umpire","location":{"namespace":"Umpire.Kernels","line":8,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.AppBuilder`1, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/App/AppOfTKernel.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.App`1, Umpire","location":{"namespace":"Umpire.Kernels","line":3,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.App`1, Umpire","Umpire.Kernels.App, Umpire","System.Object, netstandard","Umpire.Kernels.IApp, Umpire","Umpire.Kernels.IAppEntry`1, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/App/AppState.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.AppState, Umpire","location":{"namespace":"Umpire.Kernels","line":3,"column":13},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.AppState, Umpire","System.Enum, netstandard","System.ValueType, netstandard","System.IComparable, netstandard","System.IConvertible, netstandard","System.IFormattable, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/App/AppStop.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.AppStop, Umpire","location":{"namespace":"Umpire.Kernels","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.AppStop, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/App/Composer.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.Composer, Umpire","location":{"namespace":"Umpire.Kernels","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.Composer, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/App/HostStep.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.HostStep, Umpire","location":{"namespace":"Umpire.Kernels","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.HostStep, Umpire","System.Object, netstandard","Umpire.Kernels.ICompositionStep, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/App/IApp.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.IApp, Umpire","location":{"namespace":"Umpire.Kernels","line":3,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.IApp, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/App/IAppEntry.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.IAppEntry`1, Umpire","location":{"namespace":"Umpire.Kernels","line":3,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.IAppEntry`1, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/App/ICompositionStep.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.ICompositionStep, Umpire","location":{"namespace":"Umpire.Kernels","line":5,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.ICompositionStep, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/App/ServicesStep.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.ServicesStep, Umpire","location":{"namespace":"Umpire.Kernels","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.ServicesStep, Umpire","System.Object, netstandard","Umpire.Kernels.ICompositionStep, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Core.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.Core, Umpire","location":{"namespace":"Umpire.Kernels","line":8,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.Core, Umpire","Umpire.Kernels.Kernel, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/DefaultLogging.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.DefaultLogging, Umpire","location":{"namespace":"Umpire.Kernels","line":8,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.DefaultLogging, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Hosts/AppHost.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.AppHost, Umpire","location":{"namespace":"Umpire.Kernels","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.AppHost, Umpire","System.Object, netstandard","System.IDisposable, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Hosts/AppSignals.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.AppSignals, Umpire","location":{"namespace":"Umpire.Kernels","line":3,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.AppSignals, Umpire","System.Object, netstandard","System.IDisposable, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Hosts/HostArguments.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.HostArguments, Umpire","location":{"namespace":"Umpire.Kernels","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.HostArguments, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Hosts/HostWork.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.HostWork, Umpire","location":{"namespace":"Umpire.Kernels","line":3,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.HostWork, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Hosts/LocalHost.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.LocalHost, Umpire","location":{"namespace":"Umpire.Kernels","line":7,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.LocalHost, Umpire","Umpire.Kernels.AppHost, Umpire","System.Object, netstandard","System.IDisposable, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Hosts/LocalHostApps.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.LocalHostApps, Umpire","location":{"namespace":"Umpire.Kernels","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.LocalHostApps, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Kernels/AutoRegistration.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.AutoRegistration, Umpire","location":{"namespace":"Umpire.Kernels","line":6,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.AutoRegistration, Umpire","System.Object, netstandard"]}},
+        {"name":"Umpire.Kernels.AutoRegistration+Forward, Umpire","location":{"namespace":"Umpire.Kernels","line":26,"column":18,"declaringType":"Umpire.Kernels.AutoRegistration"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.AutoRegistration+Forward, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Kernels/Kernel.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.Kernel, Umpire","location":{"namespace":"Umpire.Kernels","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.Kernel, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Kernels/OpenDescriptors.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.OpenDescriptors, Umpire","location":{"namespace":"Umpire.Kernels","line":8,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.OpenDescriptors, Umpire","System.Object, netstandard"]}},
+        {"name":"Umpire.Kernels.OpenDescriptors+ServicePair, Umpire","location":{"namespace":"Umpire.Kernels","line":191,"column":28,"declaringType":"Umpire.Kernels.OpenDescriptors"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.OpenDescriptors+ServicePair, Umpire","System.ValueType, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Kernels.OpenDescriptors+DispatchShape, Umpire","location":{"namespace":"Umpire.Kernels","line":193,"column":28,"declaringType":"Umpire.Kernels.OpenDescriptors"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.OpenDescriptors+DispatchShape, Umpire","System.ValueType, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Kernels.OpenDescriptors+ByReference, Umpire","location":{"namespace":"Umpire.Kernels","line":195,"column":18,"declaringType":"Umpire.Kernels.OpenDescriptors"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.OpenDescriptors+ByReference, Umpire","System.Object, netstandard","System.Collections.Generic.IEqualityComparer`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Bus/Bus.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.Bus, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.Bus, Umpire","System.Object, netstandard","Umpire.Messages.Contracts.IBus, Umpire","System.IDisposable, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Bus/MessageCheckLevel.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.MessageCheckLevel, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":3,"column":13},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.MessageCheckLevel, Umpire","System.Enum, netstandard","System.ValueType, netstandard","System.IComparable, netstandard","System.IConvertible, netstandard","System.IFormattable, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Bus/MessageChecks.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.MessageChecks, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.MessageChecks, Umpire","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Bus/MessageStart.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.MessageStart, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":7,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.MessageStart, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Bus/PostedRun.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.PostedRun, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":3,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.PostedRun, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Bus/RootBus.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.RootBus, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":3,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.RootBus, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Bus/ScopeContext.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.ScopeContext, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.ScopeContext, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Bus/ScopeRouter.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.ScopeRouter, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.ScopeRouter, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Bus/ScopeRouting.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.ScopeRouting, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.ScopeRouting, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Bus/ScopeRun.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.ScopeRun, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.ScopeRun, Umpire","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Bus/Subscription.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.Subscription, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":3,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.Subscription, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Bus/Unsubscribe.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.Unsubscribe, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":3,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.Unsubscribe, Umpire","System.Object, netstandard","System.IDisposable, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Envelopes/CurrentEnvelope.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.CurrentEnvelope, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.CurrentEnvelope, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Envelopes/EnvelopeResults.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.EnvelopeResults, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.EnvelopeResults, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Hub/HubStep.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.HubStep, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.HubStep, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Hub/HubStepEntry.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.HubStepEntry, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":3,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.HubStepEntry, Umpire","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Hub/HubSteps.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.HubSteps, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":7,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.HubSteps, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/AddedStep.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.AddedStep, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":3,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.AddedStep, Umpire","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/AfterHandledCall.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.AfterHandledCall, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":3,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.AfterHandledCall, Umpire","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/Chain.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.Chain, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":3,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.Chain, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/FirstFault.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.FirstFault, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":6,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.FirstFault, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/HandlerCalls.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.HandlerCalls, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":6,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.HandlerCalls, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/HandlerSource.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.HandlerSource, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.HandlerSource, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/MessageRoute.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.MessageRoute, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":6,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.MessageRoute, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/MessageScan.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.MessageScan, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.MessageScan, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/MessageTypes.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.MessageTypes, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":7,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.MessageTypes, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/Pipeline.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.Pipeline, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":9,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.Pipeline, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/PipelineBuilder.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.PipelineBuilder`1, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.PipelineBuilder`1, Umpire","Umpire.Messages.Handlers.PipelineBuilder, Umpire","System.Object, netstandard"]}},
+        {"name":"Umpire.Messages.Handlers.PipelineBuilder, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.PipelineBuilder, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/PipelineDefinition.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.PipelineDefinition, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":6,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.PipelineDefinition, Umpire","System.Object, netstandard","Umpire.Kernels.IDispatchClose, Umpire","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/PipelineKeys.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.HandlerKey, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":3,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.HandlerKey, Umpire","System.ValueType, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Messages.Handlers.OwnedHandler, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.OwnedHandler, Umpire","System.ValueType, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Messages.Handlers.PipelineMessage, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":7,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.PipelineMessage, Umpire","System.ValueType, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Messages.Handlers.IndexedPipeline, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":9,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.IndexedPipeline, Umpire","System.ValueType, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/PipelineRun.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.PipelineRun, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":6,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.PipelineRun, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/PipelineServiceCollectionExtensions.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.PipelineServiceCollectionExtensions, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":7,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.PipelineServiceCollectionExtensions, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/PipelineStep.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.PipelineStep, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":3,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.PipelineStep, Umpire","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/Pipelines.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.Pipelines, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":11,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.Pipelines, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/RouteHandler.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.RouteHandler, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":3,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.RouteHandler, Umpire","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Pipeline/Routed.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.Routed, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":3,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.Routed, Umpire","System.Object, netstandard"]}},
+        {"name":"Umpire.Messages.Handlers.RoutedHandlers, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":27,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.RoutedHandlers, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Runners/IRunner.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.IRunner, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.IRunner, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Runners/InlineRunner.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.InlineRunner, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.InlineRunner, Umpire","System.Object, netstandard","Umpire.Messages.Handlers.IRunner, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Stages/AfterStep.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.AfterStep, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.AfterStep, Umpire","System.Object, netstandard","Umpire.Messages.Handlers.IAfterCall, Umpire"]}},
+        {"name":"Umpire.Messages.Handlers.AfterStep`1, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":11,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.AfterStep`1, Umpire","Umpire.Messages.Handlers.AfterStep, Umpire","System.Object, netstandard","Umpire.Messages.Handlers.IAfterCall, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Stages/BeforeStep.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.BeforeStep, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.BeforeStep, Umpire","System.Object, netstandard","Umpire.Messages.Handlers.IBeforeCall, Umpire"]}},
+        {"name":"Umpire.Messages.Handlers.BeforeStep`1, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":11,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.BeforeStep`1, Umpire","Umpire.Messages.Handlers.BeforeStep, Umpire","System.Object, netstandard","Umpire.Messages.Handlers.IBeforeCall, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Stages/HandlerCall.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.HandlerCall`2, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.HandlerCall`2, Umpire","System.Object, netstandard","Umpire.Messages.Handlers.IHandlerCall, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Stages/IAfterCall.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.IAfterCall, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.IAfterCall, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Stages/IBeforeCall.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.IBeforeCall, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.IBeforeCall, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Stages/IHandlerCall.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.IHandlerCall, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":11},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.IHandlerCall, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Stages/IValidation.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.IValidation, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":5,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.IValidation, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Messages/Stages/Validator.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Messages.Handlers.Validator`1, Umpire","location":{"namespace":"Umpire.Messages.Handlers","line":7,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Messages.Handlers.Validator`1, Umpire","System.Object, netstandard","Umpire.Messages.Handlers.IValidation, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Modules/FixedModules.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.FixedModules, Umpire","location":{"namespace":"Umpire.Kernels","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.FixedModules, Umpire","System.Object, netstandard","Umpire.Kernels.IModuleProvider, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Modules/IModuleProvider.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.IModuleProvider, Umpire","location":{"namespace":"Umpire.Kernels","line":3,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.IModuleProvider, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Modules/ISettingsProvider.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.ISettingsProvider, Umpire","location":{"namespace":"Umpire.Kernels","line":3,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.ISettingsProvider, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Modules/Module.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.Module, Umpire","location":{"namespace":"Umpire.Kernels","line":5,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.Module, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Modules/ModuleOfTSettings.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.Module`1, Umpire","location":{"namespace":"Umpire.Kernels","line":5,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.Module`1, Umpire","Umpire.Kernels.Module, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Modules/ModuleSettings.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.ModuleSettings, Umpire","location":{"namespace":"Umpire.Kernels","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.ModuleSettings, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Modules/NoSettings.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.NoSettings, Umpire","location":{"namespace":"Umpire.Kernels","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.NoSettings, Umpire","System.Object, netstandard","Umpire.Kernels.ISettingsProvider, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Modules/ScannedModules.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.ScannedModules, Umpire","location":{"namespace":"Umpire.Kernels","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.ScannedModules, Umpire","System.Object, netstandard","Umpire.Kernels.IModuleProvider, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Modules/UmpireConfigSettings.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.UmpireConfigSettings, Umpire","location":{"namespace":"Umpire.Kernels","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.UmpireConfigSettings, Umpire","System.Object, netstandard","Umpire.Kernels.ISettingsProvider, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Operations/IOperationConverter.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.IOperationConverter, Umpire","location":{"namespace":"Umpire.Kernels","line":5,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.IOperationConverter, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Operations/Operation.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.Operation, Umpire","location":{"namespace":"Umpire.Kernels","line":3,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.Operation, Umpire","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Operations/OperationSends.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.OperationSends, Umpire","location":{"namespace":"Umpire.Kernels","line":7,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.OperationSends, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Paths/BuildOutput.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Utility.BuildOutput, Umpire","location":{"namespace":"Umpire.Utility","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Utility.BuildOutput, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Paths/CompilerNames.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Utility.CompilerNames, Umpire","location":{"namespace":"Umpire.Utility","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Utility.CompilerNames, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Paths/RelativePath.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Utility.RelativePath, Umpire","location":{"namespace":"Umpire.Utility","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Utility.RelativePath, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Scan/AppAssemblies.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.AppAssemblies, Umpire","location":{"namespace":"Umpire.Kernels","line":9,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.AppAssemblies, Umpire","System.Object, netstandard"]}},
+        {"name":"Umpire.Kernels.AppAssemblies+AssemblyFile, Umpire","location":{"namespace":"Umpire.Kernels","line":100,"column":19,"declaringType":"Umpire.Kernels.AppAssemblies"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.AppAssemblies+AssemblyFile, Umpire","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Scan/AppTypes.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.AppTypes, Umpire","location":{"namespace":"Umpire.Kernels","line":8,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.AppTypes, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Scan/ConstraintTypeArguments.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.ConstraintTypeArguments, Umpire","location":{"namespace":"Umpire.Kernels","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.ConstraintTypeArguments, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Scan/IDispatchClose.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.IDispatchClose, Umpire","location":{"namespace":"Umpire.Kernels","line":3,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.IDispatchClose, Umpire"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Scan/MarkedTypes.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.MarkedTypes, Umpire","location":{"namespace":"Umpire.Kernels","line":7,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.MarkedTypes, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Scan/ModuleRoot.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.ModuleRoot, Umpire","location":{"namespace":"Umpire.Kernels","line":6,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.ModuleRoot, Umpire","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Scan/ModuleScan.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.ModuleScan, Umpire","location":{"namespace":"Umpire.Kernels","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.ModuleScan, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Scan/OpenGenerics.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.OpenGenerics, Umpire","location":{"namespace":"Umpire.Kernels","line":6,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.OpenGenerics, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Scan/ServiceImplementation.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.ServiceImplementation, Umpire","location":{"namespace":"Umpire.Kernels","line":3,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.ServiceImplementation, Umpire","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Services/ServiceCollectionExtensions.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.ServiceCollectionExtensions, Umpire","location":{"namespace":"Umpire.Kernels","line":6,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.ServiceCollectionExtensions, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Utility/ClosedBase.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Utility.ClosedBase, Umpire","location":{"namespace":"Umpire.Utility","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Utility.ClosedBase, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Utility/LoadedTypes.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Utility.LoadedTypes, Umpire","location":{"namespace":"Umpire.Utility","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Utility.LoadedTypes, Umpire","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/tools/bundle/Umpire/build/Polyfills~/IsExternalInit.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"System.Runtime.CompilerServices.IsExternalInit, Umpire","location":{"namespace":"System.Runtime.CompilerServices","line":2,"column":27},"content":{"kind":"Class","access":"Public","bases":["System.Runtime.CompilerServices.IsExternalInit, Umpire","System.Object, netstandard"]}}
+      ]
+    }
+  ]
+}

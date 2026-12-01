@@ -1,0 +1,74 @@
+{
+  "format":4,
+  "madeAt":"2026-12-01T22:25:49.7626524Z",
+  "project":"Umpire.Binding",
+  "files":[
+    {
+      "path":"/_/framework/Components/Binding/BindPlan.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Binding.BindPlan, Umpire.Binding","location":{"namespace":"Umpire.Binding","line":8,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Binding.BindPlan, Umpire.Binding","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Binding/Binder.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Binding.Binder, Umpire.Binding","location":{"namespace":"Umpire.Binding","line":4,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Binding.Binder, Umpire.Binding","System.Object, netstandard","Umpire.Binding.IBinder, Umpire.Binding"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Binding/BindingServiceCollectionExtensions.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Binding.BindingServiceCollectionExtensions, Umpire.Binding","location":{"namespace":"Umpire.Binding","line":10,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Binding.BindingServiceCollectionExtensions, Umpire.Binding","System.Object, netstandard"]}},
+        {"name":"Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`1, Umpire.Binding","location":{"namespace":"Umpire.Binding","line":114,"column":18,"declaringType":"Umpire.Binding.BindingServiceCollectionExtensions"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`1, Umpire.Binding","System.Object, netstandard","Umpire.Binding.IFactory`1, Umpire.Binding"]}},
+        {"name":"Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`2, Umpire.Binding","location":{"namespace":"Umpire.Binding","line":123,"column":18,"declaringType":"Umpire.Binding.BindingServiceCollectionExtensions"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`2, Umpire.Binding","System.Object, netstandard","Umpire.Binding.IFactory`2, Umpire.Binding"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Binding/FactoryRegistry.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Binding.FactoryRegistry, Umpire.Binding","location":{"namespace":"Umpire.Binding","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Binding.FactoryRegistry, Umpire.Binding","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Binding/IBindable.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Binding.IBindable`1, Umpire.Binding","location":{"namespace":"Umpire.Binding","line":6,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Binding.IBindable`1, Umpire.Binding"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Binding/IBinder.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Binding.IBinder, Umpire.Binding","location":{"namespace":"Umpire.Binding","line":5,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Binding.IBinder, Umpire.Binding"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Components/Binding/IFactory.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Binding.IFactory`1, Umpire.Binding","location":{"namespace":"Umpire.Binding","line":4,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Binding.IFactory`1, Umpire.Binding"]}},
+        {"name":"Umpire.Binding.IFactory`2, Umpire.Binding","location":{"namespace":"Umpire.Binding","line":9,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Binding.IFactory`2, Umpire.Binding"]}}
+      ]
+    },
+    {
+      "path":"/_/tools/bundle/Umpire/build/Polyfills~/IsExternalInit.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"System.Runtime.CompilerServices.IsExternalInit, Umpire.Binding","location":{"namespace":"System.Runtime.CompilerServices","line":2,"column":27},"content":{"kind":"Class","access":"Public","bases":["System.Runtime.CompilerServices.IsExternalInit, Umpire.Binding","System.Object, netstandard"]}}
+      ]
+    }
+  ]
+}

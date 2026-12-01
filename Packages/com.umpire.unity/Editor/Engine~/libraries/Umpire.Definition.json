@@ -1,0 +1,629 @@
+{
+  "format":4,
+  "madeAt":"2026-12-01T22:25:48.8901376Z",
+  "project":"Umpire.Definition",
+  "files":[
+    {
+      "path":"/_/architecture/Architecture.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Architecture, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":5,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Architecture, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/ArchitectureConfig.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.ArchitectureConfig, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.ArchitectureConfig, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/BlockOfT.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Block`1, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Block`1, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Concepts/Blocks/App.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Blocks.App, Umpire.Definition","location":{"namespace":"Umpire.Architecture.Blocks","line":3,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Blocks.App, Umpire.Definition","Umpire.Architecture.Blocks.Block, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Concepts/Blocks/Block.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Blocks.Block, Umpire.Definition","location":{"namespace":"Umpire.Architecture.Blocks","line":3,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Blocks.Block, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Concepts/Blocks/Component.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Blocks.Component, Umpire.Definition","location":{"namespace":"Umpire.Architecture.Blocks","line":3,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Blocks.Component, Umpire.Definition","Umpire.Architecture.Blocks.Block, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Concepts/Blocks/Definition.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Blocks.Definition, Umpire.Definition","location":{"namespace":"Umpire.Architecture.Blocks","line":3,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Blocks.Definition, Umpire.Definition","Umpire.Architecture.Blocks.Block, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Concepts/Blocks/Kernel.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Blocks.Kernel, Umpire.Definition","location":{"namespace":"Umpire.Architecture.Blocks","line":3,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Blocks.Kernel, Umpire.Definition","Umpire.Architecture.Blocks.Block, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Concepts/Concept.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Concept, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Concepts/ConceptOfTOwner.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Concept`1, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Concept`1, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard","Umpire.Architecture.IOwnedBy`1, Umpire.Definition"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Concepts/External.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.External, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.External, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Concepts/Host.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Host, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Host, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Concepts/Hosts.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Hosts, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Hosts, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Concepts/IOwnedBy.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.IOwnedBy`1, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.IOwnedBy`1, Umpire.Definition"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Concepts/Levels.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Levels, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Levels, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Concepts/Owners.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Owners, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Owners, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Entry.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Entry, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Entry, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Options/Access.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Access, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":13},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Access, Umpire.Definition","System.Enum, netstandard","System.ValueType, netstandard","System.IComparable, netstandard","System.IConvertible, netstandard","System.IFormattable, netstandard"]}},
+        {"name":"Umpire.Architecture.AccessOrder, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.AccessOrder, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Options/Boundary.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Boundary, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":13},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Boundary, Umpire.Definition","System.Enum, netstandard","System.ValueType, netstandard","System.IComparable, netstandard","System.IConvertible, netstandard","System.IFormattable, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Options/Depth.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Depth, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":13},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Depth, Umpire.Definition","System.Enum, netstandard","System.ValueType, netstandard","System.IComparable, netstandard","System.IConvertible, netstandard","System.IFormattable, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Options/PartOptions.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.PartOptions, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.PartOptions, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Parts/Binding.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Binding, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Binding, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Parts/Extension.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Extension, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":5,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Extension, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Parts/FolderAlias.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.FolderAlias, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.FolderAlias, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Parts/IPartChain.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.IPartChain, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":18},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.IPartChain, Umpire.Definition"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Parts/NamePattern.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.NamePattern, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.NamePattern, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Parts/Part.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Part, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Part, Umpire.Definition","System.Object, netstandard","Umpire.Architecture.IPartChain, Umpire.Definition"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Parts/PartFind.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.PartFind, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.PartFind, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Parts/PartGroup.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.PartGroup, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.PartGroup, Umpire.Definition","System.Object, netstandard","Umpire.Architecture.IPartChain, Umpire.Definition"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/RootPlace.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.RootPlace, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.RootPlace, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Roots.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Roots, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Roots, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/Chain.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Chain`1, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Chain`1, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/Compiler.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Compiler, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Compiler, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/Condition.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Condition, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Condition, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/Count.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Count, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Count, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/CountStatement.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.CountStatement, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.CountStatement, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/ExtensionKey.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.ExtensionKey, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.ExtensionKey, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/Filter.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Filter, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Filter, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/FilterKind.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.FilterKind, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.FilterKind, Umpire.Definition","System.Enum, netstandard","System.ValueType, netstandard","System.IComparable, netstandard","System.IConvertible, netstandard","System.IFormattable, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/From.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.From, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.From, Umpire.Definition","Umpire.Architecture.Chain`1, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/GroupValues.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.GroupValues, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.GroupValues, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/Limits.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Limits, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Limits, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/Match.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Match, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Match, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/MatchStatement.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.MatchStatement, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.MatchStatement, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/PartRule.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.PartRule, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.PartRule, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/Permission.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Permission, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":13},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Permission, Umpire.Definition","System.Enum, netstandard","System.ValueType, netstandard","System.IComparable, netstandard","System.IConvertible, netstandard","System.IFormattable, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/PlaceLimit.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.PlaceLimit, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.PlaceLimit, Umpire.Definition","Umpire.Architecture.Chain`1, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/PlaceStatement.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.PlaceStatement, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.PlaceStatement, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/Rule.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Rule, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Rule, Umpire.Definition","Umpire.Architecture.Chain`1, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/RuleBook.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.RuleBook, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.RuleBook, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/Source.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Source, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Source, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/Trait.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Trait, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Trait, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Architecture.AnyOf, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":33,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.AnyOf, Umpire.Definition","Umpire.Architecture.Trait, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Architecture.AllOf, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":41,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.AllOf, Umpire.Definition","Umpire.Architecture.Trait, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Architecture.Not, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":51,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Not, Umpire.Definition","Umpire.Architecture.Trait, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/TraitRule.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.TraitRule, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.TraitRule, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/TraitStatement.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.TraitStatement, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":24},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.TraitStatement, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/Traits.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.Traits.Static, Umpire.Definition","location":{"namespace":"Umpire.Architecture.Traits","line":3,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Traits.Static, Umpire.Definition","Umpire.Architecture.Trait, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Architecture.Traits.Abstract, Umpire.Definition","location":{"namespace":"Umpire.Architecture.Traits","line":9,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Traits.Abstract, Umpire.Definition","Umpire.Architecture.Trait, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Architecture.Traits.Sealed, Umpire.Definition","location":{"namespace":"Umpire.Architecture.Traits","line":15,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Traits.Sealed, Umpire.Definition","Umpire.Architecture.Trait, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Architecture.Traits.Record, Umpire.Definition","location":{"namespace":"Umpire.Architecture.Traits","line":21,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Traits.Record, Umpire.Definition","Umpire.Architecture.Trait, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Architecture.Traits.Struct, Umpire.Definition","location":{"namespace":"Umpire.Architecture.Traits","line":27,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Traits.Struct, Umpire.Definition","Umpire.Architecture.Trait, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Architecture.Traits.Interface, Umpire.Definition","location":{"namespace":"Umpire.Architecture.Traits","line":33,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Traits.Interface, Umpire.Definition","Umpire.Architecture.Trait, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Architecture.Traits.Enum, Umpire.Definition","location":{"namespace":"Umpire.Architecture.Traits","line":39,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Traits.Enum, Umpire.Definition","Umpire.Architecture.Trait, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Architecture.Traits.Delegate, Umpire.Definition","location":{"namespace":"Umpire.Architecture.Traits","line":45,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Traits.Delegate, Umpire.Definition","Umpire.Architecture.Trait, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Architecture.Traits.Immutable, Umpire.Definition","location":{"namespace":"Umpire.Architecture.Traits","line":51,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.Traits.Immutable, Umpire.Definition","Umpire.Architecture.Trait, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/TypeExposure.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.TypeExposure, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.TypeExposure, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/TypeFacts.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.TypeFacts, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.TypeFacts, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/TypeRules.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.TypeRules, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.TypeRules, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/architecture/Rules/TypeText.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Architecture.TypeText, Umpire.Definition","location":{"namespace":"Umpire.Architecture","line":3,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Architecture.TypeText, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Definition/ApiArchitecture.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.ApiArchitecture, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":6,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.ApiArchitecture, Umpire.Definition","Umpire.Architecture.Architecture, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Definition/ApiParts.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.ApiParts, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.ApiParts, Umpire.Definition","System.Object, netstandard"]}},
+        {"name":"Umpire.Kernels.ApiParts+Concepts, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":6,"column":26,"declaringType":"Umpire.Kernels.ApiParts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.ApiParts+Concepts, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Kernels.ApiParts+Markers, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":8,"column":26,"declaringType":"Umpire.Kernels.ApiParts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.ApiParts+Markers, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Kernels.ApiParts+Options, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":10,"column":26,"declaringType":"Umpire.Kernels.ApiParts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.ApiParts+Options, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Kernels.ApiParts+Parts, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":12,"column":26,"declaringType":"Umpire.Kernels.ApiParts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.ApiParts+Parts, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Kernels.ApiParts+Rules, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":14,"column":26,"declaringType":"Umpire.Kernels.ApiParts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.ApiParts+Rules, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Definition/ArchitectureOfTKernel.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.Architecture`1, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":5,"column":23},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.Architecture`1, Umpire.Definition","Umpire.Architecture.Architecture, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Definition/ComponentArchitecture.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.ComponentArchitecture, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":6,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.ComponentArchitecture, Umpire.Definition","Umpire.Architecture.Architecture, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Definition/Core.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.Blocks.Core, Umpire.Definition","location":{"namespace":"Umpire.Kernels.Blocks","line":6,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.Blocks.Core, Umpire.Definition","Umpire.Architecture.Blocks.Kernel, Umpire.Definition","Umpire.Architecture.Blocks.Block, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Definition/KernelArchitecture.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.KernelArchitecture, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.KernelArchitecture, Umpire.Definition","Umpire.Architecture.Architecture, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Definition/KernelParts.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.KernelParts, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.KernelParts, Umpire.Definition","System.Object, netstandard"]}},
+        {"name":"Umpire.Kernels.KernelParts+App, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":6,"column":26,"declaringType":"Umpire.Kernels.KernelParts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.KernelParts+App, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Kernels.KernelParts+Kernels, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":8,"column":26,"declaringType":"Umpire.Kernels.KernelParts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.KernelParts+Kernels, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Kernels.KernelParts+Operations, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":10,"column":26,"declaringType":"Umpire.Kernels.KernelParts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.KernelParts+Operations, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Kernels.KernelParts+Messages, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":12,"column":26,"declaringType":"Umpire.Kernels.KernelParts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.KernelParts+Messages, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Kernels.KernelParts+Modules, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":14,"column":26,"declaringType":"Umpire.Kernels.KernelParts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.KernelParts+Modules, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Kernels.KernelParts+Scan, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":16,"column":26,"declaringType":"Umpire.Kernels.KernelParts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.KernelParts+Scan, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Kernels.KernelParts+Services, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":18,"column":26,"declaringType":"Umpire.Kernels.KernelParts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.KernelParts+Services, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Kernels.KernelParts+Utility, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":20,"column":26,"declaringType":"Umpire.Kernels.KernelParts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.KernelParts+Utility, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Kernels.KernelParts+Paths, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":22,"column":26,"declaringType":"Umpire.Kernels.KernelParts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.KernelParts+Paths, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Kernels.KernelParts+Analyzers, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":24,"column":26,"declaringType":"Umpire.Kernels.KernelParts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.KernelParts+Analyzers, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Definition/MessagesArchitecture.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.MessagesArchitecture, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":5,"column":14},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.MessagesArchitecture, Umpire.Definition","Umpire.Architecture.Architecture, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Definition/MessagesComponent.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.MessagesComponent, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":6,"column":22},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.MessagesComponent, Umpire.Definition","Umpire.Architecture.Blocks.Component, Umpire.Definition","Umpire.Architecture.Blocks.Block, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Definition/MessagesParts.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.MessagesParts, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.MessagesParts, Umpire.Definition","System.Object, netstandard"]}},
+        {"name":"Umpire.Kernels.MessagesParts+Contracts, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":6,"column":26,"declaringType":"Umpire.Kernels.MessagesParts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.MessagesParts+Contracts, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Definition/Module.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.Blocks.Module, Umpire.Definition","location":{"namespace":"Umpire.Kernels.Blocks","line":6,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.Blocks.Module, Umpire.Definition","Umpire.Architecture.Blocks.Component, Umpire.Definition","Umpire.Architecture.Blocks.Block, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Definition/Pack.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.Blocks.Pack, Umpire.Definition","location":{"namespace":"Umpire.Kernels.Blocks","line":6,"column":15},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.Blocks.Pack, Umpire.Definition","Umpire.Architecture.Blocks.Block, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Definition/PackArchitecture.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.PackArchitecture, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":7,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.PackArchitecture, Umpire.Definition","Umpire.Architecture.Architecture, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/framework/Kernel/Definition/PackParts.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"Umpire.Kernels.PackParts, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":5,"column":21},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.PackParts, Umpire.Definition","System.Object, netstandard"]}},
+        {"name":"Umpire.Kernels.PackParts+Kernel, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":6,"column":26,"declaringType":"Umpire.Kernels.PackParts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.PackParts+Kernel, Umpire.Definition","Umpire.Architecture.Blocks.Kernel, Umpire.Definition","Umpire.Architecture.Blocks.Block, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}},
+        {"name":"Umpire.Kernels.PackParts+Tests, Umpire.Definition","location":{"namespace":"Umpire.Kernels","line":8,"column":26,"declaringType":"Umpire.Kernels.PackParts"},"content":{"kind":"Class","access":"Public","bases":["Umpire.Kernels.PackParts+Tests, Umpire.Definition","Umpire.Architecture.Concept, Umpire.Definition","System.Object, netstandard","System.IEquatable`1, netstandard"]}}
+      ]
+    },
+    {
+      "path":"/_/tools/bundle/Umpire/build/Polyfills~/IsExternalInit.cs",
+      "hash":"",
+      "modified":0,
+      "types":[
+        {"name":"System.Runtime.CompilerServices.IsExternalInit, Umpire.Definition","location":{"namespace":"System.Runtime.CompilerServices","line":2,"column":27},"content":{"kind":"Class","access":"Public","bases":["System.Runtime.CompilerServices.IsExternalInit, Umpire.Definition","System.Object, netstandard"]}}
+      ]
+    }
+  ]
+}

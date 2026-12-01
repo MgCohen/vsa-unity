@@ -39,7 +39,7 @@ namespace Umpire.Unity.Editor.Tests {
     }
 
     public sealed class AnalyzerTests {
-        const string Folder = "Packages/com.umpire.unity/Runtime/Analyzers";
+        const string Folder = "Packages/com.umpire.unity/Analyzers";
         const string Entry = Folder + "/Umpire.Engine.Analyzer.dll";
 
         // The engine analyzer and each DLL that it loads. Roslyn loads a dependency only if it is an analyzer item.
@@ -62,14 +62,16 @@ namespace Umpire.Unity.Editor.Tests {
             Assert.That(plugin.GetCompatibleWithEditor(), Is.False);
         }
 
+        // The analyzer folder is outside each asmdef folder, so Unity runs the analyzers on each assembly. The DiceGame
+        // core assembly does not reference Umpire.Unity, and it still needs a snapshot for the model check.
         [TestCaseSource(nameof(Analyzers))]
-        public void The_analyzers_run_on_an_assembly_that_references_Umpire_Unity(string analyzer) {
-            var rsp = Directory.GetFiles("Library/Bee/artifacts", "Umpire.Unity.Editor.Tests.rsp", SearchOption.AllDirectories);
+        public void The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(string analyzer) {
+            var rsp = Directory.GetFiles("Library/Bee/artifacts", "DiceGame.rsp", SearchOption.AllDirectories);
             var name = Path.GetFileName(analyzer).Replace(".", "\\.");
 
             Assert.That(rsp, Is.Not.Empty);
             Assert.That(File.ReadAllText(rsp[0]),
-                Does.Match("-analyzer:\"[^\"]*com\\.umpire\\.unity[^\"]*/Runtime/Analyzers/" + name + "\""));
+                Does.Match("-analyzer:\"[^\"]*com\\.umpire\\.unity[^\"]*/Analyzers/" + name + "\""));
         }
     }
 }

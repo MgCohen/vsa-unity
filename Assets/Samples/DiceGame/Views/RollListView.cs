@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace DiceGame.App.Views {
     // The list of the rolls of this scene. Each roll adds one copy of the entry prefab under the content.
-    public sealed class RollListView : View<RollListController> {
+    public sealed class RollListView : Bound<RollListController> {
         [SerializeField]
         RollEntryView entryPrefab;
 

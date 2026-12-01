@@ -45,7 +45,7 @@ namespace Checks {
             Line("running", Shell.AppIsRunning ? "yes" : "no", "yes");
             CheckArguments();
             var types = Shell.Services.GetRequiredService<AppTypes>();
-            Line("modules", string.Join(",", types.Modules.Select(m => m.Name).OrderBy(n => n)), "CheckProbe,Sample");
+            Line("modules", string.Join(",", types.Modules.Select(m => m.Name).OrderBy(n => n)), "CheckProbe,Counter,Dice,Sample,Views");
             var moves = types.Registered()
                 .Where(t => t.IsGenericType && t.GetGenericTypeDefinition().Name.StartsWith("MoveHandler"))
                 .Select(t => t.GetGenericArguments()[0].Name)

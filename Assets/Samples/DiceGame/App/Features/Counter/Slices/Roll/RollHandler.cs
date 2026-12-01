@@ -2,7 +2,6 @@ using System.Threading.Tasks;
 using DiceGame.Features.Counter.Domain;
 using DiceGame.Plugins.Dice.Contracts.Commands;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Contracts.Commands;
 using Umpire.Vsa.Handlers.Requests;
 using Umpire.Vsa.Infrastructure;
 
@@ -10,16 +9,16 @@ namespace DiceGame.Features.Counter.Slices.Roll {
     sealed class RollHandler : RequestHandler<RollRequest, RollResponse> {
         const int Sides = 6;
 
-        readonly ICommandSender commands;
+        readonly IBus bus;
         readonly IRepository<RollLog, int> logs;
 
-        public RollHandler(ICommandSender commands, IRepository<RollLog, int> logs) {
-            this.commands = commands;
+        public RollHandler(IBus bus, IRepository<RollLog, int> logs) {
+            this.bus = bus;
             this.logs = logs;
         }
 
         public override async Task<Result<RollResponse>> HandleAsync(IEnvelope<RollRequest> envelope) {
-            var roll = await commands.SendAsync(new RollDice(Sides), envelope.Cancellation);
+            var roll = await bus.Publish(new RollDice(Sides), envelope.Cancellation);
             if (!roll.IsSuccess) {
                 return roll.Error;
             }

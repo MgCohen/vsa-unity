@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace DiceGame.App.Views {
     // One line of the roll list. A prefab factory makes it and binds it to its RollEntry.
-    public sealed class RollEntryView : View<RollEntry> {
+    public sealed class RollEntryView : Bound<RollEntry> {
         [SerializeField]
         Text label;
 

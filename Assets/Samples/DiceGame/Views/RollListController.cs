@@ -1,6 +1,6 @@
 using System;
 using DiceGame.Features.Counter.Presenters;
-using Umpire.Unity.Factories;
+using Umpire.Unity;
 using UnityEngine;
 
 namespace DiceGame.App.Views {

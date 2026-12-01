@@ -11,7 +11,7 @@ using Object = UnityEngine.Object;
 
 namespace DiceGame.PlayTests {
     // The Play Mode check of the dice sample: menu, Start, two rolls. It uses the scenes and the object names only,
-    // because a test assembly cannot reference the app code in Assembly-CSharp.
+    // so it checks the game as a player sees it.
     public sealed class DiceGameTests {
         const float WaitSeconds = 10;
 

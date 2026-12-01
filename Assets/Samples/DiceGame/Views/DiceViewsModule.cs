@@ -1,8 +1,8 @@
 using DiceGame.Features.Counter.Presenters;
 using Microsoft.Extensions.DependencyInjection;
-using Umpire.Factories;
+using Umpire.Binding;
 using Umpire.Kernels;
-using Umpire.Unity.Factories;
+using Umpire.Unity;
 
 namespace DiceGame.App.Views {
     // The registrations of the Unity views of the app. Features do not know the views, so they are here.

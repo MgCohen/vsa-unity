@@ -1,6 +1,6 @@
 {
   "name": "com.umpire.unity",
-  "version": "0.1.0-preview.28",
+  "version": "0.1.0-preview.29",
   "displayName": "Umpire for Unity",
   "description": "The Umpire framework and its VSA pack for Unity: the portable Umpire DLLs, the analyzers, the shells and the Unity host (Shell, VsaShell, UnityHost), and the uGUI view base (PresenterComponent<T>).",
   "unity": "6000.6",

@@ -1,0 +1,11 @@
+{
+  "name": "DiceGame.Host",
+  "rootNamespace": "DiceGame.App",
+  "references": ["DiceGame", "DiceGame.Views", "Umpire.Unity"],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Umpire.dll",
+    "Umpire.Vsa.dll"
+  ],
+  "autoReferenced": false
+}

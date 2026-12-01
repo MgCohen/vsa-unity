@@ -6,5 +6,6 @@
     "UnityEngine.UI",
     "Umpire.Unity"
   ],
-  "autoReferenced": true
+  "autoReferenced": true,
+  "defineConstraints": ["VSA_TESTSUITE_ENABLED"]
 }

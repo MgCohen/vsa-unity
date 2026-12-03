@@ -6,7 +6,7 @@ using System.Threading;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Checks {
-    // The checks of the cause of the extra-app failure (docs/il2cpp-second-app-stop/RESULTS.md).
+    // The checks of the cause of the extra-app failure (docs/il2cpp-second-app-stop/README.md).
     // They read internal members of Microsoft.Extensions.DependencyInjection and System.Linq.Expressions. If a member
     // is not there (a different build, or the linker removed it), the value is "missing".
     static class DiEngineCheck {

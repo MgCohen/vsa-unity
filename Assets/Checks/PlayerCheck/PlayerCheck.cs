@@ -54,7 +54,7 @@ namespace Checks {
             CheckSettings(types);
             yield return SendFromAnotherThread();
             yield return SendStructArguments();
-            // The cause of the extra-app failure (docs/il2cpp-second-app-stop/RESULTS.md). The lines with no expected
+            // The cause of the extra-app failure (docs/il2cpp-second-app-stop/README.md). The lines with no expected
             // value give information only. The order is important: the interpreted lock changes BoxedFalse.
             Line("di-engine-default", DiEngineCheck.DefaultEngine());
             Line("di-engine-shell", DiEngineCheck.EngineOf(Shell.Services));

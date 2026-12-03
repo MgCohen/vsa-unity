@@ -1,0 +1,151 @@
+From cdff99566d4f28ad3b52061b180f4a8560e823de Mon Sep 17 00:00:00 2001
+From: MgCohen <44907436+MgCohen@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 13:54:17 -0300
+Subject: [PATCH] Give each AppHost provider the DI reflection engine with no
+ JIT
+
+On Unity IL2CPP, the netstandard2.0 build of
+Microsoft.Extensions.DependencyInjection always uses its dynamic engine.
+After the second resolve of a service, that engine compiles an
+expression tree, and IL2CPP runs it in the expression interpreter. The
+interpreted lock of a scoped resolve then throws
+SynchronizationLockException (#458).
+
+vsa-unity changed the engine only in UnityHost. A bare LocalHost in a
+player still failed: the stop of a second extra app threw.
+
+- DiEngine: if Expression.Compile is interpreted, set the provider
+  engine to RuntimeServiceProviderEngine. Throw a clear error if the
+  DI members are not there.
+- AppHost.BuildProvider: call DiEngine for each provider.
+- DiEngineTests: the engine change works, and a JIT runtime keeps
+  the engine of the DI build.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ docs/composition.md                      |  2 +-
+ src/framework/Kernel/Hosts/AppHost.cs    |  1 +
+ src/framework/Kernel/Hosts/DiEngine.cs   | 40 ++++++++++++++++++++++++
+ tests/Composition.Tests/DiEngineTests.cs | 38 ++++++++++++++++++++++
+ 4 files changed, 80 insertions(+), 1 deletion(-)
+ create mode 100644 src/framework/Kernel/Hosts/DiEngine.cs
+ create mode 100644 tests/Composition.Tests/DiEngineTests.cs
+
+diff --git a/docs/composition.md b/docs/composition.md
+index 25dc7664..4958dc13 100644
+--- a/docs/composition.md
++++ b/docs/composition.md
+@@ -167,7 +167,7 @@ A host is the platform. It keeps its arguments, gives the service collection and
+ | `CreateServices()` | Protected virtual | `new ServiceCollection()`. `WebHost` gives the collection of `WebApplicationBuilder` |
+ | `Arguments(args)` | Protected virtual | `HostArguments.Read(args)`: the Umpire options only, `--Key=Value` and `--Key Value`. The host ignores other arguments |
+ | `Configure(services, types)` | Protected virtual | Nothing. The services of the platform. The host step runs it after the modules (see "What the Composer does") |
+-| `BuildProvider(services)` | Protected virtual | `BuildServiceProvider`. `WebHost` builds the `WebApplication` |
++| `BuildProvider(services)` | Protected virtual | `BuildServiceProvider`. If `Expression.Compile` is interpreted (Unity IL2CPP), the provider gets the DI reflection engine (`DiEngine`, vsa-template#458). `WebHost` builds the `WebApplication` |
+ | `Start(services, stop)` | Protected virtual | Nothing. Starts the host work, and sends each stop source to `stop.Request` |
+ | `Dispose()` | Virtual | Disposes the provider |
+ 
+diff --git a/src/framework/Kernel/Hosts/AppHost.cs b/src/framework/Kernel/Hosts/AppHost.cs
+index 430142d1..40cd0edb 100644
+--- a/src/framework/Kernel/Hosts/AppHost.cs
++++ b/src/framework/Kernel/Hosts/AppHost.cs
+@@ -45,6 +45,7 @@ public class AppHost : IDisposable {
+ 
+     protected virtual IServiceProvider BuildProvider(IServiceCollection services) {
+         provider = services.BuildServiceProvider();
++        DiEngine.UseReflectionIfInterpreted(provider);
+         return provider;
+     }
+ 
+diff --git a/src/framework/Kernel/Hosts/DiEngine.cs b/src/framework/Kernel/Hosts/DiEngine.cs
+new file mode 100644
+index 00000000..686ff119
+--- /dev/null
++++ b/src/framework/Kernel/Hosts/DiEngine.cs
+@@ -0,0 +1,40 @@
++namespace Umpire.Kernels;
++
++using System.Linq.Expressions;
++using System.Reflection;
++using Microsoft.Extensions.DependencyInjection;
++
++// The DI engine of the providers that AppHost builds.
++// A runtime with no JIT (Unity IL2CPP) runs Expression.Compile in the System.Linq.Expressions interpreter. The
++// netstandard2.0 build of Microsoft.Extensions.DependencyInjection does not check this. It always uses its dynamic
++// engine, which compiles an expression tree for a service after its second resolve. On IL2CPP the interpreted lock of a
++// scoped resolve throws SynchronizationLockException (vsa-template#458). The other DI builds use the reflection
++// engine when the runtime cannot compile code. This class does the same for the netstandard2.0 build.
++static class DiEngine {
++    const string RuntimeEngine = "Microsoft.Extensions.DependencyInjection.ServiceLookup.RuntimeServiceProviderEngine";
++
++    static readonly Lazy<bool> Interpreted = new(CompileIsInterpreted);
++
++    // Gives the provider the reflection engine if Expression.Compile is interpreted. Else it does nothing.
++    internal static void UseReflectionIfInterpreted(ServiceProvider provider) {
++        if (Interpreted.Value) {
++            UseReflection(provider);
++        }
++    }
++
++    // Uses internal members of the DI package. It throws if a DI update or a linker removes them: a later failure in a
++    // scoped resolve is harder to find. A Unity player keeps RuntimeServiceProviderEngine with a link.xml.
++    internal static void UseReflection(ServiceProvider provider) {
++        var engine = typeof(ServiceProvider).Assembly.GetType(RuntimeEngine)
++            ?.GetProperty("Instance", BindingFlags.Static | BindingFlags.Public)?.GetValue(null)
++            ?? throw new InvalidOperationException(
++                $"{RuntimeEngine} not found. Keep it in the player (link.xml), or check the DI version.");
++        var field = typeof(ServiceProvider).GetField("_engine", BindingFlags.Instance | BindingFlags.NonPublic)
++            ?? throw new InvalidOperationException("ServiceProvider._engine not found. Check the DI version.");
++        field.SetValue(provider, engine);
++    }
++
++    // The interpreter gives a delegate whose target is a LightLambda. A JIT gives a delegate of a DynamicMethod.
++    static bool CompileIsInterpreted() =>
++        Expression.Lambda<Func<int>>(Expression.Constant(0)).Compile().Target?.GetType().Name == "LightLambda";
++}
+diff --git a/tests/Composition.Tests/DiEngineTests.cs b/tests/Composition.Tests/DiEngineTests.cs
+new file mode 100644
+index 00000000..8f8c114a
+--- /dev/null
++++ b/tests/Composition.Tests/DiEngineTests.cs
+@@ -0,0 +1,38 @@
++namespace Composition.Tests;
++
++using System.Reflection;
++using Microsoft.Extensions.DependencyInjection;
++using Umpire.Kernels;
++
++// vsa-template#458: on a runtime with no JIT, AppHost gives each provider the DI reflection engine. These tests run with
++// a JIT, so they check the two parts: the engine change works, and a JIT runtime keeps the engine of the DI build.
++public sealed class DiEngineTests {
++    [Test]
++    public void The_reflection_engine_gives_the_same_scoped_service_each_time() {
++        using var provider = new ServiceCollection().AddScoped<Probe>().BuildServiceProvider();
++        DiEngine.UseReflection(provider);
++        using var scope = provider.CreateScope();
++
++        var first = scope.ServiceProvider.GetRequiredService<Probe>();
++        var later = Enumerable.Range(0, 3).Select(_ => scope.ServiceProvider.GetRequiredService<Probe>()).ToList();
++
++        Assert.That(EngineOf(provider).GetType().Name, Is.EqualTo("RuntimeServiceProviderEngine"));
++        Assert.That(later, Has.All.SameAs(first));
++    }
++
++    [Test]
++    public void A_runtime_with_a_JIT_keeps_the_engine_of_the_DI_build() {
++        using var provider = new ServiceCollection().BuildServiceProvider();
++        var engine = EngineOf(provider);
++
++        DiEngine.UseReflectionIfInterpreted(provider);
++
++        Assert.That(EngineOf(provider), Is.SameAs(engine));
++    }
++
++    static object EngineOf(ServiceProvider provider) =>
++        typeof(ServiceProvider).GetField("_engine", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(provider)!;
++
++    sealed class Probe {
++    }
++}
+-- 
+2.56.1.windows.1
+

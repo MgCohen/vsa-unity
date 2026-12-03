@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="49" result="Passed" total="49" passed="49" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.2664638">
+  <test-suite type="TestSuite" id="1000" name="vsa-unity" fullname="vsa-unity" runstate="Runnable" testcasecount="49" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.266464" total="49" passed="49" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1003" name="Raw.Tests.dll" fullname="C:/Dev/vsa-unity/.claude/worktrees/vibrant-saha-57cf30/Library/ScriptAssemblies/Raw.Tests.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.148102" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="35640" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1004" name="Raw" fullname="Raw" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.147670" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1005" name="Tests" fullname="Raw.Tests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.147437" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="RawSampleTests" fullname="Raw.Tests.RawSampleTests" classname="Raw.Tests.RawSampleTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.146566" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1002" name="The_raw_app_answers_a_ping_over_LocalHost" fullname="Raw.Tests.RawSampleTests.The_raw_app_answers_a_ping_over_LocalHost" methodname="The_raw_app_answers_a_ping_over_LocalHost" classname="Raw.Tests.RawSampleTests" runstate="Runnable" seed="2091324700" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.133161" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1062" name="Umpire.Unity.Editor.Tests.dll" fullname="C:/Dev/vsa-unity/.claude/worktrees/vibrant-saha-57cf30/Library/ScriptAssemblies/Umpire.Unity.Editor.Tests.dll" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.111095" total="48" passed="48" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="35640" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1063" name="Umpire" fullname="Umpire" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.110432" total="48" passed="48" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1064" name="Unity" fullname="Umpire.Unity" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.109873" total="48" passed="48" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1065" name="Editor" fullname="Umpire.Unity.Editor" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.109329" total="48" passed="48" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1066" name="Tests" fullname="Umpire.Unity.Editor.Tests" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.108709" total="48" passed="48" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1010" name="AnalyzerTests" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" testcasecount="37" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.067374" total="37" passed="37" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="ParameterizedMethod" id="1024" name="The_analyzer_DLL_has_the_RoslynAnalyzer_label" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_has_the_RoslynAnalyzer_label" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.005717" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1012" name="The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Bcl.AsyncInterfaces.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Bcl.AsyncInterfaces.dll&quot;)" methodname="The_analyzer_DLL_has_the_RoslynAnalyzer_label" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="648824629" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.002412" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1013" name="The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Extensions.DependencyInjection.Abstractions.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Extensions.DependencyInjection.Abstractions.dll&quot;)" methodname="The_analyzer_DLL_has_the_RoslynAnalyzer_label" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="266320308" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000150" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1014" name="The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Extensions.DependencyInjection.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Extensions.DependencyInjection.dll&quot;)" methodname="The_analyzer_DLL_has_the_RoslynAnalyzer_label" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="1240044044" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000103" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1015" name="The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Extensions.Logging.Abstractions.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Extensions.Logging.Abstractions.dll&quot;)" methodname="The_analyzer_DLL_has_the_RoslynAnalyzer_label" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="1755319310" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000086" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1016" name="The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/System.Reflection.MetadataLoadContext.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/System.Reflection.MetadataLoadContext.dll&quot;)" methodname="The_analyzer_DLL_has_the_RoslynAnalyzer_label" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="1143847786" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000081" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1017" name="The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Definition.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Definition.dll&quot;)" methodname="The_analyzer_DLL_has_the_RoslynAnalyzer_label" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="1682928268" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000081" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1018" name="The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Umpire.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Umpire.dll&quot;)" methodname="The_analyzer_DLL_has_the_RoslynAnalyzer_label" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="1746325724" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000081" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1019" name="The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Engine.Analyzer.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Engine.Analyzer.dll&quot;)" methodname="The_analyzer_DLL_has_the_RoslynAnalyzer_label" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="189079600" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000087" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1020" name="The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Engine.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Engine.dll&quot;)" methodname="The_analyzer_DLL_has_the_RoslynAnalyzer_label" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="2002790554" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000080" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1021" name="The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Engine.Versions.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Engine.Versions.dll&quot;)" methodname="The_analyzer_DLL_has_the_RoslynAnalyzer_label" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="1838960351" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000081" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1022" name="The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Vsa.Definition.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Vsa.Definition.dll&quot;)" methodname="The_analyzer_DLL_has_the_RoslynAnalyzer_label" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="1310016965" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000090" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1023" name="The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Vsa.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_has_the_RoslynAnalyzer_label(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Vsa.dll&quot;)" methodname="The_analyzer_DLL_has_the_RoslynAnalyzer_label" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="918152112" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000080" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-suite type="ParameterizedMethod" id="1037" name="The_analyzer_DLL_is_not_in_a_player_or_the_editor" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_is_not_in_a_player_or_the_editor" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.009549" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1025" name="The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Bcl.AsyncInterfaces.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Bcl.AsyncInterfaces.dll&quot;)" methodname="The_analyzer_DLL_is_not_in_a_player_or_the_editor" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="22525733" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.001103" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1026" name="The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Extensions.DependencyInjection.Abstractions.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Extensions.DependencyInjection.Abstractions.dll&quot;)" methodname="The_analyzer_DLL_is_not_in_a_player_or_the_editor" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="2069989786" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000282" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1027" name="The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Extensions.DependencyInjection.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Extensions.DependencyInjection.dll&quot;)" methodname="The_analyzer_DLL_is_not_in_a_player_or_the_editor" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="1784856505" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000266" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1028" name="The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Extensions.Logging.Abstractions.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Extensions.Logging.Abstractions.dll&quot;)" methodname="The_analyzer_DLL_is_not_in_a_player_or_the_editor" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="1411713476" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000263" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1029" name="The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/System.Reflection.MetadataLoadContext.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/System.Reflection.MetadataLoadContext.dll&quot;)" methodname="The_analyzer_DLL_is_not_in_a_player_or_the_editor" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="194284886" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000279" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1030" name="The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Definition.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Definition.dll&quot;)" methodname="The_analyzer_DLL_is_not_in_a_player_or_the_editor" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="1813469960" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000261" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1031" name="The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Umpire.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Umpire.dll&quot;)" methodname="The_analyzer_DLL_is_not_in_a_player_or_the_editor" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="1923600964" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000256" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1032" name="The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Engine.Analyzer.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Engine.Analyzer.dll&quot;)" methodname="The_analyzer_DLL_is_not_in_a_player_or_the_editor" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="213036338" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000282" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1033" name="The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Engine.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Engine.dll&quot;)" methodname="The_analyzer_DLL_is_not_in_a_player_or_the_editor" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="846868761" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000248" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1034" name="The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Engine.Versions.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Engine.Versions.dll&quot;)" methodname="The_analyzer_DLL_is_not_in_a_player_or_the_editor" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="155366891" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000650" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1035" name="The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Vsa.Definition.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Vsa.Definition.dll&quot;)" methodname="The_analyzer_DLL_is_not_in_a_player_or_the_editor" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="2119338656" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000353" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1036" name="The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Vsa.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_DLL_is_not_in_a_player_or_the_editor(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Vsa.dll&quot;)" methodname="The_analyzer_DLL_is_not_in_a_player_or_the_editor" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="843179200" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000334" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-case id="1011" name="The_analyzer_folder_has_the_engine_analyzer" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzer_folder_has_the_engine_analyzer" methodname="The_analyzer_folder_has_the_engine_analyzer" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="1560327365" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.000439" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-suite type="ParameterizedMethod" id="1050" name="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.049215" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1038" name="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Bcl.AsyncInterfaces.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Bcl.AsyncInterfaces.dll&quot;)" methodname="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="1969728036" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.006876" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1039" name="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Extensions.DependencyInjection.Abstractions.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Extensions.DependencyInjection.Abstractions.dll&quot;)" methodname="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="1599278696" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.003336" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1040" name="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Extensions.DependencyInjection.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Extensions.DependencyInjection.dll&quot;)" methodname="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="289041691" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.003087" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1041" name="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Extensions.Logging.Abstractions.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Microsoft.Extensions.Logging.Abstractions.dll&quot;)" methodname="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="117613413" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.003153" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1042" name="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/System.Reflection.MetadataLoadContext.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/System.Reflection.MetadataLoadContext.dll&quot;)" methodname="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="1206749619" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.004098" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1043" name="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Definition.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Definition.dll&quot;)" methodname="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="158487072" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.005014" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1044" name="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Umpire.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Umpire.dll&quot;)" methodname="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="545360538" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.003922" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1045" name="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Engine.Analyzer.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Engine.Analyzer.dll&quot;)" methodname="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="254789980" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.003229" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1046" name="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Engine.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Engine.dll&quot;)" methodname="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="385940903" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.003410" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1047" name="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Engine.Versions.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Engine.Versions.dll&quot;)" methodname="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="399651877" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.003318" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1048" name="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Vsa.Definition.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Vsa.Definition.dll&quot;)" methodname="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="1750136123" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.003237" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1049" name="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Vsa.dll&quot;)" fullname="Umpire.Unity.Editor.Tests.AnalyzerTests.The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference(&quot;Packages/com.umpire.unity/Analyzers/Umpire.Vsa.dll&quot;)" methodname="The_analyzers_run_on_an_app_assembly_with_no_Umpire_Unity_reference" classname="Umpire.Unity.Editor.Tests.AnalyzerTests" runstate="Runnable" seed="1926157946" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.003296" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+              <test-suite type="TestFixture" id="1006" name="AppBuilderTests" fullname="Umpire.Unity.Editor.Tests.AppBuilderTests" classname="Umpire.Unity.Editor.Tests.AppBuilderTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.002563" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1007" name="An_app_over_LocalHost_starts_and_stops_in_Edit_Mode" fullname="Umpire.Unity.Editor.Tests.AppBuilderTests.An_app_over_LocalHost_starts_and_stops_in_Edit_Mode" methodname="An_app_over_LocalHost_starts_and_stops_in_Edit_Mode" classname="Umpire.Unity.Editor.Tests.AppBuilderTests" runstate="Runnable" seed="1438607455" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.001633" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1051" name="EngineCallTests" fullname="Umpire.Unity.Editor.Tests.EngineCallTests" classname="Umpire.Unity.Editor.Tests.EngineCallTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.035215" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1053" name="A_config_file_at_the_project_root_is_a_block" fullname="Umpire.Unity.Editor.Tests.EngineCallTests.A_config_file_at_the_project_root_is_a_block" methodname="A_config_file_at_the_project_root_is_a_block" classname="Umpire.Unity.Editor.Tests.EngineCallTests" runstate="Runnable" seed="196260623" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.008158" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1054" name="A_folder_hidden_from_Unity_holds_no_block" fullname="Umpire.Unity.Editor.Tests.EngineCallTests.A_folder_hidden_from_Unity_holds_no_block" methodname="A_folder_hidden_from_Unity_holds_no_block" classname="Umpire.Unity.Editor.Tests.EngineCallTests" runstate="Runnable" seed="210308992" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.003570" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1052" name="Each_folder_with_a_config_file_is_one_block" fullname="Umpire.Unity.Editor.Tests.EngineCallTests.Each_folder_with_a_config_file_is_one_block" methodname="Each_folder_with_a_config_file_is_one_block" classname="Umpire.Unity.Editor.Tests.EngineCallTests" runstate="Runnable" seed="1586487625" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.004999" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1057" name="The_arguments_name_the_block_the_bin_and_the_references" fullname="Umpire.Unity.Editor.Tests.EngineCallTests.The_arguments_name_the_block_the_bin_and_the_references" methodname="The_arguments_name_the_block_the_bin_and_the_references" classname="Umpire.Unity.Editor.Tests.EngineCallTests" runstate="Runnable" seed="930822810" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.001305" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-suite type="ParameterizedMethod" id="1061" name="The_severity_of_an_output_line_comes_from_its_text" fullname="Umpire.Unity.Editor.Tests.EngineCallTests.The_severity_of_an_output_line_comes_from_its_text" classname="Umpire.Unity.Editor.Tests.EngineCallTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.004502" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1058" name="The_severity_of_an_output_line_comes_from_its_text(&quot;Dice.cs(3,5): error UMP020101: Views cannot use Factories.&quot;,Error)" fullname="Umpire.Unity.Editor.Tests.EngineCallTests.The_severity_of_an_output_line_comes_from_its_text(&quot;Dice.cs(3,5): error UMP020101: Views cannot use Factories.&quot;,Error)" methodname="The_severity_of_an_output_line_comes_from_its_text" classname="Umpire.Unity.Editor.Tests.EngineCallTests" runstate="Runnable" seed="2038015454" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.001340" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1059" name="The_severity_of_an_output_line_comes_from_its_text(&quot;umpire-engine: warning UMP030503: The app has more than one app class.&quot;,Warning)" fullname="Umpire.Unity.Editor.Tests.EngineCallTests.The_severity_of_an_output_line_comes_from_its_text(&quot;umpire-engine: warning UMP030503: The app has more than one app class.&quot;,Warning)" methodname="The_severity_of_an_output_line_comes_from_its_text" classname="Umpire.Unity.Editor.Tests.EngineCallTests" runstate="Runnable" seed="274768437" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.001149" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1060" name="The_severity_of_an_output_line_comes_from_its_text(&quot;umpire-engine: 0 errors, 0 warnings, 812 ms.&quot;,Log)" fullname="Umpire.Unity.Editor.Tests.EngineCallTests.The_severity_of_an_output_line_comes_from_its_text(&quot;umpire-engine: 0 errors, 0 warnings, 812 ms.&quot;,Log)" methodname="The_severity_of_an_output_line_comes_from_its_text" classname="Umpire.Unity.Editor.Tests.EngineCallTests" runstate="Runnable" seed="1471917140" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.001111" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-case id="1055" name="The_state_folder_starts_at_the_folder_of_the_config_file" fullname="Umpire.Unity.Editor.Tests.EngineCallTests.The_state_folder_starts_at_the_folder_of_the_config_file" methodname="The_state_folder_starts_at_the_folder_of_the_config_file" classname="Umpire.Unity.Editor.Tests.EngineCallTests" runstate="Runnable" seed="411082534" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.003726" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1056" name="With_no_state_path_the_state_folder_is_State" fullname="Umpire.Unity.Editor.Tests.EngineCallTests.With_no_state_path_the_state_folder_is_State" methodname="With_no_state_path_the_state_folder_is_State" classname="Umpire.Unity.Editor.Tests.EngineCallTests" runstate="Runnable" seed="1275183085" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.003695" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1008" name="ShellEditModeTests" fullname="Umpire.Unity.Editor.Tests.ShellEditModeTests" classname="Umpire.Unity.Editor.Tests.ShellEditModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.002286" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1009" name="A_shell_added_in_Edit_Mode_logs_no_error" fullname="Umpire.Unity.Editor.Tests.ShellEditModeTests.A_shell_added_in_Edit_Mode_logs_no_error" methodname="A_shell_added_in_Edit_Mode_logs_no_error" classname="Umpire.Unity.Editor.Tests.ShellEditModeTests" runstate="Runnable" seed="769303169" result="Passed" start-time="2026-12-03 16:58:33Z" end-time="2026-12-03 16:58:33Z" duration="0.001543" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/mtgco/AppData/LocalLow/DefaultCompany/vsa-unity\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="48" result="Passed" total="48" passed="48" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 16:58:47Z" end-time="2026-12-03 16:58:48Z" duration="0.8772181">
+  <test-suite type="TestSuite" id="1073" name="vsa-unity" fullname="vsa-unity" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-12-03 16:58:47Z" end-time="2026-12-03 16:58:48Z" duration="0.877218" total="48" passed="48" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1003" name="Basic.Tests.dll" fullname="C:/Dev/vsa-unity/.claude/worktrees/vibrant-saha-57cf30/Library/ScriptAssemblies/Basic.Tests.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.178914" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="36160" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1004" name="Basic" fullname="Basic" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.178288" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1005" name="Tests" fullname="Basic.Tests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.177921" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="BasicSampleTests" fullname="Basic.Tests.BasicSampleTests" classname="Basic.Tests.BasicSampleTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.177017" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1002" name="The_basic_shell_gets_the_reply_of_its_ping" fullname="Basic.Tests.BasicSampleTests.The_basic_shell_gets_the_reply_of_its_ping" methodname="The_basic_shell_gets_the_reply_of_its_ping" classname="Basic.Tests.BasicSampleTests" runstate="Runnable" seed="1594766409" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.165355" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+Basic: pong basic
+Basic: the app stopped
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1008" name="DiceGame.PlayTests.dll" fullname="C:/Dev/vsa-unity/.claude/worktrees/vibrant-saha-57cf30/Library/ScriptAssemblies/DiceGame.PlayTests.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.155505" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="36160" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1009" name="DiceGame" fullname="DiceGame" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.155018" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1010" name="PlayTests" fullname="DiceGame.PlayTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.154740" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1006" name="DiceGameTests" fullname="DiceGame.PlayTests.DiceGameTests" classname="DiceGame.PlayTests.DiceGameTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.154442" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1007" name="Two_rolls_show_two_bound_roll_entries" fullname="DiceGame.PlayTests.DiceGameTests.Two_rolls_show_two_bound_roll_entries" methodname="Two_rolls_show_two_bound_roll_entries" classname="DiceGame.PlayTests.DiceGameTests" runstate="Runnable" seed="1147830341" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.153390" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1025" name="Umpire.Unity.Factories.Tests.dll" fullname="C:/Dev/vsa-unity/.claude/worktrees/vibrant-saha-57cf30/Library/ScriptAssemblies/Umpire.Unity.Factories.Tests.dll" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.027911" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="36160" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1026" name="Umpire" fullname="Umpire" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.027124" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1027" name="Unity" fullname="Umpire.Unity" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.026806" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1028" name="Factories" fullname="Umpire.Unity.Factories" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.026490" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1029" name="Tests" fullname="Umpire.Unity.Factories.Tests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.026150" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1011" name="PrefabFactoryTests" fullname="Umpire.Unity.Factories.Tests.PrefabFactoryTests" classname="Umpire.Unity.Factories.Tests.PrefabFactoryTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.025658" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1012" name="A_copy_has_its_target_before_Start" fullname="Umpire.Unity.Factories.Tests.PrefabFactoryTests.A_copy_has_its_target_before_Start" methodname="A_copy_has_its_target_before_Start" classname="Umpire.Unity.Factories.Tests.PrefabFactoryTests" runstate="Runnable" seed="42440446" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.005933" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1023" name="A_disposable_target_that_AddPrefabFactory_registers_stops_the_start" fullname="Umpire.Unity.Factories.Tests.PrefabFactoryTests.A_disposable_target_that_AddPrefabFactory_registers_stops_the_start" methodname="A_disposable_target_that_AddPrefabFactory_registers_stops_the_start" classname="Umpire.Unity.Factories.Tests.PrefabFactoryTests" runstate="Runnable" seed="1073227698" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.003084" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1022" name="A_factory_with_an_argument_and_no_target_factory_gives_a_clear_error" fullname="Umpire.Unity.Factories.Tests.PrefabFactoryTests.A_factory_with_an_argument_and_no_target_factory_gives_a_clear_error" methodname="A_factory_with_an_argument_and_no_target_factory_gives_a_clear_error" classname="Umpire.Unity.Factories.Tests.PrefabFactoryTests" runstate="Runnable" seed="1703220494" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.002163" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1021" name="A_factory_with_an_argument_binds_the_copy_with_the_argument" fullname="Umpire.Unity.Factories.Tests.PrefabFactoryTests.A_factory_with_an_argument_binds_the_copy_with_the_argument" methodname="A_factory_with_an_argument_binds_the_copy_with_the_argument" classname="Umpire.Unity.Factories.Tests.PrefabFactoryTests" runstate="Runnable" seed="719212033" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.001545" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1020" name="A_hundred_copies_bind_and_release" fullname="Umpire.Unity.Factories.Tests.PrefabFactoryTests.A_hundred_copies_bind_and_release" methodname="A_hundred_copies_bind_and_release" classname="Umpire.Unity.Factories.Tests.PrefabFactoryTests" runstate="Runnable" seed="952957906" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.003186" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1017" name="A_prefab_with_no_bindable_behaviour_gives_a_copy" fullname="Umpire.Unity.Factories.Tests.PrefabFactoryTests.A_prefab_with_no_bindable_behaviour_gives_a_copy" methodname="A_prefab_with_no_bindable_behaviour_gives_a_copy" classname="Umpire.Unity.Factories.Tests.PrefabFactoryTests" runstate="Runnable" seed="1357860978" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.000928" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1015" name="A_target_with_a_factory_comes_from_that_factory" fullname="Umpire.Unity.Factories.Tests.PrefabFactoryTests.A_target_with_a_factory_comes_from_that_factory" methodname="A_target_with_a_factory_comes_from_that_factory" classname="Umpire.Unity.Factories.Tests.PrefabFactoryTests" runstate="Runnable" seed="1237801647" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.001153" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1014" name="AddPrefabFactory_keeps_a_scoped_target" fullname="Umpire.Unity.Factories.Tests.PrefabFactoryTests.AddPrefabFactory_keeps_a_scoped_target" methodname="AddPrefabFactory_keeps_a_scoped_target" classname="Umpire.Unity.Factories.Tests.PrefabFactoryTests" runstate="Runnable" seed="1600137004" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.001057" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1013" name="AddPrefabFactory_registers_the_target_as_transient" fullname="Umpire.Unity.Factories.Tests.PrefabFactoryTests.AddPrefabFactory_registers_the_target_as_transient" methodname="AddPrefabFactory_registers_the_target_as_transient" classname="Umpire.Unity.Factories.Tests.PrefabFactoryTests" runstate="Runnable" seed="631807906" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.000474" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1024" name="Bind_of_another_target_releases_the_last_one" fullname="Umpire.Unity.Factories.Tests.PrefabFactoryTests.Bind_of_another_target_releases_the_last_one" methodname="Bind_of_another_target_releases_the_last_one" classname="Umpire.Unity.Factories.Tests.PrefabFactoryTests" runstate="Runnable" seed="683876524" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.000277" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1016" name="Child_and_inactive_behaviours_of_the_copy_bind" fullname="Umpire.Unity.Factories.Tests.PrefabFactoryTests.Child_and_inactive_behaviours_of_the_copy_bind" methodname="Child_and_inactive_behaviours_of_the_copy_bind" classname="Umpire.Unity.Factories.Tests.PrefabFactoryTests" runstate="Runnable" seed="2073471728" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.000766" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1019" name="Destroy_releases_the_target" fullname="Umpire.Unity.Factories.Tests.PrefabFactoryTests.Destroy_releases_the_target" methodname="Destroy_releases_the_target" classname="Umpire.Unity.Factories.Tests.PrefabFactoryTests" runstate="Runnable" seed="950511267" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.001513" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1018" name="The_copy_goes_under_the_parent" fullname="Umpire.Unity.Factories.Tests.PrefabFactoryTests.The_copy_goes_under_the_parent" methodname="The_copy_goes_under_the_parent" classname="Umpire.Unity.Factories.Tests.PrefabFactoryTests" runstate="Runnable" seed="79508503" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.000437" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1067" name="Umpire.Unity.Tests.dll" fullname="C:/Dev/vsa-unity/.claude/worktrees/vibrant-saha-57cf30/Library/ScriptAssemblies/Umpire.Unity.Tests.dll" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.506857" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="36160" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1068" name="Umpire" fullname="Umpire" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.505873" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1069" name="Unity" fullname="Umpire.Unity" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.505423" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1070" name="Tests" fullname="Umpire.Unity.Tests" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.504756" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1030" name="LogTests" fullname="Umpire.Unity.Tests.LogTests" classname="Umpire.Unity.Tests.LogTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.015639" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1031" name="An_Umpire_log_line_goes_to_the_Unity_console" fullname="Umpire.Unity.Tests.LogTests.An_Umpire_log_line_goes_to_the_Unity_console" methodname="An_Umpire_log_line_goes_to_the_Unity_console" classname="Umpire.Unity.Tests.LogTests" runstate="Runnable" seed="582063307" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.014934" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1032" name="SceneBindingTests" fullname="Umpire.Unity.Tests.SceneBindingTests" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.289745" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1050" name="A_destroyed_view_does_not_render" fullname="Umpire.Unity.Tests.SceneBindingTests.A_destroyed_view_does_not_render" methodname="A_destroyed_view_does_not_render" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" seed="915098071" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.024475" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1038" name="A_module_registration_of_a_controller_wins_over_the_scan" fullname="Umpire.Unity.Tests.SceneBindingTests.A_module_registration_of_a_controller_wins_over_the_scan" methodname="A_module_registration_of_a_controller_wins_over_the_scan" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" seed="884791617" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.013956" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1045" name="A_new_start_gives_the_view_a_new_presenter" fullname="Umpire.Unity.Tests.SceneBindingTests.A_new_start_gives_the_view_a_new_presenter" methodname="A_new_start_gives_the_view_a_new_presenter" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" seed="2069108135" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.032299" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1033" name="A_view_in_a_loaded_scene_gets_its_presenter_at_the_app_start" fullname="Umpire.Unity.Tests.SceneBindingTests.A_view_in_a_loaded_scene_gets_its_presenter_at_the_app_start" methodname="A_view_in_a_loaded_scene_gets_its_presenter_at_the_app_start" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" seed="1243099565" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.013499" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1034" name="A_view_of_a_controller_gets_its_controller_from_the_app_scope" fullname="Umpire.Unity.Tests.SceneBindingTests.A_view_of_a_controller_gets_its_controller_from_the_app_scope" methodname="A_view_of_a_controller_gets_its_controller_from_the_app_scope" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" seed="700325840" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.013159" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1036" name="A_view_of_a_controller_that_has_a_target_keeps_it" fullname="Umpire.Unity.Tests.SceneBindingTests.A_view_of_a_controller_that_has_a_target_keeps_it" methodname="A_view_of_a_controller_that_has_a_target_keeps_it" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" seed="1028176508" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.010343" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1037" name="A_view_of_a_controller_with_no_registration_gets_one_controller_for_the_app" fullname="Umpire.Unity.Tests.SceneBindingTests.A_view_of_a_controller_with_no_registration_gets_one_controller_for_the_app" methodname="A_view_of_a_controller_with_no_registration_gets_one_controller_for_the_app" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" seed="1063389377" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.013725" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1046" name="A_view_of_a_factory_keeps_its_presenter_at_the_stop_and_the_start" fullname="Umpire.Unity.Tests.SceneBindingTests.A_view_of_a_factory_keeps_its_presenter_at_the_stop_and_the_start" methodname="A_view_of_a_factory_keeps_its_presenter_at_the_stop_and_the_start" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" seed="1964428528" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.024553" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1040" name="An_inactive_view_gets_its_presenter" fullname="Umpire.Unity.Tests.SceneBindingTests.An_inactive_view_gets_its_presenter" methodname="An_inactive_view_gets_its_presenter" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" seed="44910494" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.013258" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1047" name="Bind_gives_the_presenter_of_a_factory" fullname="Umpire.Unity.Tests.SceneBindingTests.Bind_gives_the_presenter_of_a_factory" methodname="Bind_gives_the_presenter_of_a_factory" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" seed="1659268621" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.015675" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1049" name="Bind_of_another_presenter_stops_the_last_one" fullname="Umpire.Unity.Tests.SceneBindingTests.Bind_of_another_presenter_stops_the_last_one" methodname="Bind_of_another_presenter_stops_the_last_one" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" seed="2062211570" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.015014" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1048" name="Bind_of_the_same_presenter_changes_nothing" fullname="Umpire.Unity.Tests.SceneBindingTests.Bind_of_the_same_presenter_changes_nothing" methodname="Bind_of_the_same_presenter_changes_nothing" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" seed="593253369" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.014078" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1044" name="The_app_stop_disposes_the_presenter_and_releases_the_view" fullname="Umpire.Unity.Tests.SceneBindingTests.The_app_stop_disposes_the_presenter_and_releases_the_view" methodname="The_app_stop_disposes_the_presenter_and_releases_the_view" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" seed="1436612427" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.013063" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1035" name="The_app_stop_releases_a_view_of_a_controller" fullname="Umpire.Unity.Tests.SceneBindingTests.The_app_stop_releases_a_view_of_a_controller" methodname="The_app_stop_releases_a_view_of_a_controller" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" seed="1765756440" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.012232" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1043" name="The_presenter_gets_an_event_after_the_destroy_of_the_view" fullname="Umpire.Unity.Tests.SceneBindingTests.The_presenter_gets_an_event_after_the_destroy_of_the_view" methodname="The_presenter_gets_an_event_after_the_destroy_of_the_view" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" seed="415692388" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.014987" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1042" name="The_view_renders_the_event_of_a_request_through_the_host" fullname="Umpire.Unity.Tests.SceneBindingTests.The_view_renders_the_event_of_a_request_through_the_host" methodname="The_view_renders_the_event_of_a_request_through_the_host" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" seed="504801374" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.015080" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1041" name="The_view_renders_the_event_of_its_module" fullname="Umpire.Unity.Tests.SceneBindingTests.The_view_renders_the_event_of_its_module" methodname="The_view_renders_the_event_of_its_module" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" seed="1851799783" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.011903" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1039" name="Two_views_share_one_presenter" fullname="Umpire.Unity.Tests.SceneBindingTests.Two_views_share_one_presenter" methodname="Two_views_share_one_presenter" classname="Umpire.Unity.Tests.SceneBindingTests" runstate="Runnable" seed="464927029" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.012665" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1051" name="SettingsTests" fullname="Umpire.Unity.Tests.SettingsTests" classname="Umpire.Unity.Tests.SettingsTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.064476" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1055" name="A_change_of_the_assets_applies_at_the_next_start" fullname="Umpire.Unity.Tests.SettingsTests.A_change_of_the_assets_applies_at_the_next_start" methodname="A_change_of_the_assets_applies_at_the_next_start" classname="Umpire.Unity.Tests.SettingsTests" runstate="Runnable" seed="1889365900" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.025065" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1052" name="A_settings_asset_on_the_shell_gives_the_module_settings" fullname="Umpire.Unity.Tests.SettingsTests.A_settings_asset_on_the_shell_gives_the_module_settings" methodname="A_settings_asset_on_the_shell_gives_the_module_settings" classname="Umpire.Unity.Tests.SettingsTests" runstate="Runnable" seed="1671923058" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.013185" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1053" name="The_first_asset_for_a_module_wins" fullname="Umpire.Unity.Tests.SettingsTests.The_first_asset_for_a_module_wins" methodname="The_first_asset_for_a_module_wins" classname="Umpire.Unity.Tests.SettingsTests" runstate="Runnable" seed="2023023319" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.012550" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1054" name="Without_an_asset_a_UnitySettings_class_gives_the_module_settings" fullname="Umpire.Unity.Tests.SettingsTests.Without_an_asset_a_UnitySettings_class_gives_the_module_settings" methodname="Without_an_asset_a_UnitySettings_class_gives_the_module_settings" classname="Umpire.Unity.Tests.SettingsTests" runstate="Runnable" seed="1234500073" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.011815" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1056" name="ShellTests" fullname="Umpire.Unity.Tests.ShellTests" classname="Umpire.Unity.Tests.ShellTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.133729" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1060" name="A_request_through_the_host_runs_in_the_app" fullname="Umpire.Unity.Tests.ShellTests.A_request_through_the_host_runs_in_the_app" methodname="A_request_through_the_host_runs_in_the_app" classname="Umpire.Unity.Tests.ShellTests" runstate="Runnable" seed="816193238" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.012332" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1065" name="A_second_shell_does_nothing" fullname="Umpire.Unity.Tests.ShellTests.A_second_shell_does_nothing" methodname="A_second_shell_does_nothing" classname="Umpire.Unity.Tests.ShellTests" runstate="Runnable" seed="1012950355" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.017342" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1057" name="Auto_start_starts_the_app_in_Start" fullname="Umpire.Unity.Tests.ShellTests.Auto_start_starts_the_app_in_Start" methodname="Auto_start_starts_the_app_in_Start" classname="Umpire.Unity.Tests.ShellTests" runstate="Runnable" seed="270609020" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.015114" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1059" name="Shell_Services_gives_the_services_of_the_app" fullname="Umpire.Unity.Tests.ShellTests.Shell_Services_gives_the_services_of_the_app" methodname="Shell_Services_gives_the_services_of_the_app" classname="Umpire.Unity.Tests.ShellTests" runstate="Runnable" seed="586501360" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.013405" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1062" name="StartApp_after_StopApp_gives_a_new_app" fullname="Umpire.Unity.Tests.ShellTests.StartApp_after_StopApp_gives_a_new_app" methodname="StartApp_after_StopApp_gives_a_new_app" classname="Umpire.Unity.Tests.ShellTests" runstate="Runnable" seed="1102816154" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.022725" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1063" name="StartApp_on_a_running_app_does_nothing" fullname="Umpire.Unity.Tests.ShellTests.StartApp_on_a_running_app_does_nothing" methodname="StartApp_on_a_running_app_does_nothing" classname="Umpire.Unity.Tests.ShellTests" runstate="Runnable" seed="583057902" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.011816" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1061" name="StopApp_stops_the_app" fullname="Umpire.Unity.Tests.ShellTests.StopApp_stops_the_app" methodname="StopApp_stops_the_app" classname="Umpire.Unity.Tests.ShellTests" runstate="Runnable" seed="464958412" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.011416" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1064" name="The_destroy_of_the_shell_stops_the_app" fullname="Umpire.Unity.Tests.ShellTests.The_destroy_of_the_shell_stops_the_app" methodname="The_destroy_of_the_shell_stops_the_app" classname="Umpire.Unity.Tests.ShellTests" runstate="Runnable" seed="1267798828" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.011848" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+]]></output>
+              </test-case>
+              <test-case id="1066" name="The_shell_has_the_lifetime_of_the_Unity_app" fullname="Umpire.Unity.Tests.ShellTests.The_shell_has_the_lifetime_of_the_Unity_app" methodname="The_shell_has_the_lifetime_of_the_Unity_app" classname="Umpire.Unity.Tests.ShellTests" runstate="Runnable" seed="581535327" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.000446" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1058" name="Without_auto_start_the_app_waits_for_StartApp" fullname="Umpire.Unity.Tests.ShellTests.Without_auto_start_the_app_waits_for_StartApp" methodname="Without_auto_start_the_app_waits_for_StartApp" classname="Umpire.Unity.Tests.ShellTests" runstate="Runnable" seed="519125958" result="Passed" start-time="2026-12-03 16:58:48Z" end-time="2026-12-03 16:58:48Z" duration="0.013906" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Umpire.Messages] Umpire.Unity.Tests.Probe.UnhandledRequest has no handler in the pipeline of IRequest`1, so each publish of it gives the error message.no_handler. Add one handler for it.
+Saving results to: C:/Users/mtgco/AppData/LocalLow/DefaultCompany/vsa-unity\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

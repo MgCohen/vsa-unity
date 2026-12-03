@@ -1,0 +1,96 @@
+{
+  "ignored": [
+    {
+      "rule": ".ds-button",
+      "prop": "position",
+      "value": "relative",
+      "reason": "parts use insets"
+    },
+    {
+      "rule": ".ds-button",
+      "prop": "display",
+      "value": "inline-block",
+      "reason": "layout mode; align-x and align-y carry it"
+    },
+    {
+      "rule": ".ds-button",
+      "prop": "box-sizing",
+      "value": "border-box",
+      "reason": "border-box is the only model in the JSON"
+    },
+    {
+      "rule": ".ds-button",
+      "prop": "padding",
+      "value": "0",
+      "reason": "reset of the native button"
+    },
+    {
+      "rule": ".ds-button",
+      "prop": "border",
+      "value": "0",
+      "reason": "reset of the native button"
+    },
+    {
+      "rule": ".ds-button",
+      "prop": "cursor",
+      "value": "pointer",
+      "reason": "pointer cursor has no touch meaning"
+    },
+    {
+      "rule": ".ds-button",
+      "prop": "outline",
+      "value": "none",
+      "reason": "reset; focus uses inset-shadow"
+    },
+    {
+      "rule": ".ds-button",
+      "prop": "-webkit-tap-highlight-color",
+      "value": "transparent",
+      "reason": "browser only"
+    },
+    {
+      "rule": ".ds-button::before",
+      "prop": "content",
+      "value": "\"\"",
+      "reason": "marks a pseudo part; anatomy has it"
+    },
+    {
+      "rule": ".ds-button::before",
+      "prop": "position",
+      "value": "absolute",
+      "reason": "parts use insets"
+    },
+    {
+      "rule": ".ds-button__face",
+      "prop": "position",
+      "value": "absolute",
+      "reason": "parts use insets"
+    },
+    {
+      "rule": ".ds-button__face",
+      "prop": "display",
+      "value": "flex",
+      "reason": "layout mode; align-x and align-y carry it"
+    },
+    {
+      "rule": ".ds-button:disabled",
+      "prop": "cursor",
+      "value": "default",
+      "reason": "pointer cursor has no touch meaning"
+    }
+  ],
+  "unknown": [],
+  "skippedRules": [
+    {
+      "file": "tokens.css",
+      "rule": "@font-face",
+      "reason": "font file; Unity has its own font asset"
+    },
+    {
+      "file": "button.css",
+      "rule": ".ds-button.no-label .ds-button__label",
+      "reason": "modifier class .no-label is not a part or a state"
+    }
+  ],
+  "unmappedVars": []
+}

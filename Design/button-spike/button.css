@@ -62,6 +62,12 @@
 .ds-button.is-pressed .ds-button__face {
   top: calc(var(--button-depth) - var(--button-depth-pressed));
   box-shadow: none;
+  animation: press var(--button-press-duration) ease-out;
+}
+
+/* press: the face moves from its rest place to the pressed place */
+@keyframes press {
+  from { top: 0; }
 }
 
 /* focus: a ring inside the face */

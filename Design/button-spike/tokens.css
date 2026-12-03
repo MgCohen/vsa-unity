@@ -34,6 +34,7 @@
   --prim-size-16: 64px;
   --prim-font-ui: "Inter", sans-serif;
   --prim-font-weight-strong: 600;
+  --prim-duration-2: 80ms;
 
   /* ---------- Layer 2: semantic (meaning) ---------- */
   --sem-action-top: var(--prim-gold-300);
@@ -56,6 +57,7 @@
   --sem-radius-control: var(--prim-radius-lg);
   --sem-screen-margin: var(--prim-size-16);
   --sem-font-ui: var(--prim-font-ui);
+  --sem-motion-fast: var(--prim-duration-2);
 
   /* ---------- Layer 3: component (button) ---------- */
   --button-width: 320px;
@@ -83,4 +85,5 @@
   --button-font-weight: var(--prim-font-weight-strong);
   --button-font-size: 40px;
   --button-letter-spacing: 2px;
+  --button-press-duration: var(--sem-motion-fast);
 }

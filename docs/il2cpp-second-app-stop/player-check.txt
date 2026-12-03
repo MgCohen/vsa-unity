@@ -1,0 +1,24 @@
+# player-check.ps1 (IL2CPP, stock Editor 6000.6.6f1), 2026-12-03T16:32:51Z
+CHECK build Succeeded backend=IL2CPP stripping=Minimal errors=0
+CHECK backend=player
+CHECK shell=Basic.BasicShell
+CHECK running=yes
+CHECK argument=42
+CHECK argument-order=process
+CHECK unity-argument=null
+CHECK modules=CheckProbe,Counter,Dice,Sample,Views
+CHECK typeArguments=Deck,Hand
+CHECK setting-asset=asset 5
+CHECK setting-config=config 7
+CHECK request=pong far
+CHECK struct-argument=moved card 7 to Hand; moved card 3 to Deck
+CHECK extra-app-1=pong extra 1; stopped
+CHECK extra-app-2=pong extra 2; stop threw SynchronizationLockException: Object is not locked. FAIL expected=pong extra 2; stopped
+CHECK factory-bind=42
+CHECK prefab-bind=42
+CHECK done failures=1
+CHECK stopped=yes
+C:\Dev\vsa-unity.wt\il2cpp-second-app-stop\player-check.ps1 : The player check failed (player exit code 1). See 
+C:\Dev\vsa-unity.wt\il2cpp-second-app-stop\PlayerCheck\player.log.
+ 
+seconds=92

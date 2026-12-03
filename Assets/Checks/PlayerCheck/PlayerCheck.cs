@@ -54,6 +54,8 @@ namespace Checks {
             CheckSettings(types);
             yield return SendFromAnotherThread();
             yield return SendStructArguments();
+            yield return CheckExtraApp(1);
+            yield return CheckExtraApp(2);
             foreach (var (name, value, expected) in FactoryCheck.Run()) {
                 Line(name, value, expected);
             }
@@ -116,6 +118,29 @@ namespace Checks {
             yield return WaitAtMostTenSeconds(() => hand.IsCompleted && deck.IsCompleted);
             scope.Dispose();
             Line("struct-argument", TextOf(hand, text => text) + "; " + TextOf(deck, text => text), expected);
+        }
+
+        // Starts a second app (the Raw sample, plain C# 9) beside the shell app, sends one request, and stops it.
+        // Two runs check whether the stop of a second extra app works in an IL2CPP player (see the csharp-unions branch).
+        IEnumerator CheckExtraApp(int run) {
+            var sample = new Raw.RawSample();
+            Task<Result<PongResponse>> ping = null;
+            try {
+                sample.Start();
+                ping = sample.Ping("extra " + run);
+            } catch (Exception e) {
+                Line("extra-app-" + run, e.GetType().Name + ": " + e.Message, "pong extra " + run + "; stopped");
+                yield break;
+            }
+            yield return WaitAtMostTenSeconds(() => ping.IsCompleted);
+            string stopped;
+            try {
+                sample.Stop();
+                stopped = "stopped";
+            } catch (Exception e) {
+                stopped = "stop threw " + e.GetType().Name + ": " + e.Message;
+            }
+            Line("extra-app-" + run, TextOf(ping, pong => pong.Text) + "; " + stopped, "pong extra " + run + "; stopped");
         }
 
         void Line(string name, string value, string expected = null) {

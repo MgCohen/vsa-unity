@@ -1,0 +1,31 @@
+# player-check.ps1 (IL2CPP, stock Editor 6000.6.6f1), result file written 2026-12-03T16:52:26Z
+CHECK build Succeeded backend=IL2CPP stripping=Minimal errors=0
+CHECK backend=player
+CHECK shell=Basic.BasicShell
+CHECK running=yes
+CHECK argument=42
+CHECK argument-order=process
+CHECK unity-argument=null
+CHECK modules=CheckProbe,Counter,Dice,Sample,Views
+CHECK typeArguments=Deck,Hand
+CHECK setting-asset=asset 5
+CHECK setting-config=config 7
+CHECK request=pong far
+CHECK struct-argument=moved card 7 to Hand; moved card 3 to Deck
+CHECK di-engine-default=DynamicServiceProviderEngine
+CHECK di-engine-shell=RuntimeServiceProviderEngine
+CHECK expression-compile=interpreted
+CHECK boxed-false-start=False
+CHECK extra-app-1=pong extra 1; stopped
+CHECK boxed-false-after-extra-1=False
+CHECK extra-app-2=pong extra 2; stop threw SynchronizationLockException: Object is not locked. FAIL expected=pong extra 2; stopped
+CHECK boxed-false-after-extra-2=True FAIL expected=False
+CHECK interpreted-lock=SynchronizationLockException,SynchronizationLockException,SynchronizationLockException
+CHECK di-scoped-resolve=ok,ok,SynchronizationLockException
+CHECK factory-bind=42
+CHECK prefab-bind=42
+CHECK done failures=2
+CHECK stopped=yes
+  44 |  . or "The player check failed (player exit code $($run.ExitCode)). See  .
+     | The player check failed (player exit code 1). See
+real	0m40.756s

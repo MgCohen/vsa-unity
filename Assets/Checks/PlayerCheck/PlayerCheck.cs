@@ -54,8 +54,18 @@ namespace Checks {
             CheckSettings(types);
             yield return SendFromAnotherThread();
             yield return SendStructArguments();
+            // The cause of the extra-app failure (docs/il2cpp-second-app-stop/RESULTS.md). The lines with no expected
+            // value give information only. The order is important: the interpreted lock changes BoxedFalse.
+            Line("di-engine-default", DiEngineCheck.DefaultEngine());
+            Line("di-engine-shell", DiEngineCheck.EngineOf(Shell.Services));
+            Line("expression-compile", DiEngineCheck.ExpressionCompile());
+            Line("boxed-false-start", DiEngineCheck.BoxedFalse(), "False");
             yield return CheckExtraApp(1);
+            Line("boxed-false-after-extra-1", DiEngineCheck.BoxedFalse(), "False");
             yield return CheckExtraApp(2);
+            Line("boxed-false-after-extra-2", DiEngineCheck.BoxedFalse(), "False");
+            Line("interpreted-lock", DiEngineCheck.InterpretedLock());
+            Line("di-scoped-resolve", DiEngineCheck.ScopedResolve());
             foreach (var (name, value, expected) in FactoryCheck.Run()) {
                 Line(name, value, expected);
             }

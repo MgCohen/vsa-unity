@@ -52,7 +52,7 @@ LocalHost (AppHost.BuildProvider) → services.BuildServiceProvider()
 | Item | Location |
 |---|---|
 | Patch (main) | [vsa-template-fix.patch](vsa-template-fix.patch) |
-| Issue text | [vsa-template-issue.md](vsa-template-issue.md) |
+| Issue | [vsa-template#477](https://github.com/MgCohen/vsa-template/issues/477), text in [vsa-template-issue.md](vsa-template-issue.md) |
 | Branch, main | `claude/il2cpp-di-engine` (cdff9956), local copy `C:\Dev\vsa-template.wt\il2cpp-di-engine` |
 | Branch, preview.27 | `claude/il2cpp-di-engine-preview27` (1af79a1e), same copy |
 | Player check | vsa-unity branch `claude/il2cpp-template-fix` |
@@ -63,7 +63,7 @@ The vsa-unity branch `claude/il2cpp-template-fix` has the `Umpire.dll` of a loca
 
 `Packages/com.umpire.unity/Runtime/Plugins/Microsoft.Extensions.DependencyInjection.dll` is the netstandard2.1 build of DI 8.0.1 (96 040 bytes), from the NuGet package. On IL2CPP this build selects `RuntimeServiceProviderEngine` for each provider (`di-engine-default` in [3-workaround](results/3-workaround.txt)). On Mono it keeps the dynamic engine, and the Mono player passes.
 
-> **Warning:** Do not run `update-umpire.ps1` before a release with the vsa-template fix. The script copies the netstandard2.0 DI build from the archive, and `extra-app-2` fails again.
+> **Warning:** Do not run `update-umpire.ps1` before a release with the vsa-template fix (vsa-template#477). The script copies the netstandard2.0 DI build from the archive, and `extra-app-2` fails again.
 
 ## Run it
 

@@ -1,5 +1,7 @@
 # Issue text for vsa-template
 
+**Issue:** [vsa-template#477](https://github.com/MgCohen/vsa-template/issues/477)
+
 **Title:** Unity IL2CPP: a bare LocalHost provider throws SynchronizationLockException (#458 is fixed only in UnityHost)
 
 ---

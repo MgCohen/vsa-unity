@@ -1,0 +1,746 @@
+{
+  "fails": 1,
+  "rows": [
+    {
+      "state": "normal",
+      "what": "root size",
+      "json": [
+        320,
+        108
+      ],
+      "html": [
+        320,
+        108
+      ],
+      "ok": true
+    },
+    {
+      "state": "normal",
+      "what": "label color",
+      "json": "#3a1d00ff",
+      "html": "#3a1d00ff",
+      "ok": true
+    },
+    {
+      "state": "normal",
+      "what": "before box",
+      "json": [
+        0,
+        12,
+        320,
+        96
+      ],
+      "html": [
+        0,
+        12,
+        320,
+        96
+      ],
+      "ok": true
+    },
+    {
+      "state": "normal",
+      "what": "before color",
+      "json": "#8f4f00ff",
+      "html": "#8f4f00ff",
+      "ok": true
+    },
+    {
+      "state": "normal",
+      "what": "face box",
+      "json": [
+        0,
+        0,
+        320,
+        96
+      ],
+      "html": [
+        0,
+        0,
+        320,
+        96
+      ],
+      "ok": true
+    },
+    {
+      "state": "normal",
+      "what": "face gradient",
+      "json": [
+        "#ffd760ff",
+        "#f5a300ff"
+      ],
+      "html": [
+        "#ffd760ff",
+        "#f5a300ff"
+      ],
+      "ok": true
+    },
+    {
+      "state": "normal",
+      "what": "face shadows",
+      "json": [
+        {
+          "x": 0,
+          "y": 6,
+          "blur": 0,
+          "spread": 0,
+          "color": "#fff0b8ff"
+        }
+      ],
+      "html": [
+        {
+          "x": 0,
+          "y": 6,
+          "blur": 0,
+          "spread": 0,
+          "color": "#fff0b8ff"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "state": "normal",
+      "what": "face brightness",
+      "json": 1,
+      "html": 1,
+      "ok": true
+    },
+    {
+      "state": "normal",
+      "what": "radius",
+      "json": 22,
+      "html": 22,
+      "ok": true
+    },
+    {
+      "state": "normal",
+      "what": "behavior",
+      "json": [
+        "none",
+        0
+      ],
+      "html": [
+        "none",
+        0
+      ],
+      "ok": true
+    },
+    {
+      "state": "hover",
+      "what": "root size",
+      "json": [
+        320,
+        108
+      ],
+      "html": [
+        320,
+        108
+      ],
+      "ok": true
+    },
+    {
+      "state": "hover",
+      "what": "label color",
+      "json": "#3a1d00ff",
+      "html": "#3a1d00ff",
+      "ok": true
+    },
+    {
+      "state": "hover",
+      "what": "before box",
+      "json": [
+        0,
+        12,
+        320,
+        96
+      ],
+      "html": [
+        0,
+        12,
+        320,
+        96
+      ],
+      "ok": true
+    },
+    {
+      "state": "hover",
+      "what": "before color",
+      "json": "#8f4f00ff",
+      "html": "#8f4f00ff",
+      "ok": true
+    },
+    {
+      "state": "hover",
+      "what": "face box",
+      "json": [
+        0,
+        0,
+        320,
+        96
+      ],
+      "html": [
+        0,
+        0,
+        320,
+        96
+      ],
+      "ok": true
+    },
+    {
+      "state": "hover",
+      "what": "face gradient",
+      "json": [
+        "#ffd760ff",
+        "#f5a300ff"
+      ],
+      "html": [
+        "#ffd760ff",
+        "#f5a300ff"
+      ],
+      "ok": true
+    },
+    {
+      "state": "hover",
+      "what": "face shadows",
+      "json": [
+        {
+          "x": 0,
+          "y": 6,
+          "blur": 0,
+          "spread": 0,
+          "color": "#fff0b8ff"
+        }
+      ],
+      "html": [
+        {
+          "x": 0,
+          "y": 6,
+          "blur": 0,
+          "spread": 0,
+          "color": "#fff0b8ff"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "state": "hover",
+      "what": "face brightness",
+      "json": 1.08,
+      "html": 1.08,
+      "ok": true
+    },
+    {
+      "state": "hover",
+      "what": "radius",
+      "json": 22,
+      "html": 22,
+      "ok": true
+    },
+    {
+      "state": "hover",
+      "what": "behavior",
+      "json": [
+        "none",
+        0
+      ],
+      "html": [
+        "none",
+        0
+      ],
+      "ok": true
+    },
+    {
+      "state": "active",
+      "what": "root size",
+      "json": [
+        320,
+        108
+      ],
+      "html": [
+        320,
+        108
+      ],
+      "ok": true
+    },
+    {
+      "state": "active",
+      "what": "label color",
+      "json": "#3a1d00ff",
+      "html": "#3a1d00ff",
+      "ok": true
+    },
+    {
+      "state": "active",
+      "what": "before box",
+      "json": [
+        0,
+        12,
+        320,
+        96
+      ],
+      "html": [
+        0,
+        12,
+        320,
+        96
+      ],
+      "ok": true
+    },
+    {
+      "state": "active",
+      "what": "before color",
+      "json": "#8f4f00ff",
+      "html": "#8f4f00ff",
+      "ok": true
+    },
+    {
+      "state": "active",
+      "what": "face box",
+      "json": [
+        0,
+        8,
+        320,
+        96
+      ],
+      "html": [
+        0,
+        8,
+        320,
+        96
+      ],
+      "ok": true
+    },
+    {
+      "state": "active",
+      "what": "face gradient",
+      "json": [
+        "#ffd760ff",
+        "#f5a300ff"
+      ],
+      "html": [
+        "#ffd760ff",
+        "#f5a300ff"
+      ],
+      "ok": true
+    },
+    {
+      "state": "active",
+      "what": "face shadows",
+      "json": [],
+      "html": [],
+      "ok": true
+    },
+    {
+      "state": "active",
+      "what": "face brightness",
+      "json": 1,
+      "html": 1,
+      "ok": true
+    },
+    {
+      "state": "active",
+      "what": "radius",
+      "json": 22,
+      "html": 22,
+      "ok": true
+    },
+    {
+      "state": "active",
+      "what": "behavior",
+      "json": [
+        "press",
+        0.08
+      ],
+      "html": [
+        "press",
+        0.08
+      ],
+      "ok": true
+    },
+    {
+      "state": "focus-visible",
+      "what": "root size",
+      "json": [
+        320,
+        108
+      ],
+      "html": [
+        320,
+        108
+      ],
+      "ok": true
+    },
+    {
+      "state": "focus-visible",
+      "what": "label color",
+      "json": "#3a1d00ff",
+      "html": "#3a1d00ff",
+      "ok": true
+    },
+    {
+      "state": "focus-visible",
+      "what": "before box",
+      "json": [
+        0,
+        12,
+        320,
+        96
+      ],
+      "html": [
+        0,
+        12,
+        320,
+        96
+      ],
+      "ok": true
+    },
+    {
+      "state": "focus-visible",
+      "what": "before color",
+      "json": "#8f4f00ff",
+      "html": "#8f4f00ff",
+      "ok": true
+    },
+    {
+      "state": "focus-visible",
+      "what": "face box",
+      "json": [
+        0,
+        0,
+        320,
+        96
+      ],
+      "html": [
+        0,
+        0,
+        320,
+        96
+      ],
+      "ok": true
+    },
+    {
+      "state": "focus-visible",
+      "what": "face gradient",
+      "json": [
+        "#ffd760ff",
+        "#f5a300ff"
+      ],
+      "html": [
+        "#ffd760ff",
+        "#f5a300ff"
+      ],
+      "ok": true
+    },
+    {
+      "state": "focus-visible",
+      "what": "face shadows",
+      "json": [
+        {
+          "x": 0,
+          "y": 0,
+          "blur": 0,
+          "spread": 5,
+          "color": "#7fe0ffff"
+        },
+        {
+          "x": 0,
+          "y": 11,
+          "blur": 0,
+          "spread": 0,
+          "color": "#fff0b8ff"
+        }
+      ],
+      "html": [
+        {
+          "x": 0,
+          "y": 0,
+          "blur": 0,
+          "spread": 5,
+          "color": "#7fe0ffff"
+        },
+        {
+          "x": 0,
+          "y": 11,
+          "blur": 0,
+          "spread": 0,
+          "color": "#fff0b8ff"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "state": "focus-visible",
+      "what": "face brightness",
+      "json": 1,
+      "html": 1,
+      "ok": true
+    },
+    {
+      "state": "focus-visible",
+      "what": "radius",
+      "json": 22,
+      "html": 22,
+      "ok": true
+    },
+    {
+      "state": "focus-visible",
+      "what": "behavior",
+      "json": [
+        "none",
+        0
+      ],
+      "html": [
+        "none",
+        0
+      ],
+      "ok": true
+    },
+    {
+      "state": "disabled",
+      "what": "root size",
+      "json": [
+        320,
+        108
+      ],
+      "html": [
+        320,
+        108
+      ],
+      "ok": true
+    },
+    {
+      "state": "disabled",
+      "what": "label color",
+      "json": "#6b6b6bff",
+      "html": "#6b6b6bff",
+      "ok": true
+    },
+    {
+      "state": "disabled",
+      "what": "before box",
+      "json": [
+        0,
+        12,
+        320,
+        96
+      ],
+      "html": [
+        0,
+        12,
+        320,
+        96
+      ],
+      "ok": true
+    },
+    {
+      "state": "disabled",
+      "what": "before color",
+      "json": "#545454ff",
+      "html": "#545454ff",
+      "ok": true
+    },
+    {
+      "state": "disabled",
+      "what": "face box",
+      "json": [
+        0,
+        0,
+        320,
+        96
+      ],
+      "html": [
+        0,
+        0,
+        320,
+        96
+      ],
+      "ok": true
+    },
+    {
+      "state": "disabled",
+      "what": "face gradient",
+      "json": [
+        "#e4e4e4ff",
+        "#a7a7a7ff"
+      ],
+      "html": [
+        "#e4e4e4ff",
+        "#a7a7a7ff"
+      ],
+      "ok": true
+    },
+    {
+      "state": "disabled",
+      "what": "face shadows",
+      "json": [
+        {
+          "x": 0,
+          "y": 6,
+          "blur": 0,
+          "spread": 0,
+          "color": "#ffffff80"
+        }
+      ],
+      "html": [
+        {
+          "x": 0,
+          "y": 6,
+          "blur": 0,
+          "spread": 0,
+          "color": "#ffffff80"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "state": "disabled",
+      "what": "face brightness",
+      "json": 1,
+      "html": 1,
+      "ok": true
+    },
+    {
+      "state": "disabled",
+      "what": "radius",
+      "json": 22,
+      "html": 22,
+      "ok": true
+    },
+    {
+      "state": "disabled",
+      "what": "behavior",
+      "json": [
+        "none",
+        0
+      ],
+      "html": [
+        "none",
+        0
+      ],
+      "ok": true
+    },
+    {
+      "state": "active+focus-visible",
+      "what": "root size",
+      "json": [
+        320,
+        108
+      ],
+      "html": [
+        320,
+        108
+      ],
+      "ok": true
+    },
+    {
+      "state": "active+focus-visible",
+      "what": "label color",
+      "json": "#3a1d00ff",
+      "html": "#3a1d00ff",
+      "ok": true
+    },
+    {
+      "state": "active+focus-visible",
+      "what": "before box",
+      "json": [
+        0,
+        12,
+        320,
+        96
+      ],
+      "html": [
+        0,
+        12,
+        320,
+        96
+      ],
+      "ok": true
+    },
+    {
+      "state": "active+focus-visible",
+      "what": "before color",
+      "json": "#8f4f00ff",
+      "html": "#8f4f00ff",
+      "ok": true
+    },
+    {
+      "state": "active+focus-visible",
+      "what": "face box",
+      "json": [
+        0,
+        8,
+        320,
+        96
+      ],
+      "html": [
+        0,
+        8,
+        320,
+        96
+      ],
+      "ok": true
+    },
+    {
+      "state": "active+focus-visible",
+      "what": "face gradient",
+      "json": [
+        "#ffd760ff",
+        "#f5a300ff"
+      ],
+      "html": [
+        "#ffd760ff",
+        "#f5a300ff"
+      ],
+      "ok": true
+    },
+    {
+      "state": "active+focus-visible",
+      "what": "face shadows",
+      "json": [
+        {
+          "x": 0,
+          "y": 0,
+          "blur": 0,
+          "spread": 5,
+          "color": "#7fe0ffff"
+        },
+        {
+          "x": 0,
+          "y": 11,
+          "blur": 0,
+          "spread": 0,
+          "color": "#fff0b8ff"
+        }
+      ],
+      "html": [],
+      "ok": false
+    },
+    {
+      "state": "active+focus-visible",
+      "what": "face brightness",
+      "json": 1,
+      "html": 1,
+      "ok": true
+    },
+    {
+      "state": "active+focus-visible",
+      "what": "radius",
+      "json": 22,
+      "html": 22,
+      "ok": true
+    },
+    {
+      "state": "active+focus-visible",
+      "what": "behavior",
+      "json": [
+        "press",
+        0.08
+      ],
+      "html": [
+        "press",
+        0.08
+      ],
+      "ok": true
+    }
+  ]
+}

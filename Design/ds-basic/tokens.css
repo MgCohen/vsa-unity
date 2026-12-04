@@ -1,0 +1,74 @@
+/* Layers 1 and 2: primitives and theme roles.
+   A primitive is a raw value. A theme role refers to a primitive.
+   A theme changes roles only: put data-theme on the html element. */
+
+@font-face {
+  font-family: "Inter";
+  font-weight: 600;
+  src: url("../button-spike/fonts/Inter-SemiBold.ttf") format("truetype");
+}
+
+:root {
+  /* ---------- Layer 1: primitives ---------- */
+  --prim-gray-0: #ffffff;
+  --prim-gray-50: #f4f5f7;
+  --prim-gray-100: #e9ebef;
+  --prim-gray-200: #d5d9e0;
+  --prim-gray-400: #9aa1ad;
+  --prim-gray-600: #5d6470;
+  --prim-gray-800: #2a2e37;
+  --prim-gray-850: #1f222a;
+  --prim-gray-900: #15171c;
+  --prim-blue-300: #8fb0ff;
+  --prim-blue-400: #5b8cff;
+  --prim-blue-500: #2f6bff;
+  --prim-blue-600: #1f56e0;
+  --prim-blue-700: #1846bb;
+
+  --prim-space-3: 12px;
+  --prim-space-4: 16px;
+  --prim-size-8: 32px;
+  --prim-size-10: 40px;
+  --prim-size-14: 56px;
+  --prim-radius-md: 8px;
+  --prim-line-thin: 1px;
+  --prim-ring: 2px;
+
+  --prim-text-sm: 14px;
+  --prim-text-md: 16px;
+  --prim-text-lg: 20px;
+  --prim-font-ui: "Inter", sans-serif;
+  --prim-weight-strong: 600;
+  --prim-leading-tight: 1.25;
+
+  /* ---------- Layer 2: theme roles, light ---------- */
+  --sem-canvas: var(--prim-gray-50);
+  --sem-surface: var(--prim-gray-0);
+  --sem-on-surface: var(--prim-gray-900);
+  --sem-border: var(--prim-gray-200);
+  --sem-accent: var(--prim-blue-500);
+  --sem-accent-hover: var(--prim-blue-600);
+  --sem-accent-press: var(--prim-blue-700);
+  --sem-on-accent: var(--prim-gray-0);
+  --sem-quiet-hover: var(--prim-gray-100);
+  --sem-disabled: var(--prim-gray-100);
+  --sem-on-disabled: var(--prim-gray-400);
+  --sem-focus: var(--prim-blue-400);
+  --sem-font-ui: var(--prim-font-ui);
+}
+
+/* ---------- Layer 2: theme roles, dark ---------- */
+[data-theme="dark"] {
+  --sem-canvas: var(--prim-gray-900);
+  --sem-surface: var(--prim-gray-850);
+  --sem-on-surface: var(--prim-gray-0);
+  --sem-border: var(--prim-gray-800);
+  --sem-accent: var(--prim-blue-400);
+  --sem-accent-hover: var(--prim-blue-300);
+  --sem-accent-press: var(--prim-blue-500);
+  --sem-on-accent: var(--prim-gray-900);
+  --sem-quiet-hover: var(--prim-gray-800);
+  --sem-disabled: var(--prim-gray-800);
+  --sem-on-disabled: var(--prim-gray-600);
+  --sem-focus: var(--prim-blue-300);
+}

@@ -1,0 +1,15 @@
+/* Component: title bar. Parts: root (box + stack), title (text).
+   Variant: align (data-align). */
+
+.ds-title-bar {
+  height: var(--prim-size-14);
+  padding: 0 var(--prim-space-4);
+}
+.ds-title-bar > [data-part="title"] {
+  flex: 1 1 0;
+  text-align: left;
+  overflow: hidden;
+}
+.ds-title-bar[data-align="center"] > [data-part="title"] {
+  text-align: center;
+}

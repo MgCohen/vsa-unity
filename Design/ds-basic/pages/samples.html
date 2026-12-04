@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ds-basic samples</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../atoms.css">
+<link rel="stylesheet" href="../layout.css">
+<link rel="stylesheet" href="../components/button.css">
+<link rel="stylesheet" href="../components/title-bar.css">
+<style>
+  /* Page frame only. The extractor reads no rule of this block. */
+  body { margin: 0; padding: 24px; background: var(--sem-canvas); font-family: var(--sem-font-ui); }
+  .row { display: flex; gap: 24px; align-items: flex-start; margin-bottom: 24px; }
+  .frame { width: 360px; }
+</style>
+</head>
+<body>
+<!-- Each element with data-sample is one instance of a component.
+     data-variant gives the variant values of the instance. The first instance of a component gives all default values. Each other instance changes one axis or more.
+     data-part names a part. The text of a part with data-slot is content, not design. -->
+<div class="row">
+  <button class="ds-box ds-stack ds-button" data-sample="ds-button" data-variant="kind=primary size=md" data-surface="action">
+    <span class="ds-text" data-part="label" data-type="label" data-slot>Save</span>
+  </button>
+  <button class="ds-box ds-stack ds-button" data-sample="ds-button" data-variant="kind=quiet" data-surface="quiet">
+    <span class="ds-text" data-part="label" data-type="label" data-slot>Cancel</span>
+  </button>
+  <button class="ds-box ds-stack ds-button" data-sample="ds-button" data-variant="size=sm" data-size="sm" data-surface="action">
+    <span class="ds-text" data-part="label" data-type="label-sm" data-slot>Save</span>
+  </button>
+  <button class="ds-box ds-stack ds-button" data-sample="ds-button" data-variant="kind=quiet size=sm" data-size="sm" data-surface="quiet">
+    <span class="ds-text" data-part="label" data-type="label-sm" data-slot>Cancel</span>
+  </button>
+</div>
+<div class="row">
+  <div class="frame">
+    <header class="ds-box ds-stack ds-title-bar" data-sample="ds-title-bar" data-variant="align=start" data-surface="bar">
+      <h1 class="ds-text" data-part="title" data-type="title" data-slot>Settings</h1>
+    </header>
+  </div>
+  <div class="frame">
+    <header class="ds-box ds-stack ds-title-bar" data-sample="ds-title-bar" data-variant="align=center" data-align="center" data-surface="bar">
+      <h1 class="ds-text" data-part="title" data-type="title" data-slot>Settings</h1>
+    </header>
+  </div>
+</div>
+</body>
+</html>

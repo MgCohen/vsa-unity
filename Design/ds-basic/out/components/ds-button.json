@@ -1,0 +1,21 @@
+{
+  "component": "ds-button",
+  "parts": {
+    "root": {
+      "atoms": "box stack",
+      "surface": "action",
+      "width": "content",
+      "height": "{prim.size-10}",
+      "padding": "0 {prim.space-4}",
+      "justify": "center"
+    },
+    "label": {"in": "root", "atoms": "text", "type": "label", "slot": "label"}
+  },
+  "variants": {
+    "kind": {"primary": {}, "quiet": {"root": {"surface": "quiet"}}},
+    "size": {
+      "md": {},
+      "sm": {"root": {"height": "{prim.size-8}", "padding": "0 {prim.space-3}"}, "label": {"type": "label-sm"}}
+    }
+  }
+}

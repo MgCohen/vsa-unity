@@ -1,0 +1,18 @@
+{
+  "theme": "dark",
+  "sem": {
+    "canvas": "{prim.gray-900}",
+    "surface": "{prim.gray-850}",
+    "on-surface": "{prim.gray-0}",
+    "border": "{prim.gray-800}",
+    "accent": "{prim.blue-400}",
+    "accent-hover": "{prim.blue-300}",
+    "accent-press": "{prim.blue-500}",
+    "on-accent": "{prim.gray-900}",
+    "quiet-hover": "{prim.gray-800}",
+    "disabled": "{prim.gray-800}",
+    "on-disabled": "{prim.gray-600}",
+    "focus": "{prim.blue-300}",
+    "font-ui": "{prim.font-ui}"
+  }
+}

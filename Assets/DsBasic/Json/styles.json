@@ -1,0 +1,63 @@
+{
+  "type": {
+    "title": {
+      "font": "{sem.font-ui}",
+      "size": "{prim.text-lg}",
+      "weight": "{prim.weight-strong}",
+      "leading": "{prim.leading-tight}"
+    },
+    "label": {
+      "font": "{sem.font-ui}",
+      "size": "{prim.text-md}",
+      "weight": "{prim.weight-strong}",
+      "leading": "{prim.leading-tight}"
+    },
+    "label-sm": {
+      "font": "{sem.font-ui}",
+      "size": "{prim.text-sm}",
+      "weight": "{prim.weight-strong}",
+      "leading": "{prim.leading-tight}"
+    }
+  },
+  "surface": {
+    "bar": {
+      "": {
+        "fill": "{sem.surface}",
+        "ink": "{sem.on-surface}",
+        "line": "{sem.border}",
+        "line-width": "0 0 {prim.line-thin} 0",
+        "radius": "0px"
+      }
+    },
+    "action": {
+      "": {
+        "fill": "{sem.accent}",
+        "ink": "{sem.on-accent}",
+        "line": "transparent",
+        "line-width": "0px",
+        "radius": "{prim.radius-md}",
+        "ring-width": "0px",
+        "ring": "transparent"
+      },
+      "hover !disabled": {"fill": "{sem.accent-hover}"},
+      "active !disabled": {"fill": "{sem.accent-press}"},
+      "focus-visible": {"ring-width": "{prim.ring}", "ring": "{sem.focus}"},
+      "disabled": {"fill": "{sem.disabled}", "ink": "{sem.on-disabled}"}
+    },
+    "quiet": {
+      "": {
+        "fill": "transparent",
+        "ink": "{sem.accent}",
+        "line": "{sem.border}",
+        "line-width": "{prim.line-thin}",
+        "radius": "{prim.radius-md}",
+        "ring-width": "0px",
+        "ring": "transparent"
+      },
+      "hover !disabled": {"fill": "{sem.quiet-hover}"},
+      "active !disabled": {"fill": "{sem.border}"},
+      "focus-visible": {"ring-width": "{prim.ring}", "ring": "{sem.focus}"},
+      "disabled": {"ink": "{sem.on-disabled}", "line": "{sem.disabled}"}
+    }
+  }
+}

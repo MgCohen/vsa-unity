@@ -142,6 +142,7 @@ function partsOf(el) {
       const p = parts[id] = {};
       if (parent) p.in = parent;
       p.atoms = atoms(e);
+      if (e === el && e.tag === 'button') p.role = 'button'; // the host element takes input
       if (e.attrs['data-surface']) p.surface = e.attrs['data-surface'];
       if (e.attrs['data-type']) p.type = e.attrs['data-type'];
       if ('data-slot' in e.attrs) p.slot = id;

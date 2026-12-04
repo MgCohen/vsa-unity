@@ -14,6 +14,7 @@
   body { margin: 0; padding: 24px; background: var(--sem-canvas); font-family: var(--sem-font-ui); }
   .row { display: flex; gap: 24px; align-items: flex-start; margin-bottom: 24px; }
   .frame { width: 360px; }
+  .theme { position: fixed; right: 24px; bottom: 24px; color: #888; font: 14px sans-serif; }
 </style>
 </head>
 <body>
@@ -46,5 +47,7 @@
     </header>
   </div>
 </div>
+<!-- Page control, not a sample: it sets data-theme on the html element. -->
+<label class="theme"><input type="checkbox" onchange="document.documentElement.dataset.theme = this.checked ? 'dark' : 'light'"> Dark theme</label>
 </body>
 </html>

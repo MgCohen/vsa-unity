@@ -1,0 +1,159 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6414001ce963b064a883277e6eb69940, type: 3}
+  m_Name: styles
+  m_EditorClassIdentifier: DsBasic.Runtime::DsBasic.DsStyles
+  source: styles.json
+  types:
+  - name: title
+    fields:
+    - name: font
+      value: '{sem.font-ui}'
+    - name: size
+      value: '{prim.text-lg}'
+    - name: weight
+      value: '{prim.weight-strong}'
+    - name: leading
+      value: '{prim.leading-tight}'
+  - name: label
+    fields:
+    - name: font
+      value: '{sem.font-ui}'
+    - name: size
+      value: '{prim.text-md}'
+    - name: weight
+      value: '{prim.weight-strong}'
+    - name: leading
+      value: '{prim.leading-tight}'
+  - name: label-sm
+    fields:
+    - name: font
+      value: '{sem.font-ui}'
+    - name: size
+      value: '{prim.text-sm}'
+    - name: weight
+      value: '{prim.weight-strong}'
+    - name: leading
+      value: '{prim.leading-tight}'
+  surfaces:
+  - name: bar
+    patches:
+    - key: 
+      rank: 0
+      order: 0
+      fields:
+      - name: fill
+        value: '{sem.surface}'
+      - name: ink
+        value: '{sem.on-surface}'
+      - name: line
+        value: '{sem.border}'
+      - name: line-width
+        value: 0 0 {prim.line-thin} 0
+      - name: radius
+        value: 0px
+  - name: action
+    patches:
+    - key: 
+      rank: 0
+      order: 0
+      fields:
+      - name: fill
+        value: '{sem.accent}'
+      - name: ink
+        value: '{sem.on-accent}'
+      - name: line
+        value: transparent
+      - name: line-width
+        value: 0px
+      - name: radius
+        value: '{prim.radius-md}'
+      - name: ring-width
+        value: 0px
+      - name: ring
+        value: transparent
+    - key: hover !disabled
+      rank: 2
+      order: 1
+      fields:
+      - name: fill
+        value: '{sem.accent-hover}'
+    - key: active !disabled
+      rank: 2
+      order: 2
+      fields:
+      - name: fill
+        value: '{sem.accent-press}'
+    - key: focus-visible
+      rank: 1
+      order: 3
+      fields:
+      - name: ring-width
+        value: '{prim.ring}'
+      - name: ring
+        value: '{sem.focus}'
+    - key: disabled
+      rank: 1
+      order: 4
+      fields:
+      - name: fill
+        value: '{sem.disabled}'
+      - name: ink
+        value: '{sem.on-disabled}'
+  - name: quiet
+    patches:
+    - key: 
+      rank: 0
+      order: 0
+      fields:
+      - name: fill
+        value: transparent
+      - name: ink
+        value: '{sem.accent}'
+      - name: line
+        value: '{sem.border}'
+      - name: line-width
+        value: '{prim.line-thin}'
+      - name: radius
+        value: '{prim.radius-md}'
+      - name: ring-width
+        value: 0px
+      - name: ring
+        value: transparent
+    - key: hover !disabled
+      rank: 2
+      order: 1
+      fields:
+      - name: fill
+        value: '{sem.quiet-hover}'
+    - key: active !disabled
+      rank: 2
+      order: 2
+      fields:
+      - name: fill
+        value: '{sem.border}'
+    - key: focus-visible
+      rank: 1
+      order: 3
+      fields:
+      - name: ring-width
+        value: '{prim.ring}'
+      - name: ring
+        value: '{sem.focus}'
+    - key: disabled
+      rank: 1
+      order: 4
+      fields:
+      - name: ink
+        value: '{sem.on-disabled}'
+      - name: line
+        value: '{sem.disabled}'

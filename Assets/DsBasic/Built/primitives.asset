@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd684f64de2235e429d16b052dab87b1, type: 3}
+  m_Name: primitives
+  m_EditorClassIdentifier: DsBasic.Runtime::DsBasic.DsTokens
+  source: primitives.json
+  entries:
+  - name: prim.gray-0
+    value: '#ffffff'
+  - name: prim.gray-50
+    value: '#f4f5f7'
+  - name: prim.gray-100
+    value: '#e9ebef'
+  - name: prim.gray-200
+    value: '#d5d9e0'
+  - name: prim.gray-400
+    value: '#9aa1ad'
+  - name: prim.gray-600
+    value: '#5d6470'
+  - name: prim.gray-800
+    value: '#2a2e37'
+  - name: prim.gray-850
+    value: '#1f222a'
+  - name: prim.gray-900
+    value: '#15171c'
+  - name: prim.blue-300
+    value: '#8fb0ff'
+  - name: prim.blue-400
+    value: '#5b8cff'
+  - name: prim.blue-500
+    value: '#2f6bff'
+  - name: prim.blue-600
+    value: '#1f56e0'
+  - name: prim.blue-700
+    value: '#1846bb'
+  - name: prim.space-3
+    value: 12px
+  - name: prim.space-4
+    value: 16px
+  - name: prim.size-8
+    value: 32px
+  - name: prim.size-10
+    value: 40px
+  - name: prim.size-14
+    value: 56px
+  - name: prim.radius-md
+    value: 8px
+  - name: prim.line-thin
+    value: 1px
+  - name: prim.ring
+    value: 2px
+  - name: prim.text-sm
+    value: 14px
+  - name: prim.text-md
+    value: 16px
+  - name: prim.text-lg
+    value: 20px
+  - name: prim.font-ui
+    value: '"Inter", sans-serif'
+  - name: prim.weight-strong
+    value: 600
+  - name: prim.leading-tight
+    value: 1.25
+  fallback: {fileID: 0}

@@ -1,0 +1,36 @@
+{
+  "page": "pages/samples.html",
+  "instances": [
+    {
+      "id": "ds-button#0",
+      "component": "ds-button",
+      "variant": {"kind": "primary", "size": "md"},
+      "slots": {"label": "Save"}
+    },
+    {
+      "id": "ds-button#1",
+      "component": "ds-button",
+      "variant": {"kind": "quiet"},
+      "slots": {"label": "Cancel"}
+    },
+    {"id": "ds-button#2", "component": "ds-button", "variant": {"size": "sm"}, "slots": {"label": "Save"}},
+    {
+      "id": "ds-button#3",
+      "component": "ds-button",
+      "variant": {"kind": "quiet", "size": "sm"},
+      "slots": {"label": "Cancel"}
+    },
+    {
+      "id": "ds-title-bar#4",
+      "component": "ds-title-bar",
+      "variant": {"align": "start"},
+      "slots": {"title": "Settings"}
+    },
+    {
+      "id": "ds-title-bar#5",
+      "component": "ds-title-bar",
+      "variant": {"align": "center"},
+      "slots": {"title": "Settings"}
+    }
+  ]
+}

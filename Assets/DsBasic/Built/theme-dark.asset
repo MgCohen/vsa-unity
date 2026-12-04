@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd684f64de2235e429d16b052dab87b1, type: 3}
+  m_Name: theme-dark
+  m_EditorClassIdentifier: DsBasic.Runtime::DsBasic.DsTokens
+  source: themes/dark.json
+  entries:
+  - name: sem.canvas
+    value: '{prim.gray-900}'
+  - name: sem.surface
+    value: '{prim.gray-850}'
+  - name: sem.on-surface
+    value: '{prim.gray-0}'
+  - name: sem.border
+    value: '{prim.gray-800}'
+  - name: sem.accent
+    value: '{prim.blue-400}'
+  - name: sem.accent-hover
+    value: '{prim.blue-300}'
+  - name: sem.accent-press
+    value: '{prim.blue-500}'
+  - name: sem.on-accent
+    value: '{prim.gray-900}'
+  - name: sem.quiet-hover
+    value: '{prim.gray-800}'
+  - name: sem.disabled
+    value: '{prim.gray-800}'
+  - name: sem.on-disabled
+    value: '{prim.gray-600}'
+  - name: sem.focus
+    value: '{prim.blue-300}'
+  - name: sem.font-ui
+    value: '{prim.font-ui}'
+  fallback: {fileID: 11400000, guid: e2e192768017bf04b90a256e38ffe41f, type: 2}

@@ -1,0 +1,378 @@
+{
+  "light": {
+    "meanMin": 1.32,
+    "meanMax": 7.85,
+    "items": {
+      "ds-button#0 normal": {
+        "mean": 3.15,
+        "max": 156,
+        "over24": 9.18,
+        "html": "70x40",
+        "unity": "70x40"
+      },
+      "ds-button#0 hover": {
+        "mean": 3.69,
+        "max": 168,
+        "over24": 9.43,
+        "html": "70x40",
+        "unity": "70x40"
+      },
+      "ds-button#0 active": {
+        "mean": 4.22,
+        "max": 173,
+        "over24": 9.79,
+        "html": "70x40",
+        "unity": "70x40"
+      },
+      "ds-button#0 focus-visible": {
+        "mean": 3.29,
+        "max": 156,
+        "over24": 9.32,
+        "html": "70x40",
+        "unity": "70x40"
+      },
+      "ds-button#0 disabled": {
+        "mean": 1.32,
+        "max": 47,
+        "over24": 3.07,
+        "html": "70x40",
+        "unity": "70x40"
+      },
+      "ds-button#0 active+focus-visible": {
+        "mean": 4.5,
+        "max": 173,
+        "over24": 10.96,
+        "html": "70x40",
+        "unity": "70x40"
+      },
+      "ds-button#1 normal": {
+        "mean": 2.61,
+        "max": 128,
+        "over24": 7.39,
+        "html": "88x40",
+        "unity": "88x40"
+      },
+      "ds-button#1 hover": {
+        "mean": 2.44,
+        "max": 121,
+        "over24": 7.05,
+        "html": "88x40",
+        "unity": "88x40"
+      },
+      "ds-button#1 active": {
+        "mean": 2.14,
+        "max": 107,
+        "over24": 6.59,
+        "html": "88x40",
+        "unity": "88x40"
+      },
+      "ds-button#1 focus-visible": {
+        "mean": 4.15,
+        "max": 128,
+        "over24": 11.76,
+        "html": "88x40",
+        "unity": "88x40"
+      },
+      "ds-button#1 disabled": {
+        "mean": 1.82,
+        "max": 64,
+        "over24": 4.6,
+        "html": "88x40",
+        "unity": "88x40"
+      },
+      "ds-button#1 active+focus-visible": {
+        "mean": 3.83,
+        "max": 112,
+        "over24": 10.91,
+        "html": "88x40",
+        "unity": "88x40"
+      },
+      "ds-button#2 normal": {
+        "mean": 5.49,
+        "max": 199,
+        "over24": 12.66,
+        "html": "57x32",
+        "unity": "57x32"
+      },
+      "ds-button#2 hover": {
+        "mean": 6.47,
+        "max": 215,
+        "over24": 12.94,
+        "html": "57x32",
+        "unity": "57x32"
+      },
+      "ds-button#2 active": {
+        "mean": 7.39,
+        "max": 221,
+        "over24": 13.6,
+        "html": "57x32",
+        "unity": "57x32"
+      },
+      "ds-button#2 focus-visible": {
+        "mean": 5.6,
+        "max": 199,
+        "over24": 12.23,
+        "html": "57x32",
+        "unity": "57x32"
+      },
+      "ds-button#2 disabled": {
+        "mean": 2.5,
+        "max": 74,
+        "over24": 6.63,
+        "html": "57x32",
+        "unity": "57x32"
+      },
+      "ds-button#2 active+focus-visible": {
+        "mean": 7.85,
+        "max": 221,
+        "over24": 15.41,
+        "html": "57x32",
+        "unity": "57x32"
+      },
+      "ds-button#3 normal": {
+        "mean": 4.2,
+        "max": 181,
+        "over24": 10.45,
+        "html": "73x32",
+        "unity": "73x32"
+      },
+      "ds-button#3 hover": {
+        "mean": 3.96,
+        "max": 171,
+        "over24": 10.27,
+        "html": "73x32",
+        "unity": "73x32"
+      },
+      "ds-button#3 active": {
+        "mean": 3.53,
+        "max": 153,
+        "over24": 9.08,
+        "html": "73x32",
+        "unity": "73x32"
+      },
+      "ds-button#3 focus-visible": {
+        "mean": 5.83,
+        "max": 181,
+        "over24": 15.28,
+        "html": "73x32",
+        "unity": "73x32"
+      },
+      "ds-button#3 disabled": {
+        "mean": 2.95,
+        "max": 86,
+        "over24": 7.58,
+        "html": "73x32",
+        "unity": "73x32"
+      },
+      "ds-button#3 active+focus-visible": {
+        "mean": 5.36,
+        "max": 153,
+        "over24": 13.91,
+        "html": "73x32",
+        "unity": "73x32"
+      },
+      "ds-title-bar#4 normal": {
+        "mean": 2.91,
+        "max": 234,
+        "over24": 3.35,
+        "html": "360x56",
+        "unity": "360x56"
+      },
+      "ds-title-bar#5 normal": {
+        "mean": 2.9,
+        "max": 234,
+        "over24": 3.35,
+        "html": "360x56",
+        "unity": "360x56"
+      }
+    }
+  },
+  "dark": {
+    "meanMin": 1.01,
+    "meanMax": 8.62,
+    "items": {
+      "ds-button#0 normal": {
+        "mean": 3.01,
+        "max": 114,
+        "over24": 8.46,
+        "html": "70x40",
+        "unity": "70x40"
+      },
+      "ds-button#0 hover": {
+        "mean": 3.7,
+        "max": 114,
+        "over24": 9.18,
+        "html": "70x40",
+        "unity": "70x40"
+      },
+      "ds-button#0 active": {
+        "mean": 2.41,
+        "max": 114,
+        "over24": 8.11,
+        "html": "70x40",
+        "unity": "70x40"
+      },
+      "ds-button#0 focus-visible": {
+        "mean": 3.59,
+        "max": 114,
+        "over24": 9.54,
+        "html": "70x40",
+        "unity": "70x40"
+      },
+      "ds-button#0 disabled": {
+        "mean": 1.01,
+        "max": 26,
+        "over24": 0.07,
+        "html": "70x40",
+        "unity": "70x40"
+      },
+      "ds-button#0 active+focus-visible": {
+        "mean": 3.33,
+        "max": 114,
+        "over24": 9.82,
+        "html": "70x40",
+        "unity": "70x40"
+      },
+      "ds-button#1 normal": {
+        "mean": 3.23,
+        "max": 153,
+        "over24": 7.53,
+        "html": "88x40",
+        "unity": "88x40"
+      },
+      "ds-button#1 hover": {
+        "mean": 2.53,
+        "max": 135,
+        "over24": 6.96,
+        "html": "88x40",
+        "unity": "88x40"
+      },
+      "ds-button#1 active": {
+        "mean": 2.53,
+        "max": 135,
+        "over24": 6.96,
+        "html": "88x40",
+        "unity": "88x40"
+      },
+      "ds-button#1 focus-visible": {
+        "mean": 6.44,
+        "max": 189,
+        "over24": 12.13,
+        "html": "88x40",
+        "unity": "88x40"
+      },
+      "ds-button#1 disabled": {
+        "mean": 1.84,
+        "max": 48,
+        "over24": 3.64,
+        "html": "88x40",
+        "unity": "88x40"
+      },
+      "ds-button#1 active+focus-visible": {
+        "mean": 5.7,
+        "max": 184,
+        "over24": 11.53,
+        "html": "88x40",
+        "unity": "88x40"
+      },
+      "ds-button#2 normal": {
+        "mean": 5.87,
+        "max": 203,
+        "over24": 12.55,
+        "html": "57x32",
+        "unity": "57x32"
+      },
+      "ds-button#2 hover": {
+        "mean": 7.16,
+        "max": 203,
+        "over24": 13.32,
+        "html": "57x32",
+        "unity": "57x32"
+      },
+      "ds-button#2 active": {
+        "mean": 4.76,
+        "max": 203,
+        "over24": 11.95,
+        "html": "57x32",
+        "unity": "57x32"
+      },
+      "ds-button#2 focus-visible": {
+        "mean": 6.65,
+        "max": 203,
+        "over24": 14.42,
+        "html": "57x32",
+        "unity": "57x32"
+      },
+      "ds-button#2 disabled": {
+        "mean": 1.98,
+        "max": 51,
+        "over24": 3.34,
+        "html": "57x32",
+        "unity": "57x32"
+      },
+      "ds-button#2 active+focus-visible": {
+        "mean": 6.23,
+        "max": 203,
+        "over24": 15.13,
+        "html": "57x32",
+        "unity": "57x32"
+      },
+      "ds-button#3 normal": {
+        "mean": 5.2,
+        "max": 215,
+        "over24": 10.36,
+        "html": "73x32",
+        "unity": "73x32"
+      },
+      "ds-button#3 hover": {
+        "mean": 4.12,
+        "max": 189,
+        "over24": 9.63,
+        "html": "73x32",
+        "unity": "73x32"
+      },
+      "ds-button#3 active": {
+        "mean": 4.12,
+        "max": 189,
+        "over24": 9.63,
+        "html": "73x32",
+        "unity": "73x32"
+      },
+      "ds-button#3 focus-visible": {
+        "mean": 8.62,
+        "max": 215,
+        "over24": 15.58,
+        "html": "73x32",
+        "unity": "73x32"
+      },
+      "ds-button#3 disabled": {
+        "mean": 2.92,
+        "max": 78,
+        "over24": 7.36,
+        "html": "73x32",
+        "unity": "73x32"
+      },
+      "ds-button#3 active+focus-visible": {
+        "mean": 7.55,
+        "max": 189,
+        "over24": 14.81,
+        "html": "73x32",
+        "unity": "73x32"
+      },
+      "ds-title-bar#4 normal": {
+        "mean": 2.96,
+        "max": 224,
+        "over24": 3.35,
+        "html": "360x56",
+        "unity": "360x56"
+      },
+      "ds-title-bar#5 normal": {
+        "mean": 2.96,
+        "max": 224,
+        "over24": 3.31,
+        "html": "360x56",
+        "unity": "360x56"
+      }
+    }
+  }
+}

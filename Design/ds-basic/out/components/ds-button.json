@@ -3,6 +3,7 @@
   "parts": {
     "root": {
       "atoms": "box stack",
+      "role": "button",
       "surface": "action",
       "width": "content",
       "height": "{prim.size-10}",

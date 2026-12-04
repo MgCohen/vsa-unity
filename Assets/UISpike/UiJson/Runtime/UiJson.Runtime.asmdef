@@ -1,0 +1,6 @@
+{
+  "name": "UiJson.Runtime",
+  "rootNamespace": "UiJson",
+  "references": ["Unity.TextMeshPro", "UnityEngine.UI"],
+  "autoReferenced": true
+}

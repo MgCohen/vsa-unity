@@ -1,0 +1,274 @@
+{
+  "schemaVersion": "2.1.0",
+  "modules": [
+    {
+      "kind": "css-module",
+      "path": "button.css",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ds-button",
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "source": "native"
+            }
+          ],
+          "events": [
+            {
+              "name": "click",
+              "source": "native"
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "part": "label"
+            }
+          ],
+          "cssStates": [
+            {
+              "name": "hover"
+            },
+            {
+              "name": "active"
+            },
+            {
+              "name": "focus-visible"
+            },
+            {
+              "name": "disabled"
+            }
+          ],
+          "ui": {
+            "version": 1,
+            "extends": "html:button",
+            "tokens": "tokens.json",
+            "anatomy": {
+              "id": "root",
+              "element": "button",
+              "class": "ds-button",
+              "children": [
+                {
+                  "id": "before",
+                  "pseudo": "::before"
+                },
+                {
+                  "id": "face",
+                  "element": "span",
+                  "class": "ds-button__face",
+                  "children": [
+                    {
+                      "id": "label",
+                      "element": "span",
+                      "class": "ds-button__label",
+                      "slot": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            "styles": [
+              {
+                "on": "root",
+                "rank": [
+                  0,
+                  1,
+                  0
+                ],
+                "set": {
+                  "width": "{button.width}",
+                  "height": "calc({button.face-height} + {button.depth})",
+                  "radius": "{button.radius}",
+                  "background": "transparent",
+                  "font-family": "{button.font}",
+                  "font-weight": "{button.font-weight}",
+                  "font-size": "{button.font-size}",
+                  "letter-spacing": "{button.letter-spacing}",
+                  "text-transform": "uppercase",
+                  "color": "{button.label}"
+                }
+              },
+              {
+                "on": "before",
+                "rank": [
+                  0,
+                  1,
+                  1
+                ],
+                "set": {
+                  "inset-left": "0",
+                  "inset-right": "0",
+                  "inset-bottom": "0",
+                  "height": "{button.face-height}",
+                  "radius": "{button.radius}",
+                  "background": "{button.lip}"
+                }
+              },
+              {
+                "on": "face",
+                "rank": [
+                  0,
+                  1,
+                  0
+                ],
+                "set": {
+                  "inset-left": "0",
+                  "inset-right": "0",
+                  "inset-top": "0",
+                  "height": "{button.face-height}",
+                  "align-y": "center",
+                  "align-x": "center",
+                  "radius": "{button.radius}",
+                  "background": "gradient(down, {button.top}, {button.bottom})",
+                  "inset-shadow": [
+                    {
+                      "x": "0",
+                      "y": "{button.shine-height}",
+                      "blur": "0",
+                      "spread": "0",
+                      "color": "{button.shine}"
+                    }
+                  ]
+                }
+              },
+              {
+                "on": "face",
+                "if": {
+                  "state": "hover",
+                  "not": [
+                    "disabled"
+                  ]
+                },
+                "rank": [
+                  0,
+                  4,
+                  0
+                ],
+                "set": {
+                  "brightness": "{button.hover-brightness}"
+                }
+              },
+              {
+                "on": "face",
+                "if": {
+                  "state": "active",
+                  "not": [
+                    "disabled"
+                  ]
+                },
+                "rank": [
+                  0,
+                  4,
+                  0
+                ],
+                "set": {
+                  "inset-top": "calc({button.depth} - {button.depth-pressed})",
+                  "inset-shadow": []
+                }
+              },
+              {
+                "on": "face",
+                "if": {
+                  "state": "focus-visible"
+                },
+                "rank": [
+                  0,
+                  3,
+                  0
+                ],
+                "set": {
+                  "inset-shadow": [
+                    {
+                      "x": "0",
+                      "y": "0",
+                      "blur": "0",
+                      "spread": "{button.focus-width}",
+                      "color": "{button.focus}"
+                    },
+                    {
+                      "x": "0",
+                      "y": "calc({button.shine-height} + {button.focus-width})",
+                      "blur": "0",
+                      "spread": "0",
+                      "color": "{button.shine}"
+                    }
+                  ]
+                }
+              },
+              {
+                "on": "root",
+                "if": {
+                  "state": "disabled"
+                },
+                "rank": [
+                  0,
+                  2,
+                  0
+                ],
+                "set": {
+                  "color": "{button.disabled-label}"
+                }
+              },
+              {
+                "on": "face",
+                "if": {
+                  "state": "disabled"
+                },
+                "rank": [
+                  0,
+                  3,
+                  0
+                ],
+                "set": {
+                  "background": "gradient(down, {button.disabled-top}, {button.disabled-bottom})",
+                  "inset-shadow": [
+                    {
+                      "x": "0",
+                      "y": "{button.shine-height}",
+                      "blur": "0",
+                      "spread": "0",
+                      "color": "rgba(255, 255, 255, 0.5)"
+                    }
+                  ],
+                  "brightness": "1"
+                }
+              },
+              {
+                "on": "before",
+                "if": {
+                  "state": "disabled"
+                },
+                "rank": [
+                  0,
+                  2,
+                  1
+                ],
+                "set": {
+                  "background": "{button.disabled-lip}"
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "name": "press",
+                "on": "face",
+                "if": {
+                  "state": "active",
+                  "not": [
+                    "disabled"
+                  ]
+                },
+                "duration": "{button.press-duration}",
+                "easing": "ease-out"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

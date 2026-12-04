@@ -1,0 +1,202 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using Newtonsoft.Json.Linq;
+using NUnit.Framework;
+using TMPro;
+using UiJson.Editor;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+
+namespace UiJson.Tests
+{
+    /// <summary>Unity side of the component JSON spike. Run "uijson build" first: the tests use the built prefab.</summary>
+    public class UiJsonTests
+    {
+        const string Json = UiJsonImporter.JsonDir;
+        GameObject canvasGo, esGo;
+        UiStyledButton button;
+        static JObject samples;
+
+        [SetUp]
+        public void SetUp()
+        {
+            esGo = new GameObject("EventSystem", typeof(EventSystem));
+            // EventSystem has no [ExecuteAlways], so Edit Mode never calls its OnEnable, which registers it as current.
+            typeof(EventSystem).GetMethod("OnEnable", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                .Invoke(esGo.GetComponent<EventSystem>(), null);
+            canvasGo = new GameObject("Canvas", typeof(Canvas));
+            canvasGo.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{UiJsonImporter.BuiltDir}/ds-button.prefab");
+            Assert.That(prefab, Is.Not.Null, "Run \"uijson build\" first");
+            button = Object.Instantiate(prefab, canvasGo.transform).GetComponent<UiStyledButton>();
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            Object.DestroyImmediate(canvasGo);
+            typeof(EventSystem).GetMethod("OnDisable", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                .Invoke(esGo.GetComponent<EventSystem>(), null);
+            Object.DestroyImmediate(esGo);
+        }
+
+        static JObject Samples => samples ??= JObject.Parse(File.ReadAllText($"{Json}/samples.json"));
+        static IEnumerable<string> SampleStates => Samples["states"].Cast<JProperty>().Select(p => p.Name);
+
+        RectTransform Part(string id) => button.parts.First(p => p.id == id).rect;
+
+        // A part box relative to the root, in CSS coordinates (y down).
+        float[] CssBox(RectTransform part)
+        {
+            var root = (RectTransform)button.transform;
+            var c = new Vector3[4];
+            part.GetWorldCorners(c);
+            Vector2 min = root.InverseTransformPoint(c[0]), max = root.InverseTransformPoint(c[2]);
+            var r = root.rect;
+            return new[] { min.x - r.xMin, r.yMax - max.y, max.x - min.x, max.y - min.y }.Select(v => Mathf.Round(v * 100f) / 100f).ToArray();
+        }
+
+        static float[] Floats(JToken t) => t.Select(x => (float)x).ToArray();
+        static string Hex(string css) => UiValue.Hex(UiValue.Color(css));
+
+        // ---------- step 4 and 5: the Unity values equal the browser samples ----------
+        [TestCaseSource(nameof(SampleStates))]
+        public void ValuesEqualBrowserSamples(string state)
+        {
+            button.Force(state == "normal" ? new string[0] : state.Split('+'));
+            var s = Samples["states"][state];
+            var root = (RectTransform)button.transform;
+
+            Assert.That(new[] { root.sizeDelta.x, root.sizeDelta.y }, Is.EqualTo(Floats(s["root"]["box"]).Skip(2).ToArray()), "root size");
+            Assert.That(CssBox(Part("before")), Is.EqualTo(Floats(s["before"]["box"])), "before box");
+            Assert.That(CssBox(Part("face")), Is.EqualTo(Floats(s["face"]["box"])), "face box");
+
+            var before = Part("before").GetComponent<UiBox>();
+            Assert.That(UiValue.Hex(before.fillTop), Is.EqualTo(Hex((string)s["before"]["background"])), "before color");
+
+            var face = Part("face").GetComponent<UiBox>();
+            var grad = Regex.Matches((string)s["face"]["background-image"], @"rgba?\([^)]+\)").Cast<Match>().Select(m => Hex(m.Value)).ToArray();
+            Assert.That(new[] { UiValue.Hex(face.fillTop), UiValue.Hex(face.fillBottom) }, Is.EqualTo(grad), "face gradient");
+            Assert.That(face.radius, Is.EqualTo(float.Parse(((string)s["face"]["radius"]).Replace("px", ""))), "radius");
+
+            var filter = (string)s["face"]["filter"];
+            Assert.That(face.brightness, Is.EqualTo(filter == "none" ? 1f : float.Parse(Regex.Match(filter, @"[\d.]+").Value)).Within(1e-4f), "brightness");
+
+            var shadowText = (string)s["face"]["box-shadow"];
+            var html = shadowText == "none" ? new string[0] : Regex.Split(shadowText, @",(?![^(]*\))").Select(x =>
+            {
+                var col = Regex.Match(x, @"rgba?\([^)]+\)").Value;
+                var n = Regex.Matches(x.Replace(col, ""), @"-?[\d.]+px").Cast<Match>().Select(m => m.Value.Replace("px", "")).ToArray();
+                return $"{n[0]} {n[1]} {n[2]} {n[3]} {Hex(col)}";
+            }).ToArray();
+            var unity = face.shadows.Select(x => $"{x.x} {x.y} {x.blur} {x.spread} {UiValue.Hex(x.color)}").ToArray();
+            Assert.That(unity, Is.EqualTo(html), "face shadows");
+
+            var label = Part("label").GetComponent<TextMeshProUGUI>();
+            Assert.That(UiValue.Hex(label.color), Is.EqualTo(Hex((string)s["label"]["color"])), "label color");
+
+            var anim = (string)s["face"]["animation-name"];
+            var on = button.States;
+            var playing = button.GetComponents<UiBehaviour>().Where(b => b.Matches(on)).Select(b => b.GetType() == typeof(PressBehavior) ? "press" : b.GetType().Name).ToArray();
+            Assert.That(playing, Is.EqualTo(anim == "none" ? new string[0] : new[] { anim }), "behavior");
+        }
+
+        // ---------- errors and warnings ----------
+        static UiTokenSet Tokens(params (string path, string value)[] items)
+        {
+            var set = ScriptableObject.CreateInstance<UiTokenSet>();
+            set.source = "test";
+            set.tokens = items.Select(i => new UiToken { path = i.path, type = "color", value = i.value }).ToList();
+            return set;
+        }
+
+        [Test]
+        public void MissingTokenStopsTheBuild()
+        {
+            var set = ScriptableObject.CreateInstance<UiTokenSet>();
+            set.source = "tokens without button.top";
+            set.tokens = UiJsonImporter.ReadTokens(JObject.Parse(File.ReadAllText($"{Json}/tokens.json"))).Where(t => t.path != "button.top").ToList();
+            var e = Assert.Throws<UiJsonException>(() => UiJsonImporter.BuildComponent($"{Json}/ds-button.manifest.json", set, new List<string>()));
+            Assert.That(e.Message, Does.Contain("No token button.top"));
+            Assert.That(Object.FindObjectsByType<UiStyledButton>(FindObjectsSortMode.None).Count(b => b.transform.parent == null), Is.Zero, "the importer removes its partial object");
+        }
+
+        [Test]
+        public void TokenLoopIsAnError()
+        {
+            var set = Tokens(("a.x", "{a.y}"), ("a.y", "{a.x}"));
+            var e = Assert.Throws<UiJsonException>(() => set.Final("a.x"));
+            Assert.That(e.Message, Does.Contain("Token loop at a.x"));
+        }
+
+        [Test]
+        public void ChainKeepsEachLayer()
+        {
+            var set = AssetDatabase.LoadAssetAtPath<UiTokenSet>($"{UiJsonImporter.BuiltDir}/tokens.asset");
+            Assert.That(set.Chain("button.top"), Is.EqualTo("button.top → sem.action-top → prim.gold-300 = #ffd760"));
+        }
+
+        [Test]
+        public void UnknownBehaviorGivesOneWarningAndBuilds()
+        {
+            var set = AssetDatabase.LoadAssetAtPath<UiTokenSet>($"{UiJsonImporter.BuiltDir}/tokens.asset");
+            var warnings = new List<string>();
+            LogAssert.Expect(LogType.Warning, new Regex("behavior \"wobble\" has no Unity match. Known: press"));
+            var path = UiJsonImporter.BuildComponent($"{Json}/ds-button-wobble.manifest.json", set, warnings);
+            Assert.That(warnings.Count, Is.EqualTo(1));
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            Assert.That(prefab.GetComponent<UiStyledButton>(), Is.Not.Null);
+            Assert.That(prefab.GetComponent<UiBehaviour>(), Is.Null);
+        }
+
+        // ---------- the four defects of the DsSelectable sketches ----------
+        [Test]
+        public void LabelReturnsToItsRestPlace()
+        {
+            var label = Part("label");
+            button.Force(new string[0]);
+            var rest = CssBox(label);
+            button.Force("active");
+            Assert.That(CssBox(label)[1], Is.EqualTo(rest[1] + 8f), "the label moves with the face");
+            button.Force(new string[0]);
+            Assert.That(CssBox(label), Is.EqualTo(rest));
+        }
+
+        [Test]
+        public void PressedFaceMovesDown()
+        {
+            button.Force("active");
+            Assert.That(Part("face").anchoredPosition.y, Is.EqualTo(-8f), "uGUI y goes up, so CSS top 8 is -8");
+            Assert.That(CssBox(Part("face"))[1], Is.EqualTo(8f));
+        }
+
+        PointerEventData Pointer() => new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left };
+
+        [Test]
+        public void HoverReturnsAfterAClick()
+        {
+            button.Force(null);
+            var go = button.gameObject;
+            ExecuteEvents.Execute(go, Pointer(), ExecuteEvents.pointerEnterHandler);
+            ExecuteEvents.Execute(go, Pointer(), ExecuteEvents.pointerDownHandler);
+            Assert.That(button.States, Is.EquivalentTo(new[] { "hover", "active" }));
+            ExecuteEvents.Execute(go, Pointer(), ExecuteEvents.pointerUpHandler);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(go), "the click selects the button");
+            Assert.That(button.States, Is.EquivalentTo(new[] { "hover" }), "selected by a pointer: no focus ring");
+        }
+
+        [Test]
+        public void KeyboardSelectIsFocusVisible()
+        {
+            button.Force(null);
+            EventSystem.current.SetSelectedGameObject(button.gameObject);
+            Assert.That(button.States, Is.EquivalentTo(new[] { "focus-visible" }));
+            Assert.That(Part("face").GetComponent<UiBox>().shadows.Count, Is.EqualTo(2), "ring and shine");
+        }
+    }
+}

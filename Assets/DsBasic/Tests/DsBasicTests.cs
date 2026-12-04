@@ -17,6 +17,14 @@ namespace DsBasic.Tests
         [OneTimeSetUp]
         public void Build() => DsBasicImporter.BuildAll();
 
+        // A dirty scene makes the next test run wait on a hidden save prompt: drop the changes of a test.
+        [TearDown]
+        public void DropSceneChanges()
+        {
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty)
+                UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene);
+        }
+
         static DsTokens Theme(string t) => AssetDatabase.LoadAssetAtPath<DsTokens>(DsBasicImporter.ThemeAsset(t));
         static DsStyles Styles => AssetDatabase.LoadAssetAtPath<DsStyles>(DsBasicImporter.StylesAsset);
         static JObject Samples(string theme) => JObject.Parse(File.ReadAllText($"{DsBasicImporter.JsonDir}/samples-{theme}.json"));
@@ -158,6 +166,34 @@ namespace DsBasic.Tests
                 n++;
             }
             Assert.AreEqual(28, n, "2 rows and 26 swatches");
+        }
+
+        // ---------- an Inspector edit of a token reaches the components at once, in Edit Mode ----------
+        [Test]
+        public void InspectorEditOfATokenAppliesTheComponents()
+        {
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene(DsBasicImporter.GalleryScene);
+            var prim = AssetDatabase.LoadAssetAtPath<DsTokens>(DsBasicImporter.TokensAsset("primitives"));
+            var save = GameObject.Find("ds-button#0").GetComponent<DsBox>();
+            var swatch = GameObject.Find("prim.blue-500").GetComponent<DsBox>();
+            void Set(string value)
+            {
+                var so = new SerializedObject(prim);
+                var entries = so.FindProperty("entries");
+                for (int i = 0; i < entries.arraySize; i++)
+                    if (entries.GetArrayElementAtIndex(i).FindPropertyRelative("name").stringValue == "prim.blue-500")
+                        entries.GetArrayElementAtIndex(i).FindPropertyRelative("value").stringValue = value;
+                so.ApplyModifiedProperties(); // as the Inspector does: this calls OnValidate
+            }
+            try
+            {
+                Set("#e5484d");
+                Assert.AreEqual("#e5484d", prim.Resolve("{prim.blue-500}"), "the cache has the new value");
+                Assert.AreEqual(new Color32(0xe5, 0x48, 0x4d, 255), save.fill, "the button (sem.accent → prim.blue-500)");
+                Assert.AreEqual(new Color32(0xe5, 0x48, 0x4d, 255), swatch.fill, "the swatch of the token page");
+            }
+            finally { Set("#2f6bff"); }
+            Assert.AreEqual(new Color32(0x2f, 0x6b, 0xff, 255), save.fill, "the undo of the edit");
         }
 
         // ---------- the layers stay apart ----------

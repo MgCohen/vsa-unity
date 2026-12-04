@@ -1,0 +1,3 @@
+start: Save fill #2F6BFF
+after the edit to #e5484d: Save fill #2F6BFF, resolve #2f6bff
+after the undo to #2f6bff: Save fill #2F6BFF

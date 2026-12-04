@@ -23,7 +23,25 @@ namespace DsBasic
         Dictionary<string, string> map;
         static readonly Regex Ref = new Regex(@"\{([a-z]+\.[a-z0-9-]+)\}");
 
+        /// <summary>A change of the entries of a set (for example an Inspector edit). The Editor applies the components again.</summary>
+        public static event Action<DsTokens> Changed;
+
         public void Rebuild() => map = null;
+
+        // The Inspector calls OnValidate after each edit. The cache is not serialized, so it keeps the old values until this call.
+        void OnValidate()
+        {
+            Rebuild();
+            Changed?.Invoke(this);
+        }
+
+        /// <summary>True if this set is the given set, or falls back to it.</summary>
+        public bool Uses(DsTokens set)
+        {
+            for (var s = this; s != null; s = s.fallback)
+                if (s == set) return true;
+            return false;
+        }
 
         public bool TryGet(string name, out string value)
         {

@@ -57,11 +57,12 @@ primitives.json             prim.blue-600 = #1f56e0
 | Token page: a column of two rows, a gap in each stack, 26 swatches | Each box and fill equals the browser, light and dark. A stack with no gap: both cases fail. | `TokenPageEqualsTheBrowser` |
 | Captures: Unity against HTML | 27 of 27 sizes equal in each theme. Token page: mean difference 0.2. Components: 1.3 to 7.9 (light), 1.0 to 8.6 (dark) of 255, at the text edges only. Accepted. | `captures/compare.json`, `captures/compare-light.png`, `captures/compare-dark.png` |
 | Touch video through the real uGUI input path | 3 clicks of 3. The theme button changes all components to dark and back. | `captures/unity-touch.mp4`, `unity/RecordTouch.cs` |
+| An Inspector edit of a token reaches the components at once, in Edit Mode | Pass. With no cache clear: the test fails with the old value. | `InspectorEditOfATokenAppliesTheComponents`, `captures/inspector-edit/before-after.png` |
 | A missing theme token stops the build | Pass | `MissingThemeTokenStopsTheBuild` |
 | A theme changes only the semantic layer | Pass | `ThemesChangeOnlyTheSemanticLayer`, `ChainShowsEachLayer` |
 | No component inside a component | Pass | `ComponentsShareAtomsAndStylesNotEachOther` |
 
-Unity tests: 62 of 62 pass (`results/unity-tests.txt`).
+Unity tests: 63 of 63 pass (`results/unity-tests.txt`).
 
 ## Findings
 
@@ -74,6 +75,8 @@ Unity tests: 62 of 62 pass (`results/unity-tests.txt`).
 | The browser places a box at a fractional x (117.67 px). Unity draws at whole pixels. | The capture differences are at the text edges only. The button captures have a higher mean than the title bars (2.9), because the text is a larger part of a small box. |
 | A `file://` page cannot read `cssRules` (cross origin). | `samples.mjs` reads the variable names from the CSS files. |
 | A stack with no width or height kept the default rect size (100 × 100). The token page test found it. | As CSS: no height is the content height. No width is the content width in a parent stack, and the rect width out of a stack. |
+| `DsTokens` keeps a cache of its entries that is not serialized. An Inspector edit did not clear it, and no component knew of the edit. | `DsTokens.OnValidate` clears the cache and sends `Changed`. `DsTokensWatcher` (Editor) applies each component and swatch in the open scenes that uses the set. |
+| A scene that a test makes dirty makes the next test run wait on a hidden save prompt (time-out). | A `TearDown` opens an empty scene after a test that leaves the scene dirty. |
 | `EditorUtility.CopySerialized` also copies the name. A new instance has an empty name. | `Save` sets the name from the asset path first. |
 
 ## Known gaps
@@ -85,3 +88,4 @@ Unity tests: 62 of 62 pass (`results/unity-tests.txt`).
 - A child of a column stack does not stretch: `align` supports `start`, `center` and `end` only.
 - Box edges have no anti-aliasing on the curves.
 - `focus-visible` in Unity is a select that does not come from the pointer.
+- An edit in a Unity token asset stays in Unity only. The next `dsbasic build` writes the JSON values into the asset again. To keep a Unity palette, make a new theme asset (Create → DsBasic → Tokens) with the primitives as its fallback.

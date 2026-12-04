@@ -1,63 +1,64 @@
 FULL NAME                                       STATUS  DURATION   MESSAGE  STACK TRACE
-DsBasic.Tests.DsBasicTests.ChainShowsEachLayer  Passed  0.0111906           
-DsBasic.Tests.DsBasicTests.ComponentsShareAtomsAndStylesNotEachOther  Passed  0.0009839           
-DsBasic.Tests.DsBasicTests.HigherRankWinsThenFileOrder  Passed  0.0006913           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#0 normal  Passed  0.0151838           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#0 hover  Passed  0.005248            
-DsBasic.Tests.DsBasicTests.Instance light ds-button#0 active  Passed  0.0050078           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#0 focus-visible  Passed  0.0059859           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#0 disabled  Passed  0.0047496           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#0 active+focus-visible  Passed  0.0059297           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#1 normal  Passed  0.004552            
-DsBasic.Tests.DsBasicTests.Instance light ds-button#1 hover  Passed  0.0046197           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#1 active  Passed  0.006516            
-DsBasic.Tests.DsBasicTests.Instance light ds-button#1 focus-visible  Passed  0.0053698           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#1 disabled  Passed  0.0048871           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#1 active+focus-visible  Passed  0.0088279           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#2 normal  Passed  0.0078542           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#2 hover  Passed  0.0121933           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#2 active  Passed  0.0079472           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#2 focus-visible  Passed  0.0089567           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#2 disabled  Passed  0.0087894           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#2 active+focus-visible  Passed  0.0067921           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#3 normal  Passed  0.0053096           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#3 hover  Passed  0.0067648           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#3 active  Passed  0.0050852           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#3 focus-visible  Passed  0.005112            
-DsBasic.Tests.DsBasicTests.Instance light ds-button#3 disabled  Passed  0.0061629           
-DsBasic.Tests.DsBasicTests.Instance light ds-button#3 active+focus-visible  Passed  0.009766            
-DsBasic.Tests.DsBasicTests.Instance light ds-title-bar#4 normal  Passed  0.0078529           
-DsBasic.Tests.DsBasicTests.Instance light ds-title-bar#5 normal  Passed  0.0076085           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#0 normal  Passed  0.0200377           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#0 hover  Passed  0.0168688           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#0 active  Passed  0.0199673           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#0 focus-visible  Passed  0.0103622           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#0 disabled  Passed  0.0101511           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#0 active+focus-visible  Passed  0.0094811           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#1 normal  Passed  0.006104            
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#1 hover  Passed  0.0052337           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#1 active  Passed  0.0052359           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#1 focus-visible  Passed  0.0060338           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#1 disabled  Passed  0.0051435           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#1 active+focus-visible  Passed  0.0074927           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#2 normal  Passed  0.0078976           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#2 hover  Passed  0.0064482           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#2 active  Passed  0.0049321           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#2 focus-visible  Passed  0.0047105           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#2 disabled  Passed  0.0080449           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#2 active+focus-visible  Passed  0.0142023           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#3 normal  Passed  0.0048489           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#3 hover  Passed  0.0060759           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#3 active  Passed  0.0055159           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#3 focus-visible  Passed  0.0050126           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#3 disabled  Passed  0.0071981           
-DsBasic.Tests.DsBasicTests.Instance dark ds-button#3 active+focus-visible  Passed  0.0050386           
-DsBasic.Tests.DsBasicTests.Instance dark ds-title-bar#4 normal  Passed  0.0067688           
-DsBasic.Tests.DsBasicTests.Instance dark ds-title-bar#5 normal  Passed  0.004769            
-DsBasic.Tests.DsBasicTests.MissingThemeTokenStopsTheBuild  Passed  0.0045059           
-DsBasic.Tests.DsBasicTests.ThemesChangeOnlyTheSemanticLayer  Passed  0.0035793           
-DsBasic.Tests.DsBasicTests.TokenPageEqualsTheBrowser("light")  Passed  0.0842667           
-DsBasic.Tests.DsBasicTests.TokenPageEqualsTheBrowser("dark")  Passed  0.0782498           
-DsBasic.Tests.DsBasicTests.TokensAndStylesEqualTheBrowser("light")  Passed  0.0150955           
-DsBasic.Tests.DsBasicTests.TokensAndStylesEqualTheBrowser("dark")  Passed  0.0135738           
-DsBasic.Tests.DsBasicTests.VariantSelectsAnotherStyleOrALayoutValue  Passed  0.0038786           
+DsBasic.Tests.DsBasicTests.ChainShowsEachLayer  Passed  0.0118655           
+DsBasic.Tests.DsBasicTests.ComponentsShareAtomsAndStylesNotEachOther  Passed  0.0011142           
+DsBasic.Tests.DsBasicTests.HigherRankWinsThenFileOrder  Passed  0.0006099           
+DsBasic.Tests.DsBasicTests.InspectorEditOfATokenAppliesTheComponents  Passed  0.0942582           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#0 normal  Passed  0.0118194           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#0 hover  Passed  0.0044914           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#0 active  Passed  0.0043905           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#0 focus-visible  Passed  0.0048126           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#0 disabled  Passed  0.004351            
+DsBasic.Tests.DsBasicTests.Instance light ds-button#0 active+focus-visible  Passed  0.0044243           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#1 normal  Passed  0.0041946           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#1 hover  Passed  0.0074788           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#1 active  Passed  0.0127089           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#1 focus-visible  Passed  0.0042732           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#1 disabled  Passed  0.0042569           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#1 active+focus-visible  Passed  0.0043198           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#2 normal  Passed  0.0041726           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#2 hover  Passed  0.0042111           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#2 active  Passed  0.004031            
+DsBasic.Tests.DsBasicTests.Instance light ds-button#2 focus-visible  Passed  0.0040414           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#2 disabled  Passed  0.0042859           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#2 active+focus-visible  Passed  0.004023            
+DsBasic.Tests.DsBasicTests.Instance light ds-button#3 normal  Passed  0.0042102           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#3 hover  Passed  0.0073495           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#3 active  Passed  0.0054561           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#3 focus-visible  Passed  0.0085248           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#3 disabled  Passed  0.0042054           
+DsBasic.Tests.DsBasicTests.Instance light ds-button#3 active+focus-visible  Passed  0.0043354           
+DsBasic.Tests.DsBasicTests.Instance light ds-title-bar#4 normal  Passed  0.0041002           
+DsBasic.Tests.DsBasicTests.Instance light ds-title-bar#5 normal  Passed  0.0037364           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#0 normal  Passed  0.0043238           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#0 hover  Passed  0.0040298           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#0 active  Passed  0.004737            
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#0 focus-visible  Passed  0.0042657           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#0 disabled  Passed  0.0041257           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#0 active+focus-visible  Passed  0.0042007           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#1 normal  Passed  0.0070754           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#1 hover  Passed  0.0087751           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#1 active  Passed  0.0039614           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#1 focus-visible  Passed  0.0041283           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#1 disabled  Passed  0.0039377           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#1 active+focus-visible  Passed  0.0041509           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#2 normal  Passed  0.0039724           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#2 hover  Passed  0.0039082           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#2 active  Passed  0.0041713           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#2 focus-visible  Passed  0.0042627           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#2 disabled  Passed  0.0039986           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#2 active+focus-visible  Passed  0.0039219           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#3 normal  Passed  0.0041223           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#3 hover  Passed  0.0073384           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#3 active  Passed  0.0089437           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#3 focus-visible  Passed  0.0043654           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#3 disabled  Passed  0.0042653           
+DsBasic.Tests.DsBasicTests.Instance dark ds-button#3 active+focus-visible  Passed  0.0042344           
+DsBasic.Tests.DsBasicTests.Instance dark ds-title-bar#4 normal  Passed  0.0037627           
+DsBasic.Tests.DsBasicTests.Instance dark ds-title-bar#5 normal  Passed  0.0036906           
+DsBasic.Tests.DsBasicTests.MissingThemeTokenStopsTheBuild  Passed  0.0026973           
+DsBasic.Tests.DsBasicTests.ThemesChangeOnlyTheSemanticLayer  Passed  0.002408            
+DsBasic.Tests.DsBasicTests.TokenPageEqualsTheBrowser("light")  Passed  0.0492526           
+DsBasic.Tests.DsBasicTests.TokenPageEqualsTheBrowser("dark")  Passed  0.0427536           
+DsBasic.Tests.DsBasicTests.TokensAndStylesEqualTheBrowser("light")  Passed  0.0064979           
+DsBasic.Tests.DsBasicTests.TokensAndStylesEqualTheBrowser("dark")  Passed  0.0051582           
+DsBasic.Tests.DsBasicTests.VariantSelectsAnotherStyleOrALayoutValue  Passed  0.0016544           

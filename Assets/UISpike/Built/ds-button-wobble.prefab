@@ -137,7 +137,7 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!1 &5863233535511450850
+--- !u!1 &6452955779846535215
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -145,23 +145,23 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5403786650703756519}
-  - component: {fileID: 3446228293791568131}
-  - component: {fileID: 7549814905504943004}
+  - component: {fileID: 6468126130195985224}
+  - component: {fileID: 1544817680341370623}
+  - component: {fileID: 1535615959244632518}
   m_Layer: 0
-  m_Name: before
+  m_Name: lip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!224 &5403786650703756519
+--- !u!224 &6468126130195985224
 RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5863233535511450850}
+  m_GameObject: {fileID: 6452955779846535215}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -174,21 +174,21 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -0, y: 96}
   m_Pivot: {x: 0.5, y: 0}
---- !u!222 &3446228293791568131
+--- !u!222 &1544817680341370623
 CanvasRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5863233535511450850}
+  m_GameObject: {fileID: 6452955779846535215}
   m_CullTransparentMesh: 1
---- !u!114 &7549814905504943004
+--- !u!114 &1535615959244632518
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5863233535511450850}
+  m_GameObject: {fileID: 6452955779846535215}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 145597ef261e88b40873d0d715aabfb5, type: 3}
@@ -324,7 +324,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5403786650703756519}
+  - {fileID: 6468126130195985224}
   - {fileID: 1169437848194833078}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -415,15 +415,15 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   component: ds-button-wobble
-  tokens: {fileID: 11400000, guid: 83992d30b544b7147891fbea83cda37b, type: 2}
+  tokens: {fileID: 11400000, guid: e6781bc62c04b014aa9b283d7e87c16d, type: 2}
   font: {fileID: 11400000, guid: 94046fe0d66defa448c9889624adc00a, type: 2}
   parts:
   - id: root
     parent: 
     rect: {fileID: 8508221881700206931}
-  - id: before
+  - id: lip
     parent: root
-    rect: {fileID: 5403786650703756519}
+    rect: {fileID: 6468126130195985224}
   - id: face
     parent: root
     rect: {fileID: 1169437848194833078}
@@ -434,124 +434,124 @@ MonoBehaviour:
   - part: root
     state: 
     not: []
-    rank: {x: 0, y: 1, z: 0}
+    rank: 0
     order: 0
     set:
     - name: width
-      value: '{button.width}'
+      value: '{width}'
     - name: height
-      value: calc({button.face-height} + {button.depth})
+      value: calc({face-height} + {depth})
     - name: radius
-      value: '{button.radius}'
+      value: '{radius}'
     - name: background
       value: transparent
     - name: font-family
-      value: '{button.font}'
+      value: '{font}'
     - name: font-weight
-      value: '{button.font-weight}'
+      value: '{font-weight}'
     - name: font-size
-      value: '{button.font-size}'
+      value: '{font-size}'
     - name: letter-spacing
-      value: '{button.letter-spacing}'
+      value: '{letter-spacing}'
     - name: text-transform
       value: uppercase
     - name: color
-      value: '{button.label}'
-  - part: before
-    state: 
+      value: '{label}'
+  - part: root
+    state: disabled
     not: []
-    rank: {x: 0, y: 1, z: 1}
+    rank: 1
     order: 1
     set:
-    - name: inset-left
-      value: 0
+    - name: color
+      value: '{disabled-label}'
+  - part: lip
+    state: 
+    not: []
+    rank: 0
+    order: 2
+    set:
     - name: inset-right
       value: 0
     - name: inset-bottom
       value: 0
+    - name: inset-left
+      value: 0
     - name: height
-      value: '{button.face-height}'
+      value: '{face-height}'
     - name: radius
-      value: '{button.radius}'
+      value: '{radius}'
     - name: background
-      value: '{button.lip}'
+      value: '{lip}'
+  - part: lip
+    state: disabled
+    not: []
+    rank: 1
+    order: 3
+    set:
+    - name: background
+      value: '{disabled-lip}'
   - part: face
     state: 
     not: []
-    rank: {x: 0, y: 1, z: 0}
-    order: 2
+    rank: 0
+    order: 4
     set:
-    - name: inset-left
+    - name: inset-top
       value: 0
     - name: inset-right
       value: 0
-    - name: inset-top
+    - name: inset-left
       value: 0
     - name: height
-      value: '{button.face-height}'
-    - name: align-y
-      value: center
+      value: '{face-height}'
     - name: align-x
       value: center
+    - name: align-y
+      value: center
     - name: radius
-      value: '{button.radius}'
+      value: '{radius}'
     - name: background
-      value: gradient(down, {button.top}, {button.bottom})
+      value: gradient(down, {top}, {bottom})
     - name: inset-shadow
-      value: 0|{button.shine-height}|0|0|{button.shine}
+      value: 0|{shine-height}|0|0|{shine}
   - part: face
     state: hover
     not:
     - disabled
-    rank: {x: 0, y: 4, z: 0}
-    order: 3
+    rank: 2
+    order: 5
     set:
     - name: brightness
-      value: '{button.hover-brightness}'
+      value: '{hover-brightness}'
   - part: face
     state: active
     not:
     - disabled
-    rank: {x: 0, y: 4, z: 0}
-    order: 4
+    rank: 2
+    order: 6
     set:
     - name: inset-top
-      value: calc({button.depth} - {button.depth-pressed})
+      value: calc({depth} - {depth-pressed})
     - name: inset-shadow
       value: none
   - part: face
     state: focus-visible
     not: []
-    rank: {x: 0, y: 3, z: 0}
-    order: 5
+    rank: 1
+    order: 7
     set:
     - name: inset-shadow
-      value: 0|0|0|{button.focus-width}|{button.focus};0|calc({button.shine-height} + {button.focus-width})|0|0|{button.shine}
-  - part: root
-    state: disabled
-    not: []
-    rank: {x: 0, y: 2, z: 0}
-    order: 6
-    set:
-    - name: color
-      value: '{button.disabled-label}'
+      value: 0|0|0|{focus-width}|{focus};0|calc({shine-height} + {focus-width})|0|0|{shine}
   - part: face
     state: disabled
     not: []
-    rank: {x: 0, y: 3, z: 0}
-    order: 7
-    set:
-    - name: background
-      value: gradient(down, {button.disabled-top}, {button.disabled-bottom})
-    - name: inset-shadow
-      value: 0|{button.shine-height}|0|0|rgba(255, 255, 255, 0.5)
-    - name: brightness
-      value: 1
-  - part: before
-    state: disabled
-    not: []
-    rank: {x: 0, y: 2, z: 1}
+    rank: 1
     order: 8
     set:
     - name: background
-      value: '{button.disabled-lip}'
+      value: gradient(down, {disabled-top}, {disabled-bottom})
+    - name: inset-shadow
+      value: 0|{shine-height}|0|0|rgba(255, 255, 255, 0.5)
+    - name: brightness
+      value: 1

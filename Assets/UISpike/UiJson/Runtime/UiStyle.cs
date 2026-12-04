@@ -12,14 +12,15 @@ namespace UiJson
         public string value;
     }
 
-    /// <summary>One L2 patch: part + state condition → property values. The values keep the token references.</summary>
+    /// <summary>One patch of a style: part + state key → property values. The values keep the token references.
+    /// rank = the number of conditions in the state key ("active !disabled" = 2). A higher rank wins, then the later patch.</summary>
     [Serializable]
     public sealed class UiPatch
     {
         public string part;
         public string state;
         public string[] not = Array.Empty<string>();
-        public Vector3Int rank;
+        public int rank;
         public int order;
         public List<UiProp> set = new List<UiProp>();
     }

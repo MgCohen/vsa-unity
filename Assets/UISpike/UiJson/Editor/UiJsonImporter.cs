@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text;
 using Newtonsoft.Json.Linq;
 using TMPro;
 using UnityEditor;
@@ -13,13 +14,15 @@ using UnityEngine.UI;
 
 namespace UiJson.Editor
 {
-    /// <summary>Reads the component JSON in Assets/UISpike/Json and builds Unity assets from it:
-    /// tokens.json → UiTokenSet, *.manifest.json → prefab, screen.json → scene.
+    /// <summary>Reads the layer files in Assets/UISpike/Json and builds Unity assets from them:
+    /// primitives.json + themes/&lt;t&gt;.json → theme set, styles/&lt;s&gt;.json → style set,
+    /// components/&lt;c&gt;.json → prefab, screen.json → scene.
     /// Each name maps to a Unity type or asset. A name with no match gives a warning or an error.</summary>
     public static class UiJsonImporter
     {
         public const string JsonDir = "Assets/UISpike/Json";
         public const string BuiltDir = "Assets/UISpike/Built";
+        public const string DefaultTheme = "default";
         const string Tag = "[UiJson]";
 
         public sealed class Result
@@ -35,12 +38,13 @@ namespace UiJson.Editor
         {
             var result = new Result();
             Directory.CreateDirectory(BuiltDir);
-            var tokens = BuildTokens($"{JsonDir}/tokens.json", $"{BuiltDir}/tokens.asset");
-            result.built.Add(AssetDatabase.GetAssetPath(tokens));
-            foreach (var path in Directory.GetFiles(JsonDir, "*.manifest.json").OrderBy(x => x))
-                result.built.Add(BuildComponent(path.Replace('\\', '/'), tokens, result.warnings));
             var screen = $"{JsonDir}/screen.json";
-            if (File.Exists(screen)) result.built.Add(BuildScreen(screen, tokens, result.warnings));
+            var themeName = File.Exists(screen) ? (string)JObject.Parse(File.ReadAllText(screen))["theme"] ?? DefaultTheme : DefaultTheme;
+            var theme = BuildTheme(themeName);
+            result.built.Add(AssetDatabase.GetAssetPath(theme));
+            foreach (var path in Directory.GetFiles($"{JsonDir}/components", "*.json").OrderBy(x => x))
+                result.built.Add(BuildComponent(path.Replace('\\', '/'), theme, result.warnings));
+            if (File.Exists(screen)) result.built.Add(BuildScreen(screen, theme, result.warnings));
             AssetDatabase.SaveAssets();
             return result;
         }
@@ -51,96 +55,141 @@ namespace UiJson.Editor
             Debug.LogWarning($"{Tag} {text}");
         }
 
-        // ---------- L3 tokens ----------
-        public static UiTokenSet BuildTokens(string jsonPath, string assetPath)
+        // ---------- theme: primitives + one theme ----------
+        public static string ThemeAsset(string theme) => $"{BuiltDir}/theme-{theme}.asset";
+        public static string StyleAsset(string style) => $"{BuiltDir}/style-{style}.asset";
+
+        public static UiTokenSet BuildTheme(string theme)
         {
-            var root = JObject.Parse(File.ReadAllText(jsonPath));
-            var set = AssetDatabase.LoadAssetAtPath<UiTokenSet>(assetPath);
-            bool isNew = set == null;
-            if (isNew) set = ScriptableObject.CreateInstance<UiTokenSet>();
-            set.source = jsonPath;
-            set.tokens = ReadTokens(root);
-            set.Rebuild();
+            var themePath = $"{JsonDir}/themes/{theme}.json";
+            if (!File.Exists(themePath)) throw new UiJsonException($"No theme file {themePath}");
+            var set = ScriptableObject.CreateInstance<UiTokenSet>();
+            set.source = $"primitives.json + themes/{theme}.json";
+            set.tokens = ReadThemeTokens(theme);
             foreach (var t in set.tokens) set.Final(t.path); // a missing target or a loop stops the build here
-            if (isNew) AssetDatabase.CreateAsset(set, assetPath); else EditorUtility.SetDirty(set);
-            return set;
+            return Save(set, ThemeAsset(theme));
         }
 
+        public static List<UiToken> ReadThemeTokens(string theme) =>
+            ReadTokens(JObject.Parse(File.ReadAllText($"{JsonDir}/primitives.json")))
+                .Concat(ReadTokens(JObject.Parse(File.ReadAllText($"{JsonDir}/themes/{theme}.json")))).ToList();
+
+        /// <summary>DTCG groups → tokens "group.name". A font family list becomes "A, B".</summary>
         public static List<UiToken> ReadTokens(JObject root)
         {
             var list = new List<UiToken>();
             foreach (var group in root.Properties())
             foreach (var item in ((JObject)group.Value).Properties())
-            {
-                var v = item.Value["$value"];
-                string value = v is JArray arr ? string.Join(", ", arr.Select(x => (string)x))
-                    : v.Type == JTokenType.Float || v.Type == JTokenType.Integer ? Convert.ToString(((JValue)v).Value, CultureInfo.InvariantCulture)
-                    : (string)v;
-                list.Add(new UiToken { path = $"{group.Name}.{item.Name}", type = (string)item.Value["$type"], value = value });
-            }
+                list.Add(new UiToken { path = $"{group.Name}.{item.Name}", type = (string)item.Value["$type"], value = Text(item.Value["$value"]) });
             return list;
         }
 
-        // ---------- L0, L1, L2, L4: one component ----------
-        public static string BuildComponent(string manifestPath, UiTokenSet tokens, List<string> warnings)
+        static string Text(JToken v) =>
+            v is JArray arr ? string.Join(", ", arr.Select(x => (string)x))
+            : v.Type == JTokenType.Float || v.Type == JTokenType.Integer ? Convert.ToString(((JValue)v).Value, CultureInfo.InvariantCulture)
+            : (string)v;
+
+        // An existing asset keeps its GUID, so the prefabs that refer to it stay correct.
+        static UiTokenSet Save(UiTokenSet set, string assetPath)
         {
-            var decl = (JObject)JObject.Parse(File.ReadAllText(manifestPath))["modules"][0]["declarations"][0];
-            var name = (string)decl["name"];
-            var ui = (JObject)decl["ui"];
-            if ((string)ui["extends"] != "html:button")
-                throw new UiJsonException($"{name}: extends \"{ui["extends"]}\" has no Unity match. Known: html:button.");
+            var asset = AssetDatabase.LoadAssetAtPath<UiTokenSet>(assetPath);
+            if (asset == null) { AssetDatabase.CreateAsset(set, assetPath); asset = set; }
+            else { EditorUtility.CopySerialized(set, asset); UnityEngine.Object.DestroyImmediate(set); EditorUtility.SetDirty(asset); }
+            asset.Rebuild();
+            return asset;
+        }
+
+        // ---------- component + its style ----------
+        public static string BuildComponent(string componentPath, UiTokenSet theme, List<string> warnings)
+        {
+            var json = JObject.Parse(File.ReadAllText(componentPath));
+            var name = (string)json["component"];
+            if ((string)json["extends"] != "html:button")
+                throw new UiJsonException($"{name}: extends \"{json["extends"]}\" has no Unity match. Known: html:button.");
+
+            var styleName = (string)json["style"];
+            var stylePath = $"{JsonDir}/styles/{styleName}.json";
+            if (!File.Exists(stylePath)) throw new UiJsonException($"{name}: no style file {stylePath}");
+            var style = JObject.Parse(File.ReadAllText(stylePath));
+            if ((string)style["for"] != name) Warn(warnings, $"{name}: style \"{styleName}\" is for \"{style["for"]}\".");
 
             var parts = new List<UiPart>();
-            var textParts = new HashSet<string>();
-            var rootGo = MakeNode((JObject)ui["anatomy"], null, null, parts, textParts);
+            var rootGo = MakeNode(json["parts"], null, null, parts);
             rootGo.name = name;
-            try { return BuildParts(name, manifestPath, ui, rootGo, parts, textParts, tokens, warnings); }
+            try { return BuildParts(name, (string)json["slot"], styleName, stylePath, style, rootGo, parts, theme, warnings); }
             catch { UnityEngine.Object.DestroyImmediate(rootGo); throw; }
         }
 
-        static string BuildParts(string name, string manifestPath, JObject ui, GameObject rootGo, List<UiPart> parts, HashSet<string> textParts, UiTokenSet tokens, List<string> warnings)
+        // parts: "id" (a leaf) or { "id": [children] }
+        static GameObject MakeNode(JToken node, Transform parent, string parentId, List<UiPart> parts)
         {
+            var id = node is JObject o ? o.Properties().Single().Name : (string)node;
+            var go = new GameObject(id, typeof(RectTransform));
+            if (parent != null) go.transform.SetParent(parent, false);
+            parts.Add(new UiPart { id = id, parent = parentId, rect = (RectTransform)go.transform });
+            if (node is JObject obj)
+                foreach (var child in (JArray)obj[id]) MakeNode(child, go.transform, id, parts);
+            return go;
+        }
 
-            // L2 patches: check parts, properties and token references
+        static string BuildParts(string name, string slot, string styleName, string stylePath, JObject style, GameObject rootGo,
+            List<UiPart> parts, UiTokenSet theme, List<string> warnings)
+        {
+            // the style set: local tokens, then the theme
+            var set = ScriptableObject.CreateInstance<UiTokenSet>();
+            set.source = $"styles/{styleName}.json";
+            set.fallback = theme;
+            set.tokens = ((JObject)style["tokens"]).Properties().Select(p => new UiToken { path = p.Name, value = Text(p.Value) }).ToList();
+            foreach (var t in set.tokens) set.Final(t.path);
+
+            // patches: part → state key → properties
             var patches = new List<UiPatch>();
+            var behaviors = new List<(string part, string state, string[] not, string value)>();
             var boxParts = new HashSet<string>();
             int order = 0;
-            foreach (JObject p in ui["styles"])
+            foreach (var partProp in ((JObject)style["parts"]).Properties())
             {
-                var partId = (string)p["on"];
+                var partId = partProp.Name;
                 if (parts.All(x => x.id != partId))
-                    throw new UiJsonException($"{name}: a patch is on the unknown part \"{partId}\" ({manifestPath})");
-                var rank = (JArray)p["rank"];
-                var patch = new UiPatch
+                    throw new UiJsonException($"{name}: style \"{styleName}\" has the unknown part \"{partId}\" ({stylePath})");
+                foreach (var keyProp in ((JObject)partProp.Value).Properties())
                 {
-                    part = partId,
-                    state = (string)p["if"]?["state"],
-                    not = p["if"]?["not"]?.Select(x => (string)x).ToArray() ?? Array.Empty<string>(),
-                    rank = new Vector3Int((int)rank[0], (int)rank[1], (int)rank[2]),
-                    order = order++,
-                };
-                foreach (var prop in ((JObject)p["set"]).Properties())
-                {
-                    if (!UiProperties.Known.TryGetValue(prop.Name, out var group))
+                    var words = keyProp.Name.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                    var states = words.Where(w => !w.StartsWith("!")).ToArray();
+                    if (states.Length > 1) throw new UiJsonException($"{name}: state key \"{keyProp.Name}\" has more than one state ({stylePath})");
+                    var patch = new UiPatch
                     {
-                        Warn(warnings, $"{name}: style property \"{prop.Name}\" has no Unity applier. Patch skipped for it. ({manifestPath})");
-                        continue;
+                        part = partId,
+                        state = states.FirstOrDefault(),
+                        not = words.Where(w => w.StartsWith("!")).Select(w => w.Substring(1)).ToArray(),
+                        rank = words.Length,
+                        order = order++,
+                    };
+                    foreach (var prop in ((JObject)keyProp.Value).Properties())
+                    {
+                        var value = Text(prop.Value);
+                        if (prop.Name == "behavior") { behaviors.Add((partId, patch.state, patch.not, value)); continue; }
+                        foreach (var (longName, longValue) in Expand(prop.Name, value))
+                        {
+                            if (!UiProperties.Known.TryGetValue(longName, out var group))
+                            {
+                                Warn(warnings, $"{name}: style property \"{longName}\" has no Unity applier. Patch skipped for it. ({stylePath})");
+                                continue;
+                            }
+                            if (group == UiProperties.Box) boxParts.Add(partId);
+                            set.Resolve(longValue); // a missing token stops the build with its path
+                            patch.set.Add(new UiProp { name = longName, value = longValue });
+                        }
                     }
-                    if (group == UiProperties.Box) boxParts.Add(partId);
-                    string value = prop.Value is JArray shadows
-                        ? (shadows.Count == 0 ? "none" : string.Join(";", shadows.Select(s => $"{s["x"]}|{s["y"]}|{s["blur"]}|{s["spread"]}|{s["color"]}")))
-                        : (string)prop.Value;
-                    tokens.Resolve(value); // a missing token stops the build with its path
-                    patch.set.Add(new UiProp { name = prop.Name, value = value });
+                    patches.Add(patch);
                 }
-                patches.Add(patch);
             }
 
             // graphics: a box for each part with box properties, a text for the slot part
             foreach (var part in parts)
             {
                 if (boxParts.Contains(part.id)) part.rect.gameObject.AddComponent<UiBox>();
-                if (textParts.Contains(part.id))
+                if (part.id == slot)
                 {
                     var t = part.rect.gameObject.AddComponent<TextMeshProUGUI>();
                     t.text = "Label";
@@ -148,37 +197,39 @@ namespace UiJson.Editor
                 }
             }
 
-            var button = rootGo.AddComponent<UiStyledButton>();
-            button.component = name;
-            button.tokens = tokens;
-            button.parts = parts;
-            button.patches = patches;
-            button.transition = Selectable.Transition.None;
-            button.font = FindFont(name, patches, tokens, warnings);
-            var firstBox = parts.Select(x => x.rect.GetComponent<UiBox>()).FirstOrDefault(x => x != null);
-            button.targetGraphic = firstBox;
-
-            // L4 behaviors
+            // behaviors
             var known = TypeCache.GetTypesWithAttribute<UiBehaviorAttribute>()
                 .ToDictionary(t => ((UiBehaviorAttribute)Attribute.GetCustomAttribute(t, typeof(UiBehaviorAttribute))).Name);
-            foreach (JObject b in ui["behaviors"] ?? new JArray())
+            foreach (var b in behaviors)
             {
-                var bName = (string)b["name"];
-                if (!known.TryGetValue(bName, out var type))
+                var w = Split(b.value, ' ');   // "press {press-duration} ease-out"
+                if (!known.TryGetValue(w[0], out var type))
                 {
-                    Warn(warnings, $"{name}: behavior \"{bName}\" has no Unity match. Known: {string.Join(", ", known.Keys.OrderBy(x => x))}. ({manifestPath})");
+                    Warn(warnings, $"{name}: behavior \"{w[0]}\" has no Unity match. Known: {string.Join(", ", known.Keys.OrderBy(x => x))}. ({stylePath})");
                     continue;
                 }
                 var c = (UiBehaviour)rootGo.AddComponent(type);
-                c.part = (string)b["on"];
-                c.state = (string)b["if"]?["state"];
-                c.not = b["if"]?["not"]?.Select(x => (string)x).ToArray() ?? Array.Empty<string>();
-                c.duration = (string)b["duration"];
-                c.easing = (string)b["easing"];
-                tokens.Resolve(c.duration);
+                c.part = b.part;
+                c.state = b.state;
+                c.not = b.not;
+                c.duration = w.Count > 1 ? w[1] : "0s";
+                c.easing = w.Count > 2 ? w[2] : "ease";
+                set.Resolve(c.duration);
             }
 
+            // all references resolve: now the style set can replace the saved one
+            set = Save(set, StyleAsset(styleName));
+
+            var button = rootGo.AddComponent<UiStyledButton>();
+            button.component = name;
+            button.tokens = set;
+            button.parts = parts;
+            button.patches = patches;
+            button.transition = Selectable.Transition.None;
+            button.font = FindFont(name, patches, set, warnings);
+            button.targetGraphic = parts.Select(x => x.rect.GetComponent<UiBox>()).FirstOrDefault(x => x != null);
             button.Restyle();
+
             var path = $"{BuiltDir}/{name}.prefab";
             PrefabUtility.SaveAsPrefabAsset(rootGo, path);
             UnityEngine.Object.DestroyImmediate(rootGo);
@@ -186,16 +237,54 @@ namespace UiJson.Editor
             return path;
         }
 
-        static GameObject MakeNode(JObject node, Transform parent, string parentId, List<UiPart> parts, HashSet<string> textParts)
+        /// <summary>Style shorthands → the longhand properties of UiProperties.Known.
+        /// inset "t r b l" ("auto" = no value), align "x [y]", inset-shadow "x y [blur [spread]] color, ..." → "x|y|blur|spread|color;...".</summary>
+        public static IEnumerable<(string, string)> Expand(string name, string value)
         {
-            var id = (string)node["id"];
-            var go = new GameObject(id, typeof(RectTransform));
-            if (parent != null) go.transform.SetParent(parent, false);
-            parts.Add(new UiPart { id = id, parent = parentId, rect = (RectTransform)go.transform });
-            if (node["slot"] != null) textParts.Add(id);
-            foreach (JObject child in node["children"] ?? new JArray())
-                MakeNode(child, go.transform, id, parts, textParts);
-            return go;
+            switch (name)
+            {
+                case "inset":
+                    var v = Split(value, ' ');
+                    var sides = new[] { "top", "right", "bottom", "left" };
+                    for (int i = 0; i < 4; i++) if (v[i] != "auto") yield return ($"inset-{sides[i]}", v[i]);
+                    break;
+                case "align":
+                    var a = Split(value, ' ');
+                    yield return ("align-x", a[0]);
+                    yield return ("align-y", a.Count > 1 ? a[1] : a[0]);
+                    break;
+                case "inset-shadow":
+                    if (value == "none") { yield return (name, "none"); break; }
+                    var shadows = Split(value, ',').Select(one =>
+                    {
+                        var w = Split(one, ' ');
+                        var color = w[w.Count - 1];
+                        string At(int i) => i < w.Count - 1 ? w[i] : "0";
+                        return $"{At(0)}|{At(1)}|{At(2)}|{At(3)}|{color}";
+                    });
+                    yield return (name, string.Join(";", shadows));
+                    break;
+                default:
+                    yield return (name, value);
+                    break;
+            }
+        }
+
+        /// <summary>Splits a text at a separator that is not inside parentheses.</summary>
+        public static List<string> Split(string text, char separator)
+        {
+            var parts = new List<string>();
+            var sb = new StringBuilder();
+            int depth = 0;
+            foreach (var ch in text)
+            {
+                if (ch == '(') depth++;
+                if (ch == ')') depth--;
+                if (ch == separator && depth == 0) { parts.Add(sb.ToString()); sb.Clear(); }
+                else sb.Append(ch);
+            }
+            parts.Add(sb.ToString());
+            return parts.Select(x => x.Trim()).Where(x => x.Length > 0).ToList();
         }
 
         // font-family + font-weight → a TMP font asset named "<family>-<weight name> SDF"
@@ -216,21 +305,24 @@ namespace UiJson.Editor
             return font;
         }
 
-        // ---------- L5 screen ----------
+        // ---------- screen ----------
         public const string ScreenScene = BuiltDir + "/UiJsonScreen.unity";
 
         public static string BuildScreen(string jsonPath, UiTokenSet tokens, List<string> warnings)
         {
             var json = JObject.Parse(File.ReadAllText(jsonPath));
             var size = (JArray)json["size"];
+            // NewScene unloads the assets that no open scene refers to. A theme set made in this build is one of them.
+            var tokensPath = AssetDatabase.GetAssetPath(tokens);
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            if (!string.IsNullOrEmpty(tokensPath)) tokens = AssetDatabase.LoadAssetAtPath<UiTokenSet>(tokensPath);
 
             var cam = new GameObject("Main Camera", typeof(Camera)).GetComponent<Camera>();
             cam.tag = "MainCamera";
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = Color.black;
             cam.orthographic = true;
-            var es = new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+            new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
 
             var canvasGo = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             var canvas = canvasGo.GetComponent<Canvas>();

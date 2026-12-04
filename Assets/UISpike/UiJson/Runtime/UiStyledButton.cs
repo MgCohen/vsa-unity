@@ -13,7 +13,7 @@ namespace UiJson
     public sealed class UiStyledButton : Button
     {
         public string component;
-        public UiTokenSet tokens;
+        public UiTokenSet tokens;   // the style set; its fallback is the theme set
         public TMP_FontAsset font;
         public List<UiPart> parts = new List<UiPart>();
         public List<UiPatch> patches = new List<UiPatch>();
@@ -55,7 +55,7 @@ namespace UiJson
             var values = new Dictionary<string, Dictionary<string, string>>();
             foreach (var p in patches
                          .Where(p => string.IsNullOrEmpty(p.state) || (on.Contains(p.state) && !p.not.Any(on.Contains)))
-                         .OrderBy(p => p.rank.x).ThenBy(p => p.rank.y).ThenBy(p => p.rank.z).ThenBy(p => p.order))
+                         .OrderBy(p => p.rank).ThenBy(p => p.order))
             {
                 if (!values.TryGetValue(p.part, out var d)) values[p.part] = d = new Dictionary<string, string>();
                 foreach (var kv in p.set) d[kv.name] = kv.value;

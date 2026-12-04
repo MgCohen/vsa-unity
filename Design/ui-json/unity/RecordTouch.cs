@@ -63,7 +63,7 @@ async System.Threading.Tasks.Task Shot()
     int f = Time.frameCount;
     await Wait.Until(() => Time.frameCount > f);
     var states = string.Join(", ", button.States);
-    capText.text = $"built from ds-button.manifest.json\nstates: {(states.Length == 0 ? "none" : states)}   onClick: {clicks}";
+    capText.text = $"built from components/ds-button.json\nstates: {(states.Length == 0 ? "none" : states)}   onClick: {clicks}";
     ScreenCapture.CaptureScreenshot($"{Dir}/f{frame:D4}.png");
     f = Time.frameCount;
     await Wait.Until(() => Time.frameCount > f + 1);

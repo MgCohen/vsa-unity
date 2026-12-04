@@ -26,7 +26,7 @@
 }
 
 /* the lip: a face-shaped block, offset down by the depth */
-.ds-button::before {
+.ds-button::before { /* part: lip */
   content: "";
   position: absolute;
   left: 0;

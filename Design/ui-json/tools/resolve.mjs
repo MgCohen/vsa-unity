@@ -6,14 +6,15 @@ export function flatTokens(tree) {
   return flat;
 }
 
-export function makeResolver(flat) {
+// local: the tokens of a style (name -> value). A local name has no dot; it is found first.
+export function makeResolver(flat, local = {}) {
   const token = (path, seen = new Set()) => {
     if (seen.has(path)) throw new Error(`Token loop at ${path}`);
     seen.add(path);
-    const t = flat[path];
-    if (!t) throw new Error(`No token ${path}`);
-    const m = typeof t.$value === 'string' && t.$value.match(/^\{([^}]+)\}$/);
-    return m ? token(m[1], seen) : t.$value;
+    const value = path in local ? local[path] : flat[path]?.$value;
+    if (value === undefined) throw new Error(`No token ${path}`);
+    const m = typeof value === 'string' && value.match(/^\{([^}]+)\}$/);
+    return m ? token(m[1], seen) : value;
   };
   // Replaces each {ref} in a text with its value; then evaluates calc() with px.
   const text = v => {
@@ -41,21 +42,58 @@ export function color(s) {
   return s;
 }
 
-// Applies the patches of one state. A patch with a higher rank wins; for the same rank, the later patch wins.
-// state: one name, or names joined with "+". useRank false = file order only (for the cascade test).
-export function partsFor(manifest, flat, state, useRank = true) {
-  const on = new Set(state.split('+'));
-  const decl = manifest.modules[0].declarations[0];
-  const r = makeResolver(flat);
-  const applies = p => !p.if || (on.has(p.if.state) && !(p.if.not ?? []).some(n => on.has(n)));
-  const cmp = (a, b) => a.rank[0] - b.rank[0] || a.rank[1] - b.rank[1] || a.rank[2] - b.rank[2];
-  const patches = decl.ui.styles.map((p, i) => ({ ...p, i })).filter(applies).sort((a, b) => (useRank ? cmp(a, b) : 0) || a.i - b.i);
-  const parts = {};
-  for (const p of patches) {
-    const part = parts[p.on] ??= {};
-    for (const [k, v] of Object.entries(p.set))
-      part[k] = k === 'inset-shadow' ? v.map(s => Object.fromEntries(Object.entries(s).map(([a, b]) => [a, r.text(b)]))) : r.text(v);
+// Splits a text at a separator that is not inside parentheses.
+export const split = (text, sep) => {
+  const parts = ['']; let depth = 0;
+  for (const ch of text) {
+    if (ch === '(') depth++; if (ch === ')') depth--;
+    if (ch === sep && depth === 0) parts.push(''); else parts[parts.length - 1] += ch;
   }
-  const behaviors = decl.ui.behaviors.filter(applies).map(b => ({ name: b.name, on: b.on, duration: r.text(b.duration), easing: b.easing }));
+  return parts.map(x => x.trim()).filter(Boolean);
+};
+
+// Shorthands of the style -> the longhand properties. "auto" means: no value.
+export function expand(set) {
+  const out = {};
+  for (const [k, v] of Object.entries(set)) {
+    if (k === 'inset') {
+      const [t, r, b, l] = split(v, ' ');
+      for (const [side, x] of [['top', t], ['right', r], ['bottom', b], ['left', l]]) if (x !== 'auto') out[`inset-${side}`] = x;
+    } else if (k === 'align') {
+      const [x, y = x] = split(v, ' '); out['align-x'] = x; out['align-y'] = y;
+    } else if (k === 'inset-shadow') {
+      out[k] = v === 'none' ? [] : split(v, ',').map(one => {
+        const w = split(one, ' '); const color = w.pop(); const [x, y, blur = '0', spread = '0'] = w;
+        return { x, y, blur, spread, color };
+      });
+    } else out[k] = v;
+  }
+  return out;
+}
+
+// The rank of a state key ("active !disabled") is the number of its conditions.
+export const parseKey = key => {
+  const words = key.split(' ').filter(Boolean);
+  return { state: words.find(w => !w.startsWith('!')), not: words.filter(w => w.startsWith('!')).map(w => w.slice(1)), rank: words.length };
+};
+
+// Applies the patches of one state. More conditions win; for the same number, the later patch wins.
+// state: one name, or names joined with "+". useRank false = file order only (for the cascade test).
+export function partsFor(style, flat, state, useRank = true) {
+  const on = new Set(state.split('+'));
+  const r = makeResolver(flat, style.tokens);
+  const patches = [];
+  for (const [part, keys] of Object.entries(style.parts))
+    for (const [key, set] of Object.entries(keys)) patches.push({ part, ...parseKey(key), set: expand(set), i: patches.length });
+  const applies = p => !p.state || (on.has(p.state) && !p.not.some(n => on.has(n)));
+  const active = patches.filter(applies).sort((a, b) => (useRank ? a.rank - b.rank : 0) || a.i - b.i);
+  const parts = {}; const behaviors = [];
+  for (const p of active) {
+    const part = parts[p.part] ??= {};
+    for (const [k, v] of Object.entries(p.set)) {
+      if (k === 'behavior') { const [name, duration, easing] = split(v, ' '); behaviors.push({ name, on: p.part, duration: r.text(duration), easing }); continue; }
+      part[k] = k === 'inset-shadow' ? v.map(s => Object.fromEntries(Object.entries(s).map(([a, b]) => [a, r.text(b)]))) : r.text(v);
+    }
+  }
   return { parts, behaviors };
 }

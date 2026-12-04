@@ -10,9 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89ec17a4de054fd48b065638c14006ff, type: 3}
-  m_Name: tokens
+  m_Name: theme-default
   m_EditorClassIdentifier: UiJson.Runtime::UiJson.UiTokenSet
-  source: Assets/UISpike/Json/tokens.json
+  source: primitives.json + themes/default.json
+  fallback: {fileID: 0}
   tokens:
   - path: prim.gold-200
     type: color
@@ -125,72 +126,3 @@ MonoBehaviour:
   - path: sem.motion-fast
     type: duration
     value: '{prim.duration-2}'
-  - path: button.width
-    type: dimension
-    value: 320px
-  - path: button.face-height
-    type: dimension
-    value: 96px
-  - path: button.depth
-    type: dimension
-    value: '{prim.size-3}'
-  - path: button.depth-pressed
-    type: dimension
-    value: '{prim.size-1}'
-  - path: button.radius
-    type: dimension
-    value: '{sem.radius-control}'
-  - path: button.shine-height
-    type: dimension
-    value: 6px
-  - path: button.focus-width
-    type: dimension
-    value: 5px
-  - path: button.top
-    type: color
-    value: '{sem.action-top}'
-  - path: button.bottom
-    type: color
-    value: '{sem.action-bottom}'
-  - path: button.lip
-    type: color
-    value: '{sem.action-depth}'
-  - path: button.shine
-    type: color
-    value: '{sem.action-shine}'
-  - path: button.label
-    type: color
-    value: '{sem.on-action}'
-  - path: button.hover-brightness
-    type: number
-    value: 1.08
-  - path: button.focus
-    type: color
-    value: '{sem.focus}'
-  - path: button.disabled-top
-    type: color
-    value: '{sem.disabled-top}'
-  - path: button.disabled-bottom
-    type: color
-    value: '{sem.disabled-bottom}'
-  - path: button.disabled-lip
-    type: color
-    value: '{sem.disabled-depth}'
-  - path: button.disabled-label
-    type: color
-    value: '{sem.on-disabled}'
-  - path: button.font
-    type: fontFamily
-    value: '{sem.font-ui}'
-  - path: button.font-weight
-    type: fontWeight
-    value: '{prim.font-weight-strong}'
-  - path: button.font-size
-    type: dimension
-    value: 40px
-  - path: button.letter-spacing
-    type: dimension
-    value: 2px
-  - path: button.press-duration
-    type: duration
-    value: '{sem.motion-fast}'

@@ -7,8 +7,8 @@ import { flatTokens, partsFor, color } from './resolve.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const read = f => JSON.parse(readFileSync(join(here, '..', 'out', f), 'utf8'));
-const flat = flatTokens(read('tokens.json'));
-const manifest = read('ds-button.manifest.json');
+const flat = { ...flatTokens(read('primitives.json')), ...flatTokens(read('themes/default.json')) };
+const style = read(`styles/${read('components/ds-button.json').style}.json`);
 const samples = read('samples.json');
 
 const shadows = s => s === 'none' ? [] : s.split(/,(?![^(]*\))/).map(x => {
@@ -23,12 +23,12 @@ const check = (state, what, json, html) => {
   rows.push({ state, what, json, html, ok });
 };
 for (const [state, s] of Object.entries(samples.states)) {
-  const { parts, behaviors } = partsFor(manifest, flat, state, useRank);
-  const root = parts.root, face = parts.face, before = parts.before;
+  const { parts, behaviors } = partsFor(style, flat, state, useRank);
+  const root = parts.root, face = parts.face, lip = parts.lip;
   check(state, 'root size', [root.width, root.height], s.root.box.slice(2));
   check(state, 'label color', color(String(root.color)), color(s.label.color));
-  check(state, 'before box', [before['inset-left'], root.height - before['inset-bottom'] - before.height, root.width - before['inset-left'] - before['inset-right'], before.height], s.before.box);
-  check(state, 'before color', before.background, color(s.before.background));
+  check(state, 'lip box', [lip['inset-left'], root.height - lip['inset-bottom'] - lip.height, root.width - lip['inset-left'] - lip['inset-right'], lip.height], s.lip.box);
+  check(state, 'lip color', lip.background, color(s.lip.background));
   check(state, 'face box', [face['inset-left'], face['inset-top'], root.width - face['inset-left'] - face['inset-right'], face.height], s.face.box);
   const g = s.face['background-image'].match(/rgba?\([^)]+\)/g).map(color);
   check(state, 'face gradient', [face.background.from, face.background.to], g);

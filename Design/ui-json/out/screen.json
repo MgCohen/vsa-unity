@@ -1,10 +1,7 @@
 {
   "screen": "screen",
-  "size": [
-    1920,
-    1080
-  ],
-  "tokens": "tokens.json",
+  "size": [1920, 1080],
+  "theme": "default",
   "background": "radial-gradient(circle at 50% 40%, {sem.backdrop-center}, {sem.backdrop-mid} 55%, {sem.backdrop-edge})",
   "nodes": [
     {

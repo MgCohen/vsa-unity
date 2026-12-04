@@ -1,0 +1,21 @@
+{
+  "sem": {
+    "action-top": {"$type": "color", "$value": "{prim.gold-300}"},
+    "action-bottom": {"$type": "color", "$value": "{prim.gold-500}"},
+    "action-depth": {"$type": "color", "$value": "{prim.gold-800}"},
+    "action-shine": {"$type": "color", "$value": "{prim.gold-200}"},
+    "on-action": {"$type": "color", "$value": "{prim.ink-900}"},
+    "disabled-top": {"$type": "color", "$value": "{prim.gray-200}"},
+    "disabled-bottom": {"$type": "color", "$value": "{prim.gray-400}"},
+    "disabled-depth": {"$type": "color", "$value": "{prim.gray-700}"},
+    "on-disabled": {"$type": "color", "$value": "{prim.gray-600}"},
+    "focus": {"$type": "color", "$value": "{prim.sky-300}"},
+    "backdrop-center": {"$type": "color", "$value": "{prim.violet-600}"},
+    "backdrop-mid": {"$type": "color", "$value": "{prim.night-800}"},
+    "backdrop-edge": {"$type": "color", "$value": "{prim.night-950}"},
+    "radius-control": {"$type": "dimension", "$value": "{prim.radius-lg}"},
+    "screen-margin": {"$type": "dimension", "$value": "{prim.size-16}"},
+    "font-ui": {"$type": "fontFamily", "$value": "{prim.font-ui}"},
+    "motion-fast": {"$type": "duration", "$value": "{prim.duration-2}"}
+  }
+}

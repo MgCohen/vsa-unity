@@ -1,0 +1,24 @@
+{
+  "prim": {
+    "gold-200": {"$type": "color", "$value": "#fff0b8"},
+    "gold-300": {"$type": "color", "$value": "#ffd760"},
+    "gold-500": {"$type": "color", "$value": "#f5a300"},
+    "gold-800": {"$type": "color", "$value": "#8f4f00"},
+    "ink-900": {"$type": "color", "$value": "#3a1d00"},
+    "gray-200": {"$type": "color", "$value": "#e4e4e4"},
+    "gray-400": {"$type": "color", "$value": "#a7a7a7"},
+    "gray-600": {"$type": "color", "$value": "#6b6b6b"},
+    "gray-700": {"$type": "color", "$value": "#545454"},
+    "sky-300": {"$type": "color", "$value": "#7fe0ff"},
+    "night-950": {"$type": "color", "$value": "#0d0b24"},
+    "night-800": {"$type": "color", "$value": "#2a2166"},
+    "violet-600": {"$type": "color", "$value": "#5b3cc4"},
+    "radius-lg": {"$type": "dimension", "$value": "22px"},
+    "size-1": {"$type": "dimension", "$value": "4px"},
+    "size-3": {"$type": "dimension", "$value": "12px"},
+    "size-16": {"$type": "dimension", "$value": "64px"},
+    "font-ui": {"$type": "fontFamily", "$value": ["Inter", "sans-serif"]},
+    "font-weight-strong": {"$type": "fontWeight", "$value": 600},
+    "duration-2": {"$type": "duration", "$value": "80ms"}
+  }
+}

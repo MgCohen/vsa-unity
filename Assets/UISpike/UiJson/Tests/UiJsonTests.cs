@@ -73,11 +73,11 @@ namespace UiJson.Tests
             var root = (RectTransform)button.transform;
 
             Assert.That(new[] { root.sizeDelta.x, root.sizeDelta.y }, Is.EqualTo(Floats(s["root"]["box"]).Skip(2).ToArray()), "root size");
-            Assert.That(CssBox(Part("before")), Is.EqualTo(Floats(s["before"]["box"])), "before box");
+            Assert.That(CssBox(Part("lip")), Is.EqualTo(Floats(s["lip"]["box"])), "lip box");
             Assert.That(CssBox(Part("face")), Is.EqualTo(Floats(s["face"]["box"])), "face box");
 
-            var before = Part("before").GetComponent<UiBox>();
-            Assert.That(UiValue.Hex(before.fillTop), Is.EqualTo(Hex((string)s["before"]["background"])), "before color");
+            var lip = Part("lip").GetComponent<UiBox>();
+            Assert.That(UiValue.Hex(lip.fillTop), Is.EqualTo(Hex((string)s["lip"]["background"])), "lip color");
 
             var face = Part("face").GetComponent<UiBox>();
             var grad = Regex.Matches((string)s["face"]["background-image"], @"rgba?\([^)]+\)").Cast<Match>().Select(m => Hex(m.Value)).ToArray();
@@ -115,15 +115,19 @@ namespace UiJson.Tests
             return set;
         }
 
+        static UiTokenSet Theme => AssetDatabase.LoadAssetAtPath<UiTokenSet>(UiJsonImporter.ThemeAsset(UiJsonImporter.DefaultTheme));
+
         [Test]
-        public void MissingTokenStopsTheBuild()
+        public void MissingThemeTokenStopsTheBuild()
         {
             var set = ScriptableObject.CreateInstance<UiTokenSet>();
-            set.source = "tokens without button.top";
-            set.tokens = UiJsonImporter.ReadTokens(JObject.Parse(File.ReadAllText($"{Json}/tokens.json"))).Where(t => t.path != "button.top").ToList();
-            var e = Assert.Throws<UiJsonException>(() => UiJsonImporter.BuildComponent($"{Json}/ds-button.manifest.json", set, new List<string>()));
-            Assert.That(e.Message, Does.Contain("No token button.top"));
+            set.source = "a theme without sem.action-top";
+            set.tokens = UiJsonImporter.ReadThemeTokens(UiJsonImporter.DefaultTheme).Where(t => t.path != "sem.action-top").ToList();
+            var e = Assert.Throws<UiJsonException>(() => UiJsonImporter.BuildComponent($"{Json}/components/ds-button.json", set, new List<string>()));
+            Assert.That(e.Message, Does.Contain("No token sem.action-top"));
             Assert.That(Object.FindObjectsByType<UiStyledButton>(FindObjectsSortMode.None).Count(b => b.transform.parent == null), Is.Zero, "the importer removes its partial object");
+            var saved = AssetDatabase.LoadAssetAtPath<UiTokenSet>(UiJsonImporter.StyleAsset("button"));
+            Assert.That(saved.fallback, Is.EqualTo(Theme), "a failed build does not change the saved style set");
         }
 
         [Test]
@@ -137,17 +141,17 @@ namespace UiJson.Tests
         [Test]
         public void ChainKeepsEachLayer()
         {
-            var set = AssetDatabase.LoadAssetAtPath<UiTokenSet>($"{UiJsonImporter.BuiltDir}/tokens.asset");
-            Assert.That(set.Chain("button.top"), Is.EqualTo("button.top → sem.action-top → prim.gold-300 = #ffd760"));
+            var style = AssetDatabase.LoadAssetAtPath<UiTokenSet>(UiJsonImporter.StyleAsset("button"));
+            Assert.That(button.tokens, Is.EqualTo(style), "the button uses its style set");
+            Assert.That(style.Chain("top"), Is.EqualTo("top → sem.action-top → prim.gold-300 = #ffd760"));
         }
 
         [Test]
         public void UnknownBehaviorGivesOneWarningAndBuilds()
         {
-            var set = AssetDatabase.LoadAssetAtPath<UiTokenSet>($"{UiJsonImporter.BuiltDir}/tokens.asset");
             var warnings = new List<string>();
             LogAssert.Expect(LogType.Warning, new Regex("behavior \"wobble\" has no Unity match. Known: press"));
-            var path = UiJsonImporter.BuildComponent($"{Json}/ds-button-wobble.manifest.json", set, warnings);
+            var path = UiJsonImporter.BuildComponent($"{Json}/components/ds-button-wobble.json", Theme, warnings);
             Assert.That(warnings.Count, Is.EqualTo(1));
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             Assert.That(prefab.GetComponent<UiStyledButton>(), Is.Not.Null);

@@ -48,7 +48,7 @@ const READ = `(() => {
   const bf = cs(b, '::before');
   return {
     root: { box: [R.x, R.y, R.width, R.height], color: cs(b).color, 'font-size': cs(b).fontSize, 'letter-spacing': cs(b).letterSpacing, 'text-transform': cs(b).textTransform, 'font-weight': cs(b).fontWeight },
-    before: { box: [parseFloat(bf.left), R.height - parseFloat(bf.bottom) - parseFloat(bf.height), R.width - parseFloat(bf.left) - parseFloat(bf.right), parseFloat(bf.height)], background: bf.backgroundColor, radius: bf.borderTopLeftRadius },
+    lip: { box: [parseFloat(bf.left), R.height - parseFloat(bf.bottom) - parseFloat(bf.height), R.width - parseFloat(bf.left) - parseFloat(bf.right), parseFloat(bf.height)], background: bf.backgroundColor, radius: bf.borderTopLeftRadius },
     face: { box: rel(face), 'background-image': cs(face).backgroundImage, 'box-shadow': cs(face).boxShadow, filter: cs(face).filter, radius: cs(face).borderTopLeftRadius, 'animation-name': cs(face).animationName, 'animation-duration': cs(face).animationDuration },
     label: { box: rel(label), color: cs(label).color },
   };

@@ -1,0 +1,8 @@
+{
+  "component": "ds-button",
+  "extends": "html:button",
+  "parts": { "root": ["lip", { "face": ["label"] }] },
+  "slot": "label",
+  "states": ["hover", "active", "focus-visible", "disabled"],
+  "style": "button"
+}

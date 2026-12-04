@@ -18,11 +18,14 @@ namespace UiJson
         public UiJsonException(string message) : base(message) { }
     }
 
-    /// <summary>The L3 tokens of tokens.json. A value is a literal or an alias "{group.name}".
+    /// <summary>A set of tokens. A value is a literal or an alias "{path}".
+    /// A theme set holds primitives.json + themes/*.json ("prim.gold-300", "sem.action-top").
+    /// A style set holds the local tokens of a style ("top") and uses the theme set as its fallback.
     /// The set keeps the aliases, so a change of one primitive changes each token that refers to it.</summary>
     public sealed class UiTokenSet : ScriptableObject
     {
         public string source;
+        public UiTokenSet fallback;
         public List<UiToken> tokens = new List<UiToken>();
 
         static readonly Regex Alias = new Regex(@"^\{([^}]+)\}$");
@@ -31,16 +34,25 @@ namespace UiJson
 
         public void Rebuild() => map = null;
 
-        UiToken Get(string path)
+        Dictionary<string, UiToken> Map
         {
-            if (map == null)
+            get
             {
+                if (map != null) return map;
                 map = new Dictionary<string, UiToken>();
                 foreach (var t in tokens) map[t.path] = t;
+                return map;
             }
-            if (!map.TryGetValue(path, out var token))
-                throw new UiJsonException($"No token {path} in {source}");
-            return token;
+        }
+
+        string Sources => fallback == null ? source : $"{source} + {fallback.Sources}";
+
+        /// <summary>This set first, then the fallback.</summary>
+        UiToken Get(string path)
+        {
+            for (var set = this; set != null; set = set.fallback)
+                if (set.Map.TryGetValue(path, out var token)) return token;
+            throw new UiJsonException($"No token {path} in {Sources}");
         }
 
         /// <summary>Follows the aliases to the token that has a value.</summary>
@@ -48,7 +60,7 @@ namespace UiJson
 
         UiToken Final(string path, HashSet<string> seen)
         {
-            if (!seen.Add(path)) throw new UiJsonException($"Token loop at {path} in {source}");
+            if (!seen.Add(path)) throw new UiJsonException($"Token loop at {path} in {Sources}");
             var t = Get(path);
             var m = Alias.Match(t.value);
             return m.Success ? Final(m.Groups[1].Value, seen) : t;
@@ -61,7 +73,7 @@ namespace UiJson
             var seen = new HashSet<string>();
             while (true)
             {
-                if (!seen.Add(path)) throw new UiJsonException($"Token loop at {path} in {source}");
+                if (!seen.Add(path)) throw new UiJsonException($"Token loop at {path} in {Sources}");
                 var t = Get(path);
                 var m = Alias.Match(t.value);
                 if (!m.Success) return string.Join(" → ", parts.ToArray()) + (parts.Count > 0 ? " → " : "") + path + " = " + t.value;

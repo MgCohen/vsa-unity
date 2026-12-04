@@ -24,6 +24,12 @@
 
   --prim-sky-300: #7fe0ff;
 
+  --prim-mint-200: #d6fff0;
+  --prim-mint-300: #6ff2c2;
+  --prim-mint-500: #14b88a;
+  --prim-mint-800: #0a5e48;
+  --prim-pine-950: #032b22;
+
   --prim-night-950: #0d0b24;
   --prim-night-800: #2a2166;
   --prim-violet-600: #5b3cc4;
@@ -86,4 +92,15 @@
   --button-font-size: 40px;
   --button-letter-spacing: 2px;
   --button-press-duration: var(--sem-motion-fast);
+}
+
+/* ---------- Theme: mint ----------
+   A theme changes semantic tokens only. Put data-theme on the html element:
+   the component tokens on :root refer to the semantic tokens of that element. */
+[data-theme="mint"] {
+  --sem-action-top: var(--prim-mint-300);
+  --sem-action-bottom: var(--prim-mint-500);
+  --sem-action-depth: var(--prim-mint-800);
+  --sem-action-shine: var(--prim-mint-200);
+  --sem-on-action: var(--prim-pine-950);
 }

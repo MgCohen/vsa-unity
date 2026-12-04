@@ -20,7 +20,7 @@ namespace UiJson.Tests
         const string Json = UiJsonImporter.JsonDir;
         GameObject canvasGo, esGo;
         UiStyledButton button;
-        static JObject samples;
+        static readonly Dictionary<string, JObject> samples = new Dictionary<string, JObject>();
 
         [SetUp]
         public void SetUp()
@@ -45,8 +45,17 @@ namespace UiJson.Tests
             Object.DestroyImmediate(esGo);
         }
 
-        static JObject Samples => samples ??= JObject.Parse(File.ReadAllText($"{Json}/samples.json"));
-        static IEnumerable<string> SampleStates => Samples["states"].Cast<JProperty>().Select(p => p.Name);
+        static readonly string[] Themes = { "default", "mint" };
+
+        static JObject Samples(string theme)
+        {
+            if (!samples.TryGetValue(theme, out var s))
+                samples[theme] = s = JObject.Parse(File.ReadAllText($"{Json}/samples{(theme == "default" ? "" : "-" + theme)}.json"));
+            return s;
+        }
+
+        static IEnumerable<TestCaseData> SampleStates => Themes.SelectMany(t =>
+            Samples(t)["states"].Cast<JProperty>().Select(p => new TestCaseData(t, p.Name)));
 
         RectTransform Part(string id) => button.parts.First(p => p.id == id).rect;
 
@@ -66,10 +75,12 @@ namespace UiJson.Tests
 
         // ---------- step 4 and 5: the Unity values equal the browser samples ----------
         [TestCaseSource(nameof(SampleStates))]
-        public void ValuesEqualBrowserSamples(string state)
+        public void ValuesEqualBrowserSamples(string theme, string state)
         {
+            if (theme != UiJsonImporter.DefaultTheme)
+                button.SetTheme(AssetDatabase.LoadAssetAtPath<UiTokenSet>(UiJsonImporter.ThemeAsset(theme)));
             button.Force(state == "normal" ? new string[0] : state.Split('+'));
-            var s = Samples["states"][state];
+            var s = Samples(theme)["states"][state];
             var root = (RectTransform)button.transform;
 
             Assert.That(new[] { root.sizeDelta.x, root.sizeDelta.y }, Is.EqualTo(Floats(s["root"]["box"]).Skip(2).ToArray()), "root size");
@@ -104,6 +115,18 @@ namespace UiJson.Tests
             var on = button.States;
             var playing = button.GetComponents<UiBehaviour>().Where(b => b.Matches(on)).Select(b => b.GetType() == typeof(PressBehavior) ? "press" : b.GetType().Name).ToArray();
             Assert.That(playing, Is.EqualTo(anim == "none" ? new string[0] : new[] { anim }), "behavior");
+        }
+
+        [Test]
+        public void ThemeChangesOnlyTheSemanticLayer()
+        {
+            var face = Part("face").GetComponent<UiBox>();
+            var gold = UiValue.Hex(face.fillTop);
+            button.SetTheme(AssetDatabase.LoadAssetAtPath<UiTokenSet>(UiJsonImporter.ThemeAsset("mint")));
+            Assert.That(button.tokens.Chain("top"), Is.EqualTo("top → sem.action-top → prim.mint-300 = #6ff2c2"));
+            Assert.That(UiValue.Hex(face.fillTop), Is.Not.EqualTo(gold));
+            var style = AssetDatabase.LoadAssetAtPath<UiTokenSet>(UiJsonImporter.StyleAsset("button"));
+            Assert.That(style.fallback, Is.EqualTo(Theme), "the saved style set keeps the default theme");
         }
 
         // ---------- errors and warnings ----------

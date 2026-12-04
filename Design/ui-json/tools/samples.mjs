@@ -1,7 +1,7 @@
 // Records computed values of each part of ds-button, for each state, in headless Edge (CDP).
 // The output is for tests only. Unity never builds from it.
 // Also writes one PNG of the button for each state, and the screen capture.
-// Run: node samples.mjs
+// Run: node samples.mjs [--theme mint]   (default: no data-theme; writes samples.json and captures/html)
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -10,7 +10,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, '..', 'out');
-const shots = join(here, '..', 'captures', 'html');
+const ti = process.argv.indexOf('--theme');
+const theme = ti > 0 ? process.argv[ti + 1] : 'default';
+const suffix = theme === 'default' ? '' : `-${theme}`;
+const shots = join(here, '..', 'captures', `html${suffix}`);
 mkdirSync(shots, { recursive: true });
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const PORT = 9334;
@@ -34,6 +37,7 @@ await send('Page.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
 await send('Page.navigate', { url: `${PAGE}?export=screen` });
 while (!events.includes('Page.loadEventFired')) await sleep(50);
+if (theme !== 'default') await js(`document.documentElement.dataset.theme = '${theme}'`);
 await js('document.fonts.ready.then(() => true)');
 await send('DOM.enable'); await send('CSS.enable');
 const { root: doc } = await send('DOM.getDocument');
@@ -54,7 +58,7 @@ const READ = `(() => {
   };
 })()`;
 
-const samples = { page: 'button-spike/screen.html', component: 'ds-button', states: {} };
+const samples = { page: 'button-spike/screen.html', component: 'ds-button', theme, states: {} };
 for (const [state, list] of Object.entries(STATES)) {
   await send('CSS.forcePseudoState', { nodeId: btnNode, forcedPseudoClasses: list.filter(x => x !== 'disabled') });
   await js(`document.querySelector('.ds-button').disabled = ${list.includes('disabled')}`);
@@ -70,6 +74,6 @@ await sleep(100);
 const screen = await send('Page.captureScreenshot', { format: 'png' });
 writeFileSync(join(shots, 'screen.png'), Buffer.from(screen.data, 'base64'));
 
-writeFileSync(join(out, 'samples.json'), JSON.stringify(samples, null, 2) + '\n');
-console.log(`states ${Object.keys(samples.states).length}, box ${samples.states.normal.root.box.join(' ')}`);
+writeFileSync(join(out, `samples${suffix}.json`), JSON.stringify(samples, null, 2) + '\n');
+console.log(`theme ${theme}, states ${Object.keys(samples.states).length}, box ${samples.states.normal.root.box.join(' ')}`);
 ws.close(); edge.kill();

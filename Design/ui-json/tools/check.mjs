@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const files = ['primitives.json', 'themes/default.json', 'styles/button.json', 'components/ds-button.json', 'screen.json'];
+const files = ['primitives.json', 'themes/default.json', 'themes/mint.json', 'styles/button.json', 'components/ds-button.json', 'screen.json'];
 let failed = 0;
 function diff(a, b, path, out) {
   if (typeof a !== typeof b || Array.isArray(a) !== Array.isArray(b) || (a === null) !== (b === null)) { out.push(`${path}: ${JSON.stringify(a)} != ${JSON.stringify(b)}`); return; }

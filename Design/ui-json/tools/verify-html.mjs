@@ -7,9 +7,12 @@ import { flatTokens, partsFor, color } from './resolve.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const read = f => JSON.parse(readFileSync(join(here, '..', 'out', f), 'utf8'));
-const flat = { ...flatTokens(read('primitives.json')), ...flatTokens(read('themes/default.json')) };
+const ti = process.argv.indexOf('--theme');
+const theme = ti > 0 ? process.argv[ti + 1] : 'default';
+const suffix = theme === 'default' ? '' : `-${theme}`;
+const flat = { ...flatTokens(read('primitives.json')), ...flatTokens(read(`themes/${theme}.json`)) };
 const style = read(`styles/${read('components/ds-button.json').style}.json`);
-const samples = read('samples.json');
+const samples = read(`samples${suffix}.json`);
 
 const shadows = s => s === 'none' ? [] : s.split(/,(?![^(]*\))/).map(x => {
   const c = x.match(/rgba?\([^)]+\)/)[0]; const n = x.replace(c, '').match(/-?[\d.]+px/g).map(parseFloat);
@@ -38,7 +41,7 @@ for (const [state, s] of Object.entries(samples.states)) {
   const b = behaviors.find(x => x.on === 'face');
   check(state, 'behavior', b ? [b.name, b.duration] : ['none', 0], [s.face['animation-name'], parseFloat(s.face['animation-duration'])]);
 }
-writeFileSync(join(here, '..', 'out', useRank ? 'verify-html.json' : 'verify-html-no-rank.json'), JSON.stringify({ fails, rows }, null, 2) + '\n');
+writeFileSync(join(here, '..', 'out', `verify-html${useRank ? '' : '-no-rank'}${suffix}.json`), JSON.stringify({ fails, rows }, null, 2) + '\n');
 for (const r of rows) if (!r.ok) console.log(`FAIL ${r.state} ${r.what}: json ${JSON.stringify(r.json)} html ${JSON.stringify(r.html)}`);
-console.log(`${rows.length - fails} of ${rows.length} checks pass`);
+console.log(`theme ${theme}: ${rows.length - fails} of ${rows.length} checks pass`);
 process.exit(fails ? 1 : 0);

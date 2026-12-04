@@ -1,6 +1,6 @@
 // Static extractor: reads tokens.css, button.css and screen.html, and writes one file for each layer:
 //   primitives.json      prim.*  raw values (DTCG)
-//   themes/default.json  sem.*   meaning -> primitive (DTCG)
+//   themes/<t>.json      sem.*   meaning -> primitive (DTCG); one complete file for each theme
 //   styles/<name>.json   the look: local tokens and the patches of each part and state
 //   components/<c>.json  the structure: parts, slot, states, style name
 // The output keeps references ({group.name} or a local {name}), never resolved values. No browser.
@@ -86,7 +86,16 @@ function typeOf(name, raw) {
 }
 const tokensCss = postcss.parse(readFileSync(join(src, 'tokens.css'), 'utf8'));
 tokensCss.walkAtRules(r => report.skippedRules.push({ file: 'tokens.css', rule: `@${r.name}`, reason: 'font file; Unity has its own font asset' }));
+// :root holds each token. A [data-theme="<name>"] rule changes semantic tokens only.
+const themeRules = {};
+tokensCss.walkRules(rule => {
+  if (rule.selector === ':root') return;
+  const m = rule.selector.match(/^\[data-theme="([\w-]+)"\]$/);
+  if (!m) { report.skippedRules.push({ file: 'tokens.css', rule: rule.selector, reason: 'not :root and not a theme' }); return; }
+  themeRules[m[1]] = rule;
+});
 tokensCss.walkDecls(/^--/, d => {
+  if (d.parent.selector !== ':root') return;
   const path = tokenPath(d.prop); const raw = d.value.trim();
   const alias = raw.match(/^var\((--[\w-]+)\)$/);
   let entry;
@@ -103,6 +112,18 @@ tokensCss.walkDecls(/^--/, d => {
   const [g, n] = path.split('.');
   (tokens.tree[g] ??= {})[n] = entry;
 });
+const themes = { [THEME]: tokens.tree[SEMANTIC] };
+for (const [name, rule] of Object.entries(themeRules)) {
+  const sem = { ...tokens.tree[SEMANTIC] };
+  rule.walkDecls(/^--/, d => {
+    const path = tokenPath(d.prop); const alias = d.value.trim().match(/^var\((--[\w-]+)\)$/);
+    if (!path.startsWith(`${SEMANTIC}.`) || !(path in tokens.flat) || !alias) {
+      report.unknown.push({ where: `theme ${name}`, name: d.prop, reason: 'a theme changes an existing semantic token to a reference' }); return;
+    }
+    sem[path.slice(SEMANTIC.length + 1)] = { $type: tokens.flat[path].$type, $value: `{${tokenPath(alias[1])}}` };
+  });
+  themes[name] = sem;
+}
 const styleGroups = Object.keys(tokens.tree).filter(g => g !== PRIMITIVES && g !== SEMANTIC);
 if (styleGroups.length !== 1) report.unknown.push({ where: 'token groups', value: styleGroups, reason: 'one component group expected' });
 styleGroup = styleGroups[0];
@@ -296,10 +317,10 @@ const screen = {
 for (const f of ['tokens.json', `${COMPONENT}.manifest.json`]) rmSync(join(out, f), { force: true }); // old one-file layout
 const write = (f, o) => { mkdirSync(dirname(join(out, f)), { recursive: true }); writeFileSync(join(out, f), fmt(o) + '\n'); };
 write('primitives.json', { [PRIMITIVES]: tokens.tree[PRIMITIVES] });
-write(`themes/${THEME}.json`, { [SEMANTIC]: tokens.tree[SEMANTIC] });
+for (const [name, sem] of Object.entries(themes)) write(`themes/${name}.json`, { [SEMANTIC]: sem });
 write(`styles/${styleGroup ?? style.style}.json`, style);
 write(`components/${COMPONENT}.json`, component);
 write('screen.json', screen);
 write('extract-report.json', report);
-console.log(`primitives ${Object.keys(tokens.tree[PRIMITIVES]).length}, theme ${Object.keys(tokens.tree[SEMANTIC]).length}, style tokens ${Object.keys(styleTokens).length}, patches ${rules.length}`);
+console.log(`primitives ${Object.keys(tokens.tree[PRIMITIVES]).length}, themes ${Object.keys(themes).join(' ')}, style tokens ${Object.keys(styleTokens).length}, patches ${rules.length}`);
 console.log(`ignored ${report.ignored.length}, skipped rules ${report.skippedRules.length}, unknown ${report.unknown.length}, unmapped vars ${report.unmappedVars.length}, rank conflicts ${report.rankConflicts.length}`);

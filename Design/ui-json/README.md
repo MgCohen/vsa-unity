@@ -6,8 +6,8 @@ Four layer files describe `ds-button` as a chain of references. HTML writes the 
 |---|---|---|---|
 | `components/ds-button.json` | Component | Parts, slot, states, style name | 8 |
 | `styles/button.json` | Style | Local tokens, and the properties of each part and state | 51 |
-| `themes/default.json` | Theme | `sem.*` → `prim.*` (DTCG) | 21 |
-| `primitives.json` | Primitives | `prim.*` raw values (DTCG) | 24 |
+| `themes/default.json`, `themes/mint.json` | Theme | `sem.*` → `prim.*` (DTCG). Each theme file is complete. | 21 each |
+| `primitives.json` | Primitives | `prim.*` raw values (DTCG) | 29 |
 
 ```
 components/ds-button.json   "style": "button"            parts: root → lip, face → label
@@ -25,21 +25,22 @@ A style patch has a state key: `""` (base), `"hover !disabled"`, `"focus-visible
 |---|---|---|
 | 1.1 Each `var()` has a token path | 0 unmapped | `out/extract-report.json`, `unmappedVars` |
 | 1.2 Each rule has a patch or a reason | 9 patches, 13 ignored declarations, 2 skipped rules, each with a reason | `out/extract-report.json` |
-| 2.1 Extractor output equals the hand-written target | 5 of 5 files equal | `tools/check.mjs`, `expected/`, `out/` |
+| 2.1 Extractor output equals the hand-written target | 6 of 6 files equal | `tools/check.mjs`, `expected/`, `out/` |
 | 2.2 The rank from the state key gives the CSS winner | 0 conflicts with the CSS specificity | `out/extract-report.json`, `rankConflicts` |
 | 3.1 Browser samples | 6 states, real forced pseudo-states | `out/samples.json`, `tools/samples.mjs` |
-| 3.2 Node resolver equals the samples | 60 of 60 | `out/verify-html.json` |
+| 3.2 Node resolver equals the samples | Gold: 60 of 60. Mint: 60 of 60. | `out/verify-html.json`, `out/verify-html-mint.json` |
 | 3.3 Rank rule is necessary | File order only: 59 of 60 (pressed + focused) | `out/verify-html-no-rank.json` |
-| 4.1, 5.1 Unity values equal the samples | 6 of 6 states | `results/unity-tests.txt`, `ValuesEqualBrowserSamples` |
+| 4.1, 5.1 Unity values equal the samples | 12 of 12 (6 states × 2 themes) | `results/unity-tests.txt`, `ValuesEqualBrowserSamples` |
 | 4.2 A missing theme token stops the build, and the saved assets do not change | Pass | `MissingThemeTokenStopsTheBuild` |
-| 5.1 Unity captures match HTML | Mean difference 1.9 to 2.5 of 255 | `captures/compare.json`, `captures/compare-states.png` |
+| 5.1 Unity captures match HTML | Gold: mean difference 1.9 to 2.5 of 255. Mint: 1.9 to 2.5. | `captures/compare.json`, `captures/compare-states.png`, `captures/compare-mint.json`, `captures/compare-states-mint.png` |
+| 7.1 A theme changes only the semantic layer | The same prefab and style, `SetTheme(mint)`: `top → sem.action-top → prim.mint-300 = #6ff2c2`. The saved style set keeps the default theme. | `ThemeChangesOnlyTheSemanticLayer` |
 | 5.2 `wobble` gives one warning, the button builds | Pass | `UnknownBehaviorGivesOneWarningAndBuilds` |
 | 5.3 Touch video through the real input path | Miss: 0 clicks. Tap: 1 click | `captures/unity-touch.mp4`, `unity/RecordTouch.cs` |
 | 5.4 The four sketch defects | 4 tests pass | `LabelReturnsToItsRestPlace`, `PressedFaceMovesDown`, `HoverReturnsAfterAClick`, `KeyboardSelectIsFocusVisible` |
 | 6.1 Unity box equals the browser box | 1536, 908, 320 × 108 in both | `captures/compare.json`, `buttonBox` |
 | 6.2 Screen capture matches HTML | Mean difference 0.04 | `captures/compare.json`, `captures/screen-split.png` |
 
-Unity tests: 14 of 14 pass (`Assets/UISpike/UiJson/Tests/UiJsonTests.cs`).
+Unity tests: 21 of 21 pass (`Assets/UISpike/UiJson/Tests/UiJsonTests.cs`).
 
 ## Findings
 
@@ -59,7 +60,8 @@ Unity tests: 14 of 14 pass (`Assets/UISpike/UiJson/Tests/UiJsonTests.cs`).
 
 ## Known gaps
 
-- There is one theme. A second theme is a new `themes/<name>.json` with the same `sem` names; the screen selects it with `"theme"`. This is not tested.
+- A theme in CSS is a `[data-theme="<name>"]` rule on the `html` element that changes `--sem-*` tokens only. The component tokens are on `:root`, so the theme attribute must be on that element.
+- `SetTheme` makes a copy of the style set for one button at run time. The screen builds with the theme in `screen.json`.
 - `radial-gradient` has no applier. The screen uses `Assets/UISpike/Art/bg.png` and the build gives a warning.
 - Fonts and the theme resolve at import: `font-family` + `font-weight` → TMP asset `Inter-SemiBold SDF`. A change of the theme or the font needs a new build.
 - Only `gradient(down, …)` is supported. Box edges have no anti-aliasing on the curves.
@@ -73,9 +75,11 @@ cd Design/ui-json/tools
 npm install
 node extract.mjs && node check.mjs
 node samples.mjs && node verify-html.mjs
+node samples.mjs --theme mint && node verify-html.mjs --theme mint
 node sync.mjs
 unity command uijson build
 unity command uijson capture
+unity command uijson capture --theme mint
 unity command test run --filter UiJson.Tests --filter-type Assembly
 ```
 

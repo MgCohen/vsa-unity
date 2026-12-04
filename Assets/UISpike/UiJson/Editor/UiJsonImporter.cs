@@ -40,8 +40,10 @@ namespace UiJson.Editor
             Directory.CreateDirectory(BuiltDir);
             var screen = $"{JsonDir}/screen.json";
             var themeName = File.Exists(screen) ? (string)JObject.Parse(File.ReadAllText(screen))["theme"] ?? DefaultTheme : DefaultTheme;
-            var theme = BuildTheme(themeName);
-            result.built.Add(AssetDatabase.GetAssetPath(theme));
+            foreach (var file in Directory.GetFiles($"{JsonDir}/themes", "*.json").OrderBy(x => x))
+                result.built.Add(AssetDatabase.GetAssetPath(BuildTheme(Path.GetFileNameWithoutExtension(file))));
+            var theme = AssetDatabase.LoadAssetAtPath<UiTokenSet>(ThemeAsset(themeName))
+                ?? throw new UiJsonException($"screen: no theme \"{themeName}\" in {JsonDir}/themes");
             foreach (var path in Directory.GetFiles($"{JsonDir}/components", "*.json").OrderBy(x => x))
                 result.built.Add(BuildComponent(path.Replace('\\', '/'), theme, result.warnings));
             if (File.Exists(screen)) result.built.Add(BuildScreen(screen, theme, result.warnings));

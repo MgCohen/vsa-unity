@@ -15,7 +15,7 @@ const put = (f, text) => { mkdirSync(dirname(join(unity, f)), { recursive: true 
 for (const f of ['tokens.json', 'ds-button.manifest.json', 'ds-button-wobble.manifest.json'])
   for (const x of [f, `${f}.meta`]) rmSync(join(unity, x), { force: true });
 
-const files = ['primitives.json', 'themes/default.json', 'styles/button.json', 'components/ds-button.json', 'screen.json', 'samples.json'];
+const files = ['primitives.json', 'themes/default.json', 'themes/mint.json', 'styles/button.json', 'components/ds-button.json', 'screen.json', 'samples.json', 'samples-mint.json'];
 for (const f of files) { mkdirSync(dirname(join(unity, f)), { recursive: true }); copyFileSync(join(out, f), join(unity, f)); }
 
 const style = JSON.parse(readFileSync(join(out, 'styles/button.json'), 'utf8'));

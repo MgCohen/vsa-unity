@@ -48,6 +48,18 @@ namespace UiJson
             Restyle();
         }
 
+        /// <summary>Uses another theme. The button gets its own copy of the style set, with the theme as its fallback.
+        /// The style and the component do not change.</summary>
+        public void SetTheme(UiTokenSet theme)
+        {
+            var set = Instantiate(tokens);
+            set.name = $"{tokens.name} ({theme.name})";
+            set.fallback = theme;
+            set.Rebuild();
+            tokens = set;
+            Restyle();
+        }
+
         public void Restyle()
         {
             if (tokens == null || parts == null || parts.Count == 0) return;

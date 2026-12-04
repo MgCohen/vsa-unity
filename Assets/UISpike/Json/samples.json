@@ -1,6 +1,7 @@
 {
   "page": "button-spike/screen.html",
   "component": "ds-button",
+  "theme": "default",
   "states": {
     "normal": {
       "root": {

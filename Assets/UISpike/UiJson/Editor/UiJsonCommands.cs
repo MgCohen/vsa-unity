@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Newtonsoft.Json;
+using Unity.Pipeline;
 using Unity.Pipeline.Commands;
+using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
@@ -30,15 +32,17 @@ namespace UiJson.Editor
         }
 
         [CliGroupCommand(Group, "Render the screen and each button state to PNG, and compare with the HTML captures")]
-        internal static ExitCode Capture(CommandContext cmd)
+        internal static ExitCode Capture(CommandContext cmd,
+            [CliArg("theme", "The theme of the button. Not default: files get the suffix -<theme>")] string theme = UiJsonImporter.DefaultTheme)
         {
-            var report = CaptureAll();
+            var report = CaptureAll(theme);
             cmd.Result.WriteRecord(report);
             return ExitCode.Success;
         }
 
-        public static Dictionary<string, object> CaptureAll()
+        public static Dictionary<string, object> CaptureAll(string theme = UiJsonImporter.DefaultTheme)
         {
+            var suffix = theme == UiJsonImporter.DefaultTheme ? "" : "-" + theme;
             EditorSceneManager.OpenScene(UiJsonImporter.ScreenScene, OpenSceneMode.Single);
             var cam = Camera.main;
             var rt = new RenderTexture(1920, 1080, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
@@ -46,7 +50,13 @@ namespace UiJson.Editor
             var canvas = Object.FindAnyObjectByType<Canvas>();
             canvas.enabled = false; canvas.enabled = true;
             var button = Object.FindAnyObjectByType<UiStyledButton>();
-            Directory.CreateDirectory($"{CaptureDir}/unity");
+            if (suffix != "")
+            {
+                var set = AssetDatabase.LoadAssetAtPath<UiTokenSet>(UiJsonImporter.ThemeAsset(theme))
+                    ?? throw new UiJsonException($"No built theme {theme}. Run \"uijson build\" first.");
+                button.SetTheme(set);
+            }
+            Directory.CreateDirectory($"{CaptureDir}/unity{suffix}");
 
             var full = new Texture2D(1920, 1080, TextureFormat.RGBA32, false);
             void Render()
@@ -73,10 +83,10 @@ namespace UiJson.Editor
             var rows = new List<(Texture2D html, Texture2D unity)>();
             button.Force(new string[0]);
             Render();
-            File.WriteAllBytes($"{CaptureDir}/unity/screen.png", full.EncodeToPNG());
+            File.WriteAllBytes($"{CaptureDir}/unity{suffix}/screen.png", full.EncodeToPNG());
             var box = Box((RectTransform)button.transform);
             report["buttonBox"] = box;
-            report["screen"] = Compare($"{CaptureDir}/html/screen.png", full);
+            report["screen"] = Compare($"{CaptureDir}/html{suffix}/screen.png", full);
 
             foreach (var (name, list) in States)
             {
@@ -85,22 +95,22 @@ namespace UiJson.Editor
                 var crop = new Texture2D(box[2], box[3], TextureFormat.RGBA32, false);
                 crop.SetPixels(full.GetPixels(box[0], 1080 - box[1] - box[3], box[2], box[3]));
                 crop.Apply();
-                File.WriteAllBytes($"{CaptureDir}/unity/button-{name}.png", crop.EncodeToPNG());
+                File.WriteAllBytes($"{CaptureDir}/unity{suffix}/button-{name}.png", crop.EncodeToPNG());
                 var face = button.parts.First(p => p.id == "face").rect;
                 var fb = Box(face);
                 states[name] = new Dictionary<string, object>
                 {
                     ["faceBox"] = new[] { fb[0] - box[0], fb[1] - box[1], fb[2], fb[3] },
-                    ["compare"] = Compare($"{CaptureDir}/html/button-{name}.png", crop),
+                    ["compare"] = Compare($"{CaptureDir}/html{suffix}/button-{name}.png", crop),
                 };
                 var html = new Texture2D(2, 2);
-                html.LoadImage(File.ReadAllBytes($"{CaptureDir}/html/button-{name}.png"));
+                html.LoadImage(File.ReadAllBytes($"{CaptureDir}/html{suffix}/button-{name}.png"));
                 rows.Add((html, crop));
             }
             button.Force(null);
             report["states"] = states;
-            File.WriteAllBytes($"{CaptureDir}/compare-states.png", Sheet(rows).EncodeToPNG());
-            File.WriteAllText($"{CaptureDir}/compare.json", JsonConvert.SerializeObject(report, Formatting.Indented));
+            File.WriteAllBytes($"{CaptureDir}/compare-states{suffix}.png", Sheet(rows).EncodeToPNG());
+            File.WriteAllText($"{CaptureDir}/compare{suffix}.json", JsonConvert.SerializeObject(report, Formatting.Indented));
             cam.targetTexture = null;
             Object.DestroyImmediate(rt);
             EditorSceneManager.OpenScene(UiJsonImporter.ScreenScene, OpenSceneMode.Single); // drop the forced state

@@ -1,0 +1,18 @@
+/* The token page: one swatch for each color token, in a column of two rows.
+   The page uses the stack atom (column, row, gap, padding). The extractor reads these rules. */
+
+.token-page {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--prim-space-4);
+  padding: var(--prim-space-4);
+  width: max-content;
+}
+.token-row {
+  gap: var(--prim-space-3);
+}
+.swatch {
+  width: var(--prim-size-10);
+  height: var(--prim-size-10);
+  border-radius: var(--prim-radius-md);
+}

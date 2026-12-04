@@ -1,6 +1,6 @@
 {
   "light": {
-    "meanMin": 1.32,
+    "meanMin": 0.19,
     "meanMax": 7.85,
     "items": {
       "ds-button#0 normal": {
@@ -184,11 +184,18 @@
         "over24": 3.35,
         "html": "360x56",
         "unity": "360x56"
+      },
+      "page tokens": {
+        "mean": 0.19,
+        "max": 90,
+        "over24": 0.36,
+        "html": "748x128",
+        "unity": "748x128"
       }
     }
   },
   "dark": {
-    "meanMin": 1.01,
+    "meanMin": 0.22,
     "meanMax": 8.62,
     "items": {
       "ds-button#0 normal": {
@@ -372,6 +379,13 @@
         "over24": 3.31,
         "html": "360x56",
         "unity": "360x56"
+      },
+      "page tokens": {
+        "mean": 0.22,
+        "max": 95,
+        "over24": 0.41,
+        "html": "748x128",
+        "unity": "748x128"
       }
     }
   }

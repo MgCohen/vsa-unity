@@ -5,7 +5,7 @@ namespace DsBasic
 {
     /// <summary>Atom stack: a small flex. It places its direct children (row or column) with a gap,
     /// padding, justify and align. A child can grow. The width and the height are fixed, "content", or
-    /// not set (then the rect keeps its size). A box on the same object adds its line width to the padding,
+    /// not set (see Measure). A box on the same object adds its line width to the padding,
     /// as CSS box-sizing: border-box does.</summary>
     [RequireComponent(typeof(RectTransform))]
     public sealed class DsStack : MonoBehaviour, IDsItem
@@ -14,11 +14,24 @@ namespace DsBasic
         public float gap;
         public Vector4 padding; // top, right, bottom, left
         public string justify = "start", align = "center";
-        public string width = "", height = ""; // "", "content" or a number in px
+        public string width = "", height = ""; // "" (not set), "content" or a number in px
         public float grow;
 
         public float Grow => grow;
         RectTransform Rect => (RectTransform)transform;
+
+        /// <summary>Sets the layout fields from resolved values. get(name, fallback) gives one field.</summary>
+        public void Configure(System.Func<string, string, string> get)
+        {
+            column = get("direction", "row") == "column";
+            width = get("width", "");
+            height = get("height", "");
+            padding = DsValue.Sides(get("padding", "0"));
+            gap = DsValue.Number(get("gap", "0"));
+            justify = get("justify", "start");
+            align = get("align", "center");
+            grow = DsValue.Number(get("grow", "0"));
+        }
 
         Vector4 Inset()
         {
@@ -49,7 +62,11 @@ namespace DsBasic
             }
             if (kids.Count > 1) main += gap * (kids.Count - 1);
             float cw = column ? cross : main, ch = column ? main : cross;
-            return new Vector2(Size(width, cw + inset.w + inset.y, Rect.rect.width), Size(height, ch + inset.x + inset.z, Rect.rect.height));
+            // As CSS: no height is the content height. No width is the content width in a parent stack (a flex item),
+            // and the rect width out of a stack (a block fills its container).
+            bool inStack = transform.parent != null && transform.parent.GetComponent<DsStack>() != null;
+            float contentW = cw + inset.w + inset.y, contentH = ch + inset.x + inset.z;
+            return new Vector2(Size(width, contentW, inStack ? contentW : Rect.rect.width), Size(height, contentH, contentH));
         }
 
         static float Size(string mode, float content, float current) =>
@@ -91,7 +108,8 @@ namespace DsBasic
                 rect.anchoredPosition = column ? new Vector2(inset.w + off, -(inset.x + pos)) : new Vector2(inset.w + pos, -(inset.x + off));
                 rect.sizeDelta = column ? new Vector2(c, m) : new Vector2(m, c);
                 pos += m + gap;
-                rect.GetComponent<DsStack>()?.Layout();
+                var inner = rect.GetComponent<DsStack>() ?? (rect.GetComponent<DsFrame>() != null && rect.childCount > 0 ? rect.GetChild(0).GetComponent<DsStack>() : null);
+                inner?.Layout();
             }
         }
     }

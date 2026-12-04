@@ -9,9 +9,10 @@ A basic design system goes from the CSS source to uGUI, one layer at a time. The
 | 3 | Styles | `styles.css` `--type-*`, `--surface-*` | `styles.json` (63 lines) | `Built/styles.asset` (`DsStyles`) |
 | 4 | Box atom | `atoms.css` `.ds-box[data-surface]` | The surface fields | `DsBox` |
 | 5 | Text atom | `atoms.css` `.ds-text[data-type]` | The type fields | `DsText` (TMP) |
-| 6 | Stack atom | `layout.css` `.ds-stack` | The layout fields of a part | `DsStack` |
+| 6 | Stack atom | `layout.css` `.ds-stack`, `pages/tokens.css` | The layout fields of a part or a page node | `DsStack` |
 | 7 | Components | `components/*.css`, `pages/samples.html` | `components/ds-button.json` (22 lines), `components/ds-title-bar.json` (8 lines) | `Built/ds-button.prefab`, `Built/ds-title-bar.prefab` (`DsComponent`) |
 | 8 | Variants | `[data-size]`, `[data-align]` rules, and the sample instances | `variants` in each component file | `DsComponent.SetVariant` |
+| Page | Token page | `pages/tokens.html`, `pages/tokens.css` | `pages/tokens.json` (60 lines) | A page in `Built/DsGallery.unity` (`DsStack`, `DsSwatch`) |
 
 ```
 components/ds-button.json   root: "atoms": "box stack", "surface": "action"
@@ -35,7 +36,7 @@ primitives.json             prim.blue-600 = #1f56e0
 
 1. `cd Design/ds-basic/tools`, then `npm ci`.
 2. `node extract.mjs`: writes the layer files to `out/`.
-3. `node samples.mjs`: records the browser values and the HTML captures for each theme (headless Edge).
+3. `node samples.mjs`: records the browser values and the HTML captures of both pages for each theme (headless Edge).
 4. `node check.mjs`: compares `out/` with `expected/`, and the resolved JSON with the browser values.
 5. `node sync.mjs`: copies `out/` to `Assets/DsBasic/Json`.
 6. `unity command dsbasic build`: builds the assets in `Assets/DsBasic/Built`.
@@ -46,20 +47,21 @@ primitives.json             prim.blue-600 = #1f56e0
 
 | Check | Result | Evidence |
 |---|---|---|
-| Extractor output equals the targets | 8 of 8 files | `tools/check.mjs`, `expected/` |
+| Extractor output equals the targets | 9 of 9 files | `tools/check.mjs`, `expected/` |
 | Rank order gives the CSS winner | 0 conflicts | `out/extract-report.json`, `rankConflicts` |
 | Two variant patches together give the markup of a two-axis instance | `kind=quiet size=sm`: pass | `out/extract-report.json`, `compositions` |
 | Layers 1 to 3: each CSS variable equals the resolved JSON value | 84 of 84 variables, light and dark | `tools/check.mjs`, `TokensAndStylesEqualTheBrowser` |
-| Layers 4 to 8: style and layout values equal the browser, each instance × state × theme | Node: 828 checks, 0 fails. Unity: 52 of 52 cases. | `tools/check.mjs`, `InstanceEqualsTheBrowser` |
+| Layers 4 to 8: style and layout values equal the browser, each instance × state × theme | Node: 995 checks with the token page, 0 fails. Unity: 52 of 52 cases. | `tools/check.mjs`, `InstanceEqualsTheBrowser` |
 | Stack math: root size and part boxes | Text width ±1 px, all other values ±0.5 px. "Cancel": TMP 53.74 px, browser 53.75 px. | `InstanceEqualsTheBrowser` |
 | The tests find a broken stack | The stack with no line width in the inset: 28 of 60 tests fail | Break in place, then restore |
-| Captures: Unity against HTML | 26 of 26 sizes equal in each theme. Mean difference 1.3 to 7.9 (light), 1.0 to 8.6 (dark) of 255. | `captures/compare.json`, `captures/compare-light.png`, `captures/compare-dark.png` |
+| Token page: a column of two rows, a gap in each stack, 26 swatches | Each box and fill equals the browser, light and dark. A stack with no gap: both cases fail. | `TokenPageEqualsTheBrowser` |
+| Captures: Unity against HTML | 27 of 27 sizes equal in each theme. Token page: mean difference 0.2. Components: 1.3 to 7.9 (light), 1.0 to 8.6 (dark) of 255, at the text edges only. Accepted. | `captures/compare.json`, `captures/compare-light.png`, `captures/compare-dark.png` |
 | Touch video through the real uGUI input path | 3 clicks of 3. The theme button changes all components to dark and back. | `captures/unity-touch.mp4`, `unity/RecordTouch.cs` |
 | A missing theme token stops the build | Pass | `MissingThemeTokenStopsTheBuild` |
 | A theme changes only the semantic layer | Pass | `ThemesChangeOnlyTheSemanticLayer`, `ChainShowsEachLayer` |
 | No component inside a component | Pass | `ComponentsShareAtomsAndStylesNotEachOther` |
 
-Unity tests: 60 of 60 pass (`results/unity-tests.txt`).
+Unity tests: 62 of 62 pass (`results/unity-tests.txt`).
 
 ## Findings
 
@@ -71,13 +73,15 @@ Unity tests: 60 of 60 pass (`results/unity-tests.txt`).
 | A border on one side is not a band with a spread. | `DsBox` draws one band for each side with a width, moved to that side. |
 | The browser places a box at a fractional x (117.67 px). Unity draws at whole pixels. | The capture differences are at the text edges only. The button captures have a higher mean than the title bars (2.9), because the text is a larger part of a small box. |
 | A `file://` page cannot read `cssRules` (cross origin). | `samples.mjs` reads the variable names from the CSS files. |
+| A stack with no width or height kept the default rect size (100 × 100). The token page test found it. | As CSS: no height is the content height. No width is the content width in a parent stack, and the rect width out of a stack. |
 | `EditorUtility.CopySerialized` also copies the name. A new instance has an empty name. | `Save` sets the name from the asset path first. |
 
 ## Known gaps
 
-- The extractor reads the sample page with a small tag reader. It supports the markup of `pages/samples.html` only.
+- The extractor reads the pages with a small tag reader. It supports the markup of `pages/samples.html` and `pages/tokens.html` only. A page rule must be one class selector.
 - Fonts resolve at import. A type style with another family or weight needs a TMP font asset with the name `<Family>-<Weight> SDF`. The spike uses `Assets/UISpike/Fonts/Inter-SemiBold SDF.asset`.
 - `DsStack` supports one line: no wrap, no shrink, `grow` only as `flex: N 1 0`.
-- The gallery scene sets the title bar width to the `.frame` width of the sample page (360 px) in code.
+- The gallery scene puts a component with no width in a `DsFrame` of 360 px, the `.frame` width of the sample page. The width is in code.
+- A child of a column stack does not stretch: `align` supports `start`, `center` and `end` only.
 - Box edges have no anti-aliasing on the curves.
 - `focus-visible` in Unity is a select that does not come from the pointer.

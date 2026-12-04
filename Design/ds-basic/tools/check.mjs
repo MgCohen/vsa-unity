@@ -82,6 +82,35 @@ for (const theme of ['light', 'dark']) {
     }
   }
 }
+// 4. pages: the fields of each node (its classes, then its own) against the browser values
+for (const theme of ['light', 'dark']) {
+  const d = loadDesign(out, theme);
+  const s = JSON.parse(readFileSync(join(out, `samples-${theme}.json`), 'utf8'));
+  for (const [name, got] of Object.entries(s.pages ?? {})) {
+    const page = JSON.parse(readFileSync(join(out, 'pages', `${name}.json`), 'utf8'));
+    const fieldsOf = n => Object.assign({}, ...(n.class ?? '').split(' ').filter(Boolean).map(c => page.classes[c]), n);
+    const visit = (n, isRoot) => {
+      const f = fieldsOf(n), g = got[isRoot ? 'page' : n.id], at = `${theme} page ${name} ${n.id ?? 'root'}`;
+      if (!g) { check(false, `${at}: no browser value`); return; }
+      const R = k => d.resolve(f[k]);
+      if (n.atoms === 'stack') {
+        if (isRoot) {
+          check((f.direction ?? 'row') === g.direction, `${at} direction: ${f.direction} != ${g.direction}`);
+          check(sides(R('padding')).every((v, i) => near(v, g.padding[i])), `${at} padding: ${f.padding} != ${g.padding}`);
+        }
+        check(near(num(f.gap ? R('gap') : '0'), g.gap), `${at} gap: ${f.gap} != ${g.gap}`);
+      }
+      if (n.fill) {
+        check(sameColor(R('fill'), g.fill), `${at} fill: ${R('fill')} != ${g.fill}`);
+        check(near(num(R('radius')), g.radius), `${at} radius: ${f.radius} != ${g.radius}`);
+        check(near(num(R('width')), g.box[2]) && near(num(R('height')), g.box[3]), `${at} size: ${f.width} ${f.height} != ${g.box}`);
+      }
+      (n.children ?? []).forEach(c => visit(c, false));
+    };
+    visit(page.root, true);
+  }
+}
+
 console.log(`checks ${checks}, fails ${fails.length}`);
 for (const f of fails) console.log('  FAIL ' + f);
 process.exit(fails.length ? 1 : 0);

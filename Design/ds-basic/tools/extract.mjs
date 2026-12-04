@@ -165,6 +165,8 @@ const LAYOUT = {
   'align-items': v => ['align', { 'flex-start': 'start', 'flex-end': 'end' }[v] ?? v],
   flex: v => { const [g, s, b] = v.split(/\s+/); if (s !== '1' || b !== '0') throw new Error(`flex ${v}: only "N 1 0"`); return ['grow', g]; },
   'text-align': v => ['text-align', v === 'left' ? 'start' : v === 'right' ? 'end' : v],
+  'flex-direction': v => ['direction', v],
+  'border-radius': v => ['radius', v],
 };
 const components = {};
 for (const file of readdirSync(join(root, 'components'))) {
@@ -218,6 +220,42 @@ for (const file of readdirSync(join(root, 'components'))) {
   for (const [axis, value] of Object.entries(defaults)) variants[axis] = { [value]: {}, ...variants[axis] };
   components[name] = { component: name, parts, variants };
   put(`components/${name}.json`, components[name]);
+}
+
+// ---------- pages: a tree of stacks and swatches, for example the token page ----------
+// "classes" holds the layout fields of each class rule in pages/<page>.css. A node names its classes.
+// A swatch is a box: its fill is the var() of its inline style.
+for (const file of readdirSync(join(root, 'pages')).filter(f => f.endsWith('.css'))) {
+  const name = basename(file, '.css');
+  const rules = {};
+  read(`pages/${file}`).walkRules(r => {
+    const m = /^\.([a-z-]+)$/.exec(r.selector);
+    if (!m) throw new Error(`${file}: selector "${r.selector}" is not supported`);
+    const fields = rules[m[1]] = {};
+    r.walkDecls(d => {
+      if (!LAYOUT[d.prop]) { report.ignored.push(`${file} ${r.selector} { ${d.prop} }`); return; }
+      const [field, v] = LAYOUT[d.prop](ref(d.value));
+      fields[field] = v;
+    });
+  });
+  let pageEl;
+  walk(readPage(`pages/${name}.html`), el => { if (el.attrs['data-page'] === name) pageEl = el; });
+  if (!pageEl) throw new Error(`pages/${name}.html has no data-page="${name}"`);
+  const node = el => {
+    const classes = (el.attrs.class ?? '').split(/\s+/).filter(Boolean);
+    const n = {};
+    if (el.attrs['data-row']) n.id = el.attrs['data-row'];
+    if (el.attrs['data-token']) n.id = el.attrs['data-token'];
+    if (classes.includes('ds-stack')) n.atoms = 'stack';
+    const own = classes.filter(c => !c.startsWith('ds-'));
+    for (const c of own) if (!rules[c]) throw new Error(`pages/${name}.html: no rule for class ${c}`);
+    if (own.length) n.class = own.join(' ');
+    const fill = /background:\s*([^;]+)/.exec(el.attrs.style ?? '');
+    if (fill) { n.atoms = 'box'; n.fill = ref(fill[1]); }
+    if (el.kids.length) n.children = el.kids.map(node);
+    return n;
+  };
+  put(`pages/${name}.json`, { page: name, classes: rules, root: node(pageEl) });
 }
 
 put('gallery.json', {

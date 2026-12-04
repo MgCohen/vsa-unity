@@ -17,6 +17,9 @@ namespace DsBasic
         {
             current = index;
             foreach (var c in FindObjectsByType<DsComponent>(FindObjectsInactive.Include, FindObjectsSortMode.None)) c.SetTheme(themes[index]);
+            foreach (var s in FindObjectsByType<DsSwatch>(FindObjectsInactive.Include, FindObjectsSortMode.None)) s.Apply(themes[index]);
+            foreach (var s in FindObjectsByType<DsStack>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (s.transform.parent != null && s.transform.parent.GetComponent<DsStack>() == null) s.Layout();
             var cam = Camera.main;
             if (cam != null) cam.backgroundColor = (Color)DsValue.Color(themes[index].Resolve("{sem.canvas}"));
         }

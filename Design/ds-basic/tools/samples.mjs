@@ -67,6 +67,7 @@ const READ = i => `(() => {
   return parts;
 })()`;
 
+const all = {};
 for (const theme of THEMES) {
   await js(`document.documentElement.dataset.theme = '${theme}'`);
   await sleep(100);
@@ -94,8 +95,33 @@ for (const theme of THEMES) {
   await sleep(60);
   const page = await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: 900, height: 200, scale: 1 } });
   writeFileSync(join(shots, 'page.png'), Buffer.from(page.data, 'base64'));
-  writeFileSync(join(out, `samples-${theme}.json`), JSON.stringify(samples, null, 1) + '\n');
+  all[theme] = samples;
   const first = Object.values(samples.instances)[0].states.normal.root.box;
   console.log(`theme ${theme}: tokens ${Object.keys(samples.tokens).length}, instances ${count}, first box ${first.join(' ')}`);
+}
+// The token page: the box of each node (relative to the page root) and the fill of each swatch.
+await send('Page.navigate', { url: pathToFileURL(join(here, '..', 'pages', 'tokens.html')).href });
+events.length = 0;
+while (!events.includes('Page.loadEventFired')) await sleep(50);
+const READ_PAGE = `(() => {
+  const page = document.querySelector('[data-page]'), P = page.getBoundingClientRect(), cs = getComputedStyle(page);
+  const nodes = { page: { box: [P.x, P.y, P.width, P.height], direction: cs.flexDirection, gap: parseFloat(cs.rowGap),
+    padding: [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].map(parseFloat) } };
+  for (const el of page.querySelectorAll('[data-row], [data-token]')) {
+    const r = el.getBoundingClientRect(), c = getComputedStyle(el);
+    nodes[el.dataset.token ?? el.dataset.row] = { box: [r.x - P.x, r.y - P.y, r.width, r.height], fill: c.backgroundColor,
+      radius: parseFloat(c.borderTopLeftRadius), gap: parseFloat(c.columnGap) || 0 };
+  }
+  return nodes;
+})()`;
+for (const theme of THEMES) {
+  await js(`document.documentElement.dataset.theme = '${theme}'`);
+  await sleep(100);
+  all[theme].pages = { tokens: await js(READ_PAGE) };
+  const [x, y, w, h] = all[theme].pages.tokens.page.box;
+  const png = await send('Page.captureScreenshot', { format: 'png', clip: { x, y, width: w, height: h, scale: 1 } });
+  writeFileSync(join(here, '..', 'captures', `html-${theme}`, 'page-tokens.png'), Buffer.from(png.data, 'base64'));
+  writeFileSync(join(out, `samples-${theme}.json`), JSON.stringify(all[theme], null, 1) + '\n');
+  console.log(`theme ${theme}: token page ${all[theme].pages.tokens.page.box.join(' ')}, nodes ${Object.keys(all[theme].pages.tokens).length}`);
 }
 ws.close(); edge.kill();

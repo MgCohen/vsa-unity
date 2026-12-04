@@ -1164,5 +1164,333 @@
     }
    }
   }
+ },
+ "pages": {
+  "tokens": {
+   "page": {
+    "box": [
+     0,
+     0,
+     748,
+     128
+    ],
+    "direction": "column",
+    "gap": 16,
+    "padding": [
+     16,
+     16,
+     16,
+     16
+    ]
+   },
+   "sem": {
+    "box": [
+     16,
+     16,
+     612,
+     40
+    ],
+    "fill": "rgba(0, 0, 0, 0)",
+    "radius": 0,
+    "gap": 12
+   },
+   "sem.canvas": {
+    "box": [
+     16,
+     16,
+     40,
+     40
+    ],
+    "fill": "rgb(21, 23, 28)",
+    "radius": 8,
+    "gap": 0
+   },
+   "sem.surface": {
+    "box": [
+     68,
+     16,
+     40,
+     40
+    ],
+    "fill": "rgb(31, 34, 42)",
+    "radius": 8,
+    "gap": 0
+   },
+   "sem.on-surface": {
+    "box": [
+     120,
+     16,
+     40,
+     40
+    ],
+    "fill": "rgb(255, 255, 255)",
+    "radius": 8,
+    "gap": 0
+   },
+   "sem.border": {
+    "box": [
+     172,
+     16,
+     40,
+     40
+    ],
+    "fill": "rgb(42, 46, 55)",
+    "radius": 8,
+    "gap": 0
+   },
+   "sem.accent": {
+    "box": [
+     224,
+     16,
+     40,
+     40
+    ],
+    "fill": "rgb(91, 140, 255)",
+    "radius": 8,
+    "gap": 0
+   },
+   "sem.accent-hover": {
+    "box": [
+     276,
+     16,
+     40,
+     40
+    ],
+    "fill": "rgb(143, 176, 255)",
+    "radius": 8,
+    "gap": 0
+   },
+   "sem.accent-press": {
+    "box": [
+     328,
+     16,
+     40,
+     40
+    ],
+    "fill": "rgb(47, 107, 255)",
+    "radius": 8,
+    "gap": 0
+   },
+   "sem.on-accent": {
+    "box": [
+     380,
+     16,
+     40,
+     40
+    ],
+    "fill": "rgb(21, 23, 28)",
+    "radius": 8,
+    "gap": 0
+   },
+   "sem.quiet-hover": {
+    "box": [
+     432,
+     16,
+     40,
+     40
+    ],
+    "fill": "rgb(42, 46, 55)",
+    "radius": 8,
+    "gap": 0
+   },
+   "sem.disabled": {
+    "box": [
+     484,
+     16,
+     40,
+     40
+    ],
+    "fill": "rgb(42, 46, 55)",
+    "radius": 8,
+    "gap": 0
+   },
+   "sem.on-disabled": {
+    "box": [
+     536,
+     16,
+     40,
+     40
+    ],
+    "fill": "rgb(93, 100, 112)",
+    "radius": 8,
+    "gap": 0
+   },
+   "sem.focus": {
+    "box": [
+     588,
+     16,
+     40,
+     40
+    ],
+    "fill": "rgb(143, 176, 255)",
+    "radius": 8,
+    "gap": 0
+   },
+   "prim": {
+    "box": [
+     16,
+     72,
+     716,
+     40
+    ],
+    "fill": "rgba(0, 0, 0, 0)",
+    "radius": 0,
+    "gap": 12
+   },
+   "prim.gray-0": {
+    "box": [
+     16,
+     72,
+     40,
+     40
+    ],
+    "fill": "rgb(255, 255, 255)",
+    "radius": 8,
+    "gap": 0
+   },
+   "prim.gray-50": {
+    "box": [
+     68,
+     72,
+     40,
+     40
+    ],
+    "fill": "rgb(244, 245, 247)",
+    "radius": 8,
+    "gap": 0
+   },
+   "prim.gray-100": {
+    "box": [
+     120,
+     72,
+     40,
+     40
+    ],
+    "fill": "rgb(233, 235, 239)",
+    "radius": 8,
+    "gap": 0
+   },
+   "prim.gray-200": {
+    "box": [
+     172,
+     72,
+     40,
+     40
+    ],
+    "fill": "rgb(213, 217, 224)",
+    "radius": 8,
+    "gap": 0
+   },
+   "prim.gray-400": {
+    "box": [
+     224,
+     72,
+     40,
+     40
+    ],
+    "fill": "rgb(154, 161, 173)",
+    "radius": 8,
+    "gap": 0
+   },
+   "prim.gray-600": {
+    "box": [
+     276,
+     72,
+     40,
+     40
+    ],
+    "fill": "rgb(93, 100, 112)",
+    "radius": 8,
+    "gap": 0
+   },
+   "prim.gray-800": {
+    "box": [
+     328,
+     72,
+     40,
+     40
+    ],
+    "fill": "rgb(42, 46, 55)",
+    "radius": 8,
+    "gap": 0
+   },
+   "prim.gray-850": {
+    "box": [
+     380,
+     72,
+     40,
+     40
+    ],
+    "fill": "rgb(31, 34, 42)",
+    "radius": 8,
+    "gap": 0
+   },
+   "prim.gray-900": {
+    "box": [
+     432,
+     72,
+     40,
+     40
+    ],
+    "fill": "rgb(21, 23, 28)",
+    "radius": 8,
+    "gap": 0
+   },
+   "prim.blue-300": {
+    "box": [
+     484,
+     72,
+     40,
+     40
+    ],
+    "fill": "rgb(143, 176, 255)",
+    "radius": 8,
+    "gap": 0
+   },
+   "prim.blue-400": {
+    "box": [
+     536,
+     72,
+     40,
+     40
+    ],
+    "fill": "rgb(91, 140, 255)",
+    "radius": 8,
+    "gap": 0
+   },
+   "prim.blue-500": {
+    "box": [
+     588,
+     72,
+     40,
+     40
+    ],
+    "fill": "rgb(47, 107, 255)",
+    "radius": 8,
+    "gap": 0
+   },
+   "prim.blue-600": {
+    "box": [
+     640,
+     72,
+     40,
+     40
+    ],
+    "fill": "rgb(31, 86, 224)",
+    "radius": 8,
+    "gap": 0
+   },
+   "prim.blue-700": {
+    "box": [
+     692,
+     72,
+     40,
+     40
+    ],
+    "fill": "rgb(24, 70, 187)",
+    "radius": 8,
+    "gap": 0
+   }
+  }
  }
 }

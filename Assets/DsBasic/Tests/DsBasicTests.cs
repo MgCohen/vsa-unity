@@ -127,6 +127,39 @@ namespace DsBasic.Tests
             finally { Object.DestroyImmediate(go); }
         }
 
+        // ---------- a page: column and row stacks with gaps, swatches of each color token ----------
+        [TestCaseSource(nameof(ThemeNames))]
+        public void TokenPageEqualsTheBrowser(string theme)
+        {
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene(DsBasicImporter.GalleryScene);
+            var sw = Object.FindAnyObjectByType<DsThemeSwitch>();
+            sw.Set(sw.themes.FindIndex(t => t.name == "theme-" + theme));
+            var page = GameObject.Find("page tokens").GetComponent<DsStack>();
+            var got = (JObject)Samples(theme)["pages"]["tokens"];
+            var size = ((RectTransform)page.transform).rect.size;
+            var pb = got["page"]["box"].Select(x => (float)x).ToArray();
+            Assert.AreEqual(new Vector2(pb[2], pb[3]), size, $"{theme} page size");
+            int n = 0;
+            foreach (var rect in page.GetComponentsInChildren<RectTransform>().Where(r => r != page.transform))
+            {
+                // the position relative to the page: each rect has a top-left anchor and pivot
+                var pos = Vector2.zero;
+                for (var t = rect; t != page.transform; t = (RectTransform)t.parent) pos += t.anchoredPosition;
+                var g = (JObject)got[rect.name];
+                Assert.IsNotNull(g, $"{theme} {rect.name}: no browser value");
+                var b = g["box"].Select(x => (float)x).ToArray();
+                Assert.AreEqual(new Vector4(b[0], b[1], b[2], b[3]), new Vector4(pos.x, -pos.y, rect.rect.width, rect.rect.height), $"{theme} {rect.name} box");
+                var box = rect.GetComponent<DsBox>();
+                if (box != null)
+                {
+                    SameColor(box.fill, (string)g["fill"], $"{theme} {rect.name} fill");
+                    Assert.AreEqual((float)g["radius"], box.radius, $"{theme} {rect.name} radius");
+                }
+                n++;
+            }
+            Assert.AreEqual(28, n, "2 rows and 26 swatches");
+        }
+
         // ---------- the layers stay apart ----------
         [Test]
         public void ThemesChangeOnlyTheSemanticLayer()

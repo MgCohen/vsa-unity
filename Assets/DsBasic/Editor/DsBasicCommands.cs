@@ -96,6 +96,16 @@ namespace DsBasic.Editor
                     rows.Add(($"{c.name} {state}", html, crop));
                     c.SetStates(null);
                 }
+                foreach (var page in Object.FindObjectsByType<DsStack>(FindObjectsSortMode.None).Where(p => p.name.StartsWith("page ")))
+                {
+                    var file = $"page-{page.name.Substring(5)}.png";
+                    var crop = Crop(full, Box((RectTransform)page.transform));
+                    File.WriteAllBytes($"{CaptureDir}/unity-{theme}/{file}", crop.EncodeToPNG());
+                    var html = new Texture2D(2, 2);
+                    html.LoadImage(File.ReadAllBytes($"{CaptureDir}/html-{theme}/{file}"));
+                    results[page.name] = Compare(html, crop);
+                    rows.Add((page.name, html, crop));
+                }
                 File.WriteAllBytes($"{CaptureDir}/compare-{theme}.png", Sheet(rows).EncodeToPNG());
                 var means = results.Values.Cast<Dictionary<string, object>>().Select(r => (double)r["mean"]).ToList();
                 report[theme] = new Dictionary<string, object> { ["meanMin"] = means.Min(), ["meanMax"] = means.Max(), ["items"] = results };

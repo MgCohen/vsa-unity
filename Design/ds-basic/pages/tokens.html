@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ds-basic tokens</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../layout.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* Page frame only. The extractor reads no rule of this block. */
+  body { margin: 0; background: var(--sem-canvas); }
+  .theme { position: fixed; right: 24px; bottom: 24px; color: #888; font: 14px sans-serif; }
+</style>
+</head>
+<body>
+<!-- data-page marks the root of a page that Unity builds. Row 1: the theme roles. Row 2: the primitives. -->
+<div class="ds-stack token-page" data-page="tokens">
+  <div class="ds-stack token-row" data-row="sem">
+      <div class="swatch" data-token="sem.canvas" style="background: var(--sem-canvas)"></div>
+      <div class="swatch" data-token="sem.surface" style="background: var(--sem-surface)"></div>
+      <div class="swatch" data-token="sem.on-surface" style="background: var(--sem-on-surface)"></div>
+      <div class="swatch" data-token="sem.border" style="background: var(--sem-border)"></div>
+      <div class="swatch" data-token="sem.accent" style="background: var(--sem-accent)"></div>
+      <div class="swatch" data-token="sem.accent-hover" style="background: var(--sem-accent-hover)"></div>
+      <div class="swatch" data-token="sem.accent-press" style="background: var(--sem-accent-press)"></div>
+      <div class="swatch" data-token="sem.on-accent" style="background: var(--sem-on-accent)"></div>
+      <div class="swatch" data-token="sem.quiet-hover" style="background: var(--sem-quiet-hover)"></div>
+      <div class="swatch" data-token="sem.disabled" style="background: var(--sem-disabled)"></div>
+      <div class="swatch" data-token="sem.on-disabled" style="background: var(--sem-on-disabled)"></div>
+      <div class="swatch" data-token="sem.focus" style="background: var(--sem-focus)"></div>
+  </div>
+  <div class="ds-stack token-row" data-row="prim">
+      <div class="swatch" data-token="prim.gray-0" style="background: var(--prim-gray-0)"></div>
+      <div class="swatch" data-token="prim.gray-50" style="background: var(--prim-gray-50)"></div>
+      <div class="swatch" data-token="prim.gray-100" style="background: var(--prim-gray-100)"></div>
+      <div class="swatch" data-token="prim.gray-200" style="background: var(--prim-gray-200)"></div>
+      <div class="swatch" data-token="prim.gray-400" style="background: var(--prim-gray-400)"></div>
+      <div class="swatch" data-token="prim.gray-600" style="background: var(--prim-gray-600)"></div>
+      <div class="swatch" data-token="prim.gray-800" style="background: var(--prim-gray-800)"></div>
+      <div class="swatch" data-token="prim.gray-850" style="background: var(--prim-gray-850)"></div>
+      <div class="swatch" data-token="prim.gray-900" style="background: var(--prim-gray-900)"></div>
+      <div class="swatch" data-token="prim.blue-300" style="background: var(--prim-blue-300)"></div>
+      <div class="swatch" data-token="prim.blue-400" style="background: var(--prim-blue-400)"></div>
+      <div class="swatch" data-token="prim.blue-500" style="background: var(--prim-blue-500)"></div>
+      <div class="swatch" data-token="prim.blue-600" style="background: var(--prim-blue-600)"></div>
+      <div class="swatch" data-token="prim.blue-700" style="background: var(--prim-blue-700)"></div>
+  </div>
+</div>
+<!-- Page control, not a sample: it sets data-theme on the html element. -->
+<label class="theme"><input type="checkbox" onchange="document.documentElement.dataset.theme = this.checked ? 'dark' : 'light'"> Dark theme</label>
+</body>
+</html>

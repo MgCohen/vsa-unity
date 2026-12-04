@@ -127,16 +127,7 @@ namespace DsBasic
                 inks[part.id] = box != null ? box.ink : part.parent != null && inks.TryGetValue(part.parent, out var up) ? up : new Color32(0, 0, 0, 255);
 
                 var stack = part.rect.GetComponent<DsStack>();
-                if (stack != null)
-                {
-                    stack.width = Get("width");
-                    stack.height = Get("height");
-                    stack.padding = DsValue.Sides(Get("padding", "0"));
-                    stack.gap = DsValue.Number(Get("gap", "0"));
-                    stack.justify = Get("justify", "start");
-                    stack.align = Get("align", "center");
-                    stack.grow = DsValue.Number(Get("grow", "0"));
-                }
+                if (stack != null) stack.Configure(Get);
 
                 var text = part.rect.GetComponent<DsText>();
                 if (text != null)

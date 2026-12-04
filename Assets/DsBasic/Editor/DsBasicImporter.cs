@@ -239,11 +239,55 @@ namespace DsBasic.Editor
             var sw = canvasGo.AddComponent<DsThemeSwitch>();
             sw.themes = themes;
             UnityEventTools.AddPersistentListener(toggle.GetComponent<DsButton>().onClick, sw.Next);
-            sw.Set(0);
             gallery.Layout();
+            // The pages go under the gallery, 24 px apart.
+            float y = gallery.Measure().y;
+            foreach (var path in Directory.GetFiles($"{JsonDir}/pages", "*.json").OrderBy(p => p))
+            {
+                var page = BuildPage(path, canvasGo.transform, themes[0]);
+                var pr = (RectTransform)page.transform;
+                pr.anchoredPosition = new Vector2(24, -y);
+                y += page.Measure().y;
+            }
+            sw.Set(0);
 
             EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), GalleryScene);
             return GalleryScene;
+        }
+
+        /// <summary>A page: a tree of stacks and swatches. A node gets the fields of its classes, then its own fields.</summary>
+        public static DsStack BuildPage(string path, Transform parent, DsTokens theme)
+        {
+            var json = JObject.Parse(File.ReadAllText(path));
+            var classes = (JObject)json["classes"];
+            RectTransform Node(JObject n, Transform under)
+            {
+                var f = new Dictionary<string, string>();
+                foreach (var c in ((string)n["class"] ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries))
+                    foreach (var p in ((JObject)classes[c]).Properties()) f[p.Name] = (string)p.Value;
+                foreach (var p in n.Properties().Where(p => p.Value.Type == JTokenType.String)) f[p.Name] = (string)p.Value;
+                string Get(string name, string fallback) => f.TryGetValue(name, out var v) ? theme.Resolve(v) : fallback;
+                var go = new GameObject(f.TryGetValue("id", out var id) ? id : "page " + (string)json["page"], typeof(RectTransform));
+                var rect = (RectTransform)go.transform;
+                rect.SetParent(under, false);
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0, 1);
+                if (f["atoms"] == "stack") go.AddComponent<DsStack>().Configure(Get);
+                if (f["atoms"] == "box")
+                {
+                    var box = go.AddComponent<DsBox>();
+                    box.raycastTarget = false;
+                    box.radius = DsValue.Number(Get("radius", "0"));
+                    rect.sizeDelta = new Vector2(DsValue.Number(Get("width", "0")), DsValue.Number(Get("height", "0")));
+                    var sw = go.AddComponent<DsSwatch>();
+                    sw.fill = f["fill"];
+                    sw.Apply(theme);
+                }
+                if (n["children"] is JArray kids) foreach (JObject k in kids) Node(k, rect);
+                return rect;
+            }
+            var root = Node((JObject)json["root"], parent).GetComponent<DsStack>();
+            root.Layout();
+            return root;
         }
 
         static DsStack Stack(string name, Transform parent, bool column)
@@ -258,10 +302,20 @@ namespace DsBasic.Editor
         static DsComponent Instance(string component, string name, Transform parent)
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath(component)) ?? throw new DsException($"No prefab {PrefabPath(component)}");
+            // A component with no width fills its container. As on the sample page, it gets a frame of FrameWidth.
+            bool fills = string.IsNullOrEmpty(prefab.GetComponent<DsComponent>().Find("root").fields.FirstOrDefault(f => f.name == "width").value);
+            if (fills)
+            {
+                var frame = new GameObject("frame " + name, typeof(RectTransform), typeof(DsFrame)).GetComponent<RectTransform>();
+                frame.SetParent(parent, false);
+                parent = frame;
+            }
             var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
             go.name = name;
             var rect = (RectTransform)go.transform;
-            if (string.IsNullOrEmpty(go.GetComponent<DsStack>()?.width)) rect.sizeDelta = new Vector2(FrameWidth, rect.sizeDelta.y);
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0, 1);
+            rect.anchoredPosition = Vector2.zero;
+            if (fills) rect.sizeDelta = new Vector2(FrameWidth, rect.sizeDelta.y);
             return go.GetComponent<DsComponent>();
         }
     }

@@ -1,0 +1,58 @@
+/* Layer 3: styles. Each style is a group of variables:
+   --type-<name>-<field>              fields: font, size, weight, leading
+   --surface-<name>-<field>           fields: fill, ink, line, line-width, radius, ring, ring-width
+   --surface-<name>-<state>-<field>   the field in that state
+   A style refers to theme roles and primitives, so a theme changes each style. */
+
+:root {
+  /* ---------- type styles ---------- */
+  --type-title-font: var(--sem-font-ui);
+  --type-title-size: var(--prim-text-lg);
+  --type-title-weight: var(--prim-weight-strong);
+  --type-title-leading: var(--prim-leading-tight);
+
+  --type-label-font: var(--sem-font-ui);
+  --type-label-size: var(--prim-text-md);
+  --type-label-weight: var(--prim-weight-strong);
+  --type-label-leading: var(--prim-leading-tight);
+
+  --type-label-sm-font: var(--sem-font-ui);
+  --type-label-sm-size: var(--prim-text-sm);
+  --type-label-sm-weight: var(--prim-weight-strong);
+  --type-label-sm-leading: var(--prim-leading-tight);
+
+  /* ---------- surface styles ---------- */
+  --surface-bar-fill: var(--sem-surface);
+  --surface-bar-ink: var(--sem-on-surface);
+  --surface-bar-line: var(--sem-border);
+  --surface-bar-line-width: 0 0 var(--prim-line-thin) 0;
+  --surface-bar-radius: 0px;
+
+  --surface-action-fill: var(--sem-accent);
+  --surface-action-ink: var(--sem-on-accent);
+  --surface-action-line: transparent;
+  --surface-action-line-width: 0px;
+  --surface-action-radius: var(--prim-radius-md);
+  --surface-action-ring: transparent;
+  --surface-action-ring-width: 0px;
+  --surface-action-hover-fill: var(--sem-accent-hover);
+  --surface-action-active-fill: var(--sem-accent-press);
+  --surface-action-focus-visible-ring: var(--sem-focus);
+  --surface-action-focus-visible-ring-width: var(--prim-ring);
+  --surface-action-disabled-fill: var(--sem-disabled);
+  --surface-action-disabled-ink: var(--sem-on-disabled);
+
+  --surface-quiet-fill: transparent;
+  --surface-quiet-ink: var(--sem-accent);
+  --surface-quiet-line: var(--sem-border);
+  --surface-quiet-line-width: var(--prim-line-thin);
+  --surface-quiet-radius: var(--prim-radius-md);
+  --surface-quiet-ring: transparent;
+  --surface-quiet-ring-width: 0px;
+  --surface-quiet-hover-fill: var(--sem-quiet-hover);
+  --surface-quiet-active-fill: var(--sem-border);
+  --surface-quiet-focus-visible-ring: var(--sem-focus);
+  --surface-quiet-focus-visible-ring-width: var(--prim-ring);
+  --surface-quiet-disabled-ink: var(--sem-on-disabled);
+  --surface-quiet-disabled-line: var(--sem-disabled);
+}

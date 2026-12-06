@@ -1,0 +1,79 @@
+/* Layers 4 and 5: the atoms box and text.
+   An atom draws one style. Each rule below connects the fields of one style
+   (and one state) to the CSS properties of the atom. */
+
+.ds-box {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-style: solid;
+  font: inherit;
+}
+
+.ds-box[data-surface="bar"] {
+  background: var(--surface-bar-fill);
+  color: var(--surface-bar-ink);
+  border-color: var(--surface-bar-line);
+  border-width: var(--surface-bar-line-width);
+  border-radius: var(--surface-bar-radius);
+}
+
+.ds-box[data-surface="action"] {
+  background: var(--surface-action-fill);
+  color: var(--surface-action-ink);
+  border-color: var(--surface-action-line);
+  border-width: var(--surface-action-line-width);
+  border-radius: var(--surface-action-radius);
+  box-shadow: inset 0 0 0 var(--surface-action-ring-width) var(--surface-action-ring);
+}
+.ds-box[data-surface="action"]:hover:not(:disabled) { background: var(--surface-action-hover-fill); }
+.ds-box[data-surface="action"]:active:not(:disabled) { background: var(--surface-action-active-fill); }
+.ds-box[data-surface="action"]:focus-visible {
+  box-shadow: inset 0 0 0 var(--surface-action-focus-visible-ring-width) var(--surface-action-focus-visible-ring);
+}
+.ds-box[data-surface="action"]:disabled {
+  background: var(--surface-action-disabled-fill);
+  color: var(--surface-action-disabled-ink);
+}
+
+.ds-box[data-surface="quiet"] {
+  background: var(--surface-quiet-fill);
+  color: var(--surface-quiet-ink);
+  border-color: var(--surface-quiet-line);
+  border-width: var(--surface-quiet-line-width);
+  border-radius: var(--surface-quiet-radius);
+  box-shadow: inset 0 0 0 var(--surface-quiet-ring-width) var(--surface-quiet-ring);
+}
+.ds-box[data-surface="quiet"]:hover:not(:disabled) { background: var(--surface-quiet-hover-fill); }
+.ds-box[data-surface="quiet"]:active:not(:disabled) { background: var(--surface-quiet-active-fill); }
+.ds-box[data-surface="quiet"]:focus-visible {
+  box-shadow: inset 0 0 0 var(--surface-quiet-focus-visible-ring-width) var(--surface-quiet-focus-visible-ring);
+}
+.ds-box[data-surface="quiet"]:disabled {
+  color: var(--surface-quiet-disabled-ink);
+  border-color: var(--surface-quiet-disabled-line);
+}
+
+.ds-text {
+  margin: 0;
+  white-space: nowrap;
+  text-align: left; /* the browser gives text-align: center to a <button>: the atom does not inherit it */
+}
+.ds-text[data-type="title"] {
+  font-family: var(--type-title-font);
+  font-size: var(--type-title-size);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+}
+.ds-text[data-type="label"] {
+  font-family: var(--type-label-font);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+.ds-text[data-type="label-sm"] {
+  font-family: var(--type-label-sm-font);
+  font-size: var(--type-label-sm-size);
+  font-weight: var(--type-label-sm-weight);
+  line-height: var(--type-label-sm-leading);
+}

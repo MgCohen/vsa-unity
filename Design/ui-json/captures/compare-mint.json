@@ -1,0 +1,93 @@
+{
+  "buttonBox": [
+    1536,
+    908,
+    320,
+    108
+  ],
+  "screen": {
+    "mean": 0.04,
+    "max": 178,
+    "over24": 0.05
+  },
+  "states": {
+    "normal": {
+      "faceBox": [
+        0,
+        0,
+        320,
+        96
+      ],
+      "compare": {
+        "mean": 2.29,
+        "max": 178,
+        "over24": 2.8
+      }
+    },
+    "hover": {
+      "faceBox": [
+        0,
+        0,
+        320,
+        96
+      ],
+      "compare": {
+        "mean": 2.45,
+        "max": 196,
+        "over24": 2.68
+      }
+    },
+    "active": {
+      "faceBox": [
+        0,
+        8,
+        320,
+        96
+      ],
+      "compare": {
+        "mean": 2.29,
+        "max": 178,
+        "over24": 2.72
+      }
+    },
+    "focus-visible": {
+      "faceBox": [
+        0,
+        0,
+        320,
+        96
+      ],
+      "compare": {
+        "mean": 2.28,
+        "max": 178,
+        "over24": 2.84
+      }
+    },
+    "disabled": {
+      "faceBox": [
+        0,
+        0,
+        320,
+        96
+      ],
+      "compare": {
+        "mean": 1.86,
+        "max": 99,
+        "over24": 2.5
+      }
+    },
+    "active+focus-visible": {
+      "faceBox": [
+        0,
+        8,
+        320,
+        96
+      ],
+      "compare": {
+        "mean": 2.29,
+        "max": 178,
+        "over24": 2.72
+      }
+    }
+  }
+}

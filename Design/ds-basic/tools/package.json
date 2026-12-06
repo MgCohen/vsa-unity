@@ -1,0 +1,16 @@
+{
+  "name": "ds-basic-tools",
+  "private": true,
+  "type": "module",
+  "description": "HTML side of the ds-basic spike: extract, sample and check.",
+  "scripts": {
+    "extract": "node extract.mjs",
+    "samples": "node samples.mjs",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "postcss": "8.4.49",
+    "postcss-selector-parser": "7.0.0",
+    "postcss-value-parser": "4.2.0"
+  }
+}

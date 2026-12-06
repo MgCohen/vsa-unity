@@ -1,0 +1,9 @@
+{
+  "name": "UiJson.Editor",
+  "rootNamespace": "UiJson.Editor",
+  "references": ["UiJson.Runtime", "Unity.TextMeshPro", "UnityEngine.UI", "Unity.Pipeline.Attributes"],
+  "includePlatforms": ["Editor"],
+  "overrideReferences": true,
+  "precompiledReferences": ["Newtonsoft.Json.dll"],
+  "autoReferenced": true
+}

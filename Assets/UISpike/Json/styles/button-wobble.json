@@ -1,0 +1,72 @@
+{
+  "style": "button-wobble",
+  "for": "ds-button-wobble",
+  "tokens": {
+    "width": "320px",
+    "face-height": "96px",
+    "depth": "{prim.size-3}",
+    "depth-pressed": "{prim.size-1}",
+    "radius": "{sem.radius-control}",
+    "shine-height": "6px",
+    "focus-width": "5px",
+    "top": "{sem.action-top}",
+    "bottom": "{sem.action-bottom}",
+    "lip": "{sem.action-depth}",
+    "shine": "{sem.action-shine}",
+    "label": "{sem.on-action}",
+    "hover-brightness": 1.08,
+    "focus": "{sem.focus}",
+    "disabled-top": "{sem.disabled-top}",
+    "disabled-bottom": "{sem.disabled-bottom}",
+    "disabled-lip": "{sem.disabled-depth}",
+    "disabled-label": "{sem.on-disabled}",
+    "font": "{sem.font-ui}",
+    "font-weight": "{prim.font-weight-strong}",
+    "font-size": "40px",
+    "letter-spacing": "2px",
+    "press-duration": "{sem.motion-fast}"
+  },
+  "parts": {
+    "root": {
+      "": {
+        "width": "{width}",
+        "height": "calc({face-height} + {depth})",
+        "radius": "{radius}",
+        "background": "transparent",
+        "font-family": "{font}",
+        "font-weight": "{font-weight}",
+        "font-size": "{font-size}",
+        "letter-spacing": "{letter-spacing}",
+        "text-transform": "uppercase",
+        "color": "{label}"
+      },
+      "disabled": {"color": "{disabled-label}"}
+    },
+    "lip": {
+      "": {"inset": "auto 0 0 0", "height": "{face-height}", "radius": "{radius}", "background": "{lip}"},
+      "disabled": {"background": "{disabled-lip}"}
+    },
+    "face": {
+      "": {
+        "inset": "0 0 auto 0",
+        "height": "{face-height}",
+        "align": "center",
+        "radius": "{radius}",
+        "background": "gradient(down, {top}, {bottom})",
+        "inset-shadow": "0 {shine-height} {shine}"
+      },
+      "hover !disabled": {"brightness": "{hover-brightness}"},
+      "active !disabled": {
+        "inset-top": "calc({depth} - {depth-pressed})",
+        "inset-shadow": "none",
+        "behavior": "wobble {press-duration} ease-out"
+      },
+      "focus-visible": {"inset-shadow": "0 0 0 {focus-width} {focus}, 0 calc({shine-height} + {focus-width}) {shine}"},
+      "disabled": {
+        "background": "gradient(down, {disabled-top}, {disabled-bottom})",
+        "inset-shadow": "0 {shine-height} rgba(255, 255, 255, 0.5)",
+        "brightness": "1"
+      }
+    }
+  }
+}

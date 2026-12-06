@@ -1,0 +1,9 @@
+{
+  "name": "DsBasic.Editor",
+  "rootNamespace": "DsBasic.Editor",
+  "references": ["DsBasic.Runtime", "Unity.TextMeshPro", "UnityEngine.UI", "Unity.Pipeline.Attributes"],
+  "includePlatforms": ["Editor"],
+  "overrideReferences": true,
+  "precompiledReferences": ["Newtonsoft.Json.dll"],
+  "autoReferenced": true
+}

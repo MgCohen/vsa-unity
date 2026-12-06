@@ -1,0 +1,295 @@
+{
+  "page": "button-spike/screen.html",
+  "component": "ds-button",
+  "theme": "mint",
+  "states": {
+    "normal": {
+      "root": {
+        "box": [
+          1536,
+          908,
+          320,
+          108
+        ],
+        "color": "rgb(3, 43, 34)",
+        "font-size": "40px",
+        "letter-spacing": "2px",
+        "text-transform": "uppercase",
+        "font-weight": "600"
+      },
+      "lip": {
+        "box": [
+          0,
+          12,
+          320,
+          96
+        ],
+        "background": "rgb(10, 94, 72)",
+        "radius": "22px"
+      },
+      "face": {
+        "box": [
+          0,
+          0,
+          320,
+          96
+        ],
+        "background-image": "linear-gradient(rgb(111, 242, 194), rgb(20, 184, 138))",
+        "box-shadow": "rgb(214, 255, 240) 0px 6px 0px 0px inset",
+        "filter": "none",
+        "radius": "22px",
+        "animation-name": "none",
+        "animation-duration": "0s"
+      },
+      "label": {
+        "box": [
+          104.171875,
+          23.5,
+          111.65625,
+          49
+        ],
+        "color": "rgb(3, 43, 34)"
+      }
+    },
+    "hover": {
+      "root": {
+        "box": [
+          1536,
+          908,
+          320,
+          108
+        ],
+        "color": "rgb(3, 43, 34)",
+        "font-size": "40px",
+        "letter-spacing": "2px",
+        "text-transform": "uppercase",
+        "font-weight": "600"
+      },
+      "lip": {
+        "box": [
+          0,
+          12,
+          320,
+          96
+        ],
+        "background": "rgb(10, 94, 72)",
+        "radius": "22px"
+      },
+      "face": {
+        "box": [
+          0,
+          0,
+          320,
+          96
+        ],
+        "background-image": "linear-gradient(rgb(111, 242, 194), rgb(20, 184, 138))",
+        "box-shadow": "rgb(214, 255, 240) 0px 6px 0px 0px inset",
+        "filter": "brightness(1.08)",
+        "radius": "22px",
+        "animation-name": "none",
+        "animation-duration": "0s"
+      },
+      "label": {
+        "box": [
+          104.171875,
+          23.5,
+          111.65625,
+          49
+        ],
+        "color": "rgb(3, 43, 34)"
+      }
+    },
+    "active": {
+      "root": {
+        "box": [
+          1536,
+          908,
+          320,
+          108
+        ],
+        "color": "rgb(3, 43, 34)",
+        "font-size": "40px",
+        "letter-spacing": "2px",
+        "text-transform": "uppercase",
+        "font-weight": "600"
+      },
+      "lip": {
+        "box": [
+          0,
+          12,
+          320,
+          96
+        ],
+        "background": "rgb(10, 94, 72)",
+        "radius": "22px"
+      },
+      "face": {
+        "box": [
+          0,
+          8,
+          320,
+          96
+        ],
+        "background-image": "linear-gradient(rgb(111, 242, 194), rgb(20, 184, 138))",
+        "box-shadow": "none",
+        "filter": "none",
+        "radius": "22px",
+        "animation-name": "press",
+        "animation-duration": "0.08s"
+      },
+      "label": {
+        "box": [
+          104.171875,
+          31.5,
+          111.65625,
+          49
+        ],
+        "color": "rgb(3, 43, 34)"
+      }
+    },
+    "focus-visible": {
+      "root": {
+        "box": [
+          1536,
+          908,
+          320,
+          108
+        ],
+        "color": "rgb(3, 43, 34)",
+        "font-size": "40px",
+        "letter-spacing": "2px",
+        "text-transform": "uppercase",
+        "font-weight": "600"
+      },
+      "lip": {
+        "box": [
+          0,
+          12,
+          320,
+          96
+        ],
+        "background": "rgb(10, 94, 72)",
+        "radius": "22px"
+      },
+      "face": {
+        "box": [
+          0,
+          0,
+          320,
+          96
+        ],
+        "background-image": "linear-gradient(rgb(111, 242, 194), rgb(20, 184, 138))",
+        "box-shadow": "rgb(127, 224, 255) 0px 0px 0px 5px inset, rgb(214, 255, 240) 0px 11px 0px 0px inset",
+        "filter": "none",
+        "radius": "22px",
+        "animation-name": "none",
+        "animation-duration": "0s"
+      },
+      "label": {
+        "box": [
+          104.171875,
+          23.5,
+          111.65625,
+          49
+        ],
+        "color": "rgb(3, 43, 34)"
+      }
+    },
+    "disabled": {
+      "root": {
+        "box": [
+          1536,
+          908,
+          320,
+          108
+        ],
+        "color": "rgb(107, 107, 107)",
+        "font-size": "40px",
+        "letter-spacing": "2px",
+        "text-transform": "uppercase",
+        "font-weight": "600"
+      },
+      "lip": {
+        "box": [
+          0,
+          12,
+          320,
+          96
+        ],
+        "background": "rgb(84, 84, 84)",
+        "radius": "22px"
+      },
+      "face": {
+        "box": [
+          0,
+          0,
+          320,
+          96
+        ],
+        "background-image": "linear-gradient(rgb(228, 228, 228), rgb(167, 167, 167))",
+        "box-shadow": "rgba(255, 255, 255, 0.5) 0px 6px 0px 0px inset",
+        "filter": "none",
+        "radius": "22px",
+        "animation-name": "none",
+        "animation-duration": "0s"
+      },
+      "label": {
+        "box": [
+          104.171875,
+          23.5,
+          111.65625,
+          49
+        ],
+        "color": "rgb(107, 107, 107)"
+      }
+    },
+    "active+focus-visible": {
+      "root": {
+        "box": [
+          1536,
+          908,
+          320,
+          108
+        ],
+        "color": "rgb(3, 43, 34)",
+        "font-size": "40px",
+        "letter-spacing": "2px",
+        "text-transform": "uppercase",
+        "font-weight": "600"
+      },
+      "lip": {
+        "box": [
+          0,
+          12,
+          320,
+          96
+        ],
+        "background": "rgb(10, 94, 72)",
+        "radius": "22px"
+      },
+      "face": {
+        "box": [
+          0,
+          8,
+          320,
+          96
+        ],
+        "background-image": "linear-gradient(rgb(111, 242, 194), rgb(20, 184, 138))",
+        "box-shadow": "none",
+        "filter": "none",
+        "radius": "22px",
+        "animation-name": "press",
+        "animation-duration": "0.08s"
+      },
+      "label": {
+        "box": [
+          104.171875,
+          31.5,
+          111.65625,
+          49
+        ],
+        "color": "rgb(3, 43, 34)"
+      }
+    }
+  }
+}

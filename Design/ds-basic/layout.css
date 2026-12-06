@@ -1,0 +1,9 @@
+/* Layer 6: the atom stack, a small flex.
+   Supported: direction, gap, padding, align, justify, and grow on a child. */
+
+.ds-stack {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+}

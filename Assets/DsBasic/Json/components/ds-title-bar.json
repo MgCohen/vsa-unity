@@ -1,0 +1,8 @@
+{
+  "component": "ds-title-bar",
+  "parts": {
+    "root": {"atoms": "box stack", "surface": "bar", "height": "{prim.size-14}", "padding": "0 {prim.space-4}"},
+    "title": {"in": "root", "atoms": "text", "type": "title", "slot": "title", "grow": "1", "text-align": "start"}
+  },
+  "variants": {"align": {"start": {}, "center": {"title": {"text-align": "center"}}}}
+}

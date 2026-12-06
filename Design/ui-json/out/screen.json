@@ -1,0 +1,16 @@
+{
+  "screen": "screen",
+  "size": [1920, 1080],
+  "theme": "default",
+  "background": "radial-gradient(circle at 50% 40%, {sem.backdrop-center}, {sem.backdrop-mid} 55%, {sem.backdrop-edge})",
+  "nodes": [
+    {
+      "id": "play",
+      "component": "ds-button",
+      "text": "Play",
+      "anchor": "bottom-right",
+      "inset-right": "{sem.screen-margin}",
+      "inset-bottom": "{sem.screen-margin}"
+    }
+  ]
+}

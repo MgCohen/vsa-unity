@@ -1,0 +1,16 @@
+/* Component: button. Parts: root (box + stack), label (text).
+   Variants: kind (data-surface of the root), size (data-size). */
+
+.ds-button {
+  width: max-content;
+  height: var(--prim-size-10);
+  padding: 0 var(--prim-space-4);
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ds-button[data-size="sm"] {
+  height: var(--prim-size-8);
+  padding: 0 var(--prim-space-3);
+}

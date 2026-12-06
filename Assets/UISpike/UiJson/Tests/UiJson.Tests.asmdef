@@ -1,0 +1,10 @@
+{
+  "name": "UiJson.Tests",
+  "rootNamespace": "UiJson.Tests",
+  "references": ["UiJson.Runtime", "UiJson.Editor", "Unity.TextMeshPro", "UnityEngine.UI", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "includePlatforms": ["Editor"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "Newtonsoft.Json.dll"],
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+  "autoReferenced": false
+}

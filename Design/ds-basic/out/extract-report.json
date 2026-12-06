@@ -1,0 +1,11 @@
+{
+  "ignored": [
+    "button.css .ds-button {cursor}",
+    "button.css .ds-button {outline}",
+    "button.css .ds-button {-webkit-tap-highlight-color}",
+    "title-bar.css .ds-title-bar > [data-part=\"title\"] {overflow}"
+  ],
+  "rankConflicts": [],
+  "compositions": [{"component": "ds-button", "variant": "kind=quiet size=sm", "ok": true, "bad": []}],
+  "unusedStyleVars": []
+}

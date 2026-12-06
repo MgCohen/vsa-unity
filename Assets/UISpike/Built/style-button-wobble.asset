@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89ec17a4de054fd48b065638c14006ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UiJson.Runtime::UiJson.UiTokenSet
+  source: styles/button-wobble.json
+  fallback: {fileID: 11400000, guid: b9c5baeb0821b1543aad14270b0aee12, type: 2}
+  tokens:
+  - path: width
+    type: 
+    value: 320px
+  - path: face-height
+    type: 
+    value: 96px
+  - path: depth
+    type: 
+    value: '{prim.size-3}'
+  - path: depth-pressed
+    type: 
+    value: '{prim.size-1}'
+  - path: radius
+    type: 
+    value: '{sem.radius-control}'
+  - path: shine-height
+    type: 
+    value: 6px
+  - path: focus-width
+    type: 
+    value: 5px
+  - path: top
+    type: 
+    value: '{sem.action-top}'
+  - path: bottom
+    type: 
+    value: '{sem.action-bottom}'
+  - path: lip
+    type: 
+    value: '{sem.action-depth}'
+  - path: shine
+    type: 
+    value: '{sem.action-shine}'
+  - path: label
+    type: 
+    value: '{sem.on-action}'
+  - path: hover-brightness
+    type: 
+    value: 1.08
+  - path: focus
+    type: 
+    value: '{sem.focus}'
+  - path: disabled-top
+    type: 
+    value: '{sem.disabled-top}'
+  - path: disabled-bottom
+    type: 
+    value: '{sem.disabled-bottom}'
+  - path: disabled-lip
+    type: 
+    value: '{sem.disabled-depth}'
+  - path: disabled-label
+    type: 
+    value: '{sem.on-disabled}'
+  - path: font
+    type: 
+    value: '{sem.font-ui}'
+  - path: font-weight
+    type: 
+    value: '{prim.font-weight-strong}'
+  - path: font-size
+    type: 
+    value: 40px
+  - path: letter-spacing
+    type: 
+    value: 2px
+  - path: press-duration
+    type: 
+    value: '{sem.motion-fast}'

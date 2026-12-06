@@ -1,0 +1,32 @@
+{
+  "prim": {
+    "gray-0": "#ffffff",
+    "gray-50": "#f4f5f7",
+    "gray-100": "#e9ebef",
+    "gray-200": "#d5d9e0",
+    "gray-400": "#9aa1ad",
+    "gray-600": "#5d6470",
+    "gray-800": "#2a2e37",
+    "gray-850": "#1f222a",
+    "gray-900": "#15171c",
+    "blue-300": "#8fb0ff",
+    "blue-400": "#5b8cff",
+    "blue-500": "#2f6bff",
+    "blue-600": "#1f56e0",
+    "blue-700": "#1846bb",
+    "space-3": "12px",
+    "space-4": "16px",
+    "size-8": "32px",
+    "size-10": "40px",
+    "size-14": "56px",
+    "radius-md": "8px",
+    "line-thin": "1px",
+    "ring": "2px",
+    "text-sm": "14px",
+    "text-md": "16px",
+    "text-lg": "20px",
+    "font-ui": "\"Inter\", sans-serif",
+    "weight-strong": "600",
+    "leading-tight": "1.25"
+  }
+}
